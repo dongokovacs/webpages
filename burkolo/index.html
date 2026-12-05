@@ -753,5 +753,16 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
     <p class="source-links"><span>További tananyag:</span> <a href="tetoszerkezet-lepcso.html">Tetőszerkezet és lépcső – témazáró anyag</a></p>
   </section>
 </main>
+<script>
+  const examTopics = document.querySelectorAll(".exam-topic");
+  examTopics.forEach((topic) => {
+    topic.addEventListener("toggle", () => {
+      if (!topic.open) return;
+      examTopics.forEach((otherTopic) => {
+        if (otherTopic !== topic) otherTopic.open = false;
+      });
+    });
+  });
+</script>
 </body>
 </html>
