@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Ácsceruza</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M49 85 105 29l13 13-56 56-17 4z" fill="#c2410c" stroke="#16232b" stroke-width="3" stroke-linejoin="round"/><path d="m49 85-4 17 17-4" fill="#f2c200" stroke="#16232b" stroke-width="2"/><path d="m100 34 13 13" stroke="#f2c200" stroke-width="3"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Csempevágó</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<rect x="26" y="69" width="108" height="13" rx="3" fill="#c2410c" stroke="#16232b" stroke-width="3"/><path d="M39 63V37h79v26m-66-25v-9h54v9" fill="none" stroke="#16232b" stroke-width="4" stroke-linejoin="round"/><path d="M59 37v26m48-26v26" stroke="#005eb8" stroke-width="3"/><path d="M58 28h50" stroke="#16232b" stroke-width="5" stroke-linecap="round"/><circle cx="83" cy="48" r="7" fill="#f2c200" stroke="#16232b" stroke-width="3"/>
+</svg>

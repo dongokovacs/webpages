@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Festőhenger</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<rect x="40" y="24" width="65" height="30" rx="13" fill="#005eb8" stroke="#16232b" stroke-width="4"/><path d="M105 39h16v26H93v13" fill="none" stroke="#16232b" stroke-width="5" stroke-linejoin="round"/><path d="M93 78v15" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/><path d="M49 31v16m12-18v20m12-20v20m12-20v20" stroke="#f2c200" stroke-width="2"/>
+</svg>

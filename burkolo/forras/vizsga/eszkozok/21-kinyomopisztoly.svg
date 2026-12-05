@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Kinyomópisztoly</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M42 37h68v26H42z" fill="#c3c9cc" stroke="#16232b" stroke-width="4"/><path d="M110 44h22l12 6-12 6h-22" fill="#c2410c" stroke="#16232b" stroke-width="3" stroke-linejoin="round"/><path d="M48 63v19h61V63m-42 0v23q0 12 13 12h10" fill="none" stroke="#16232b" stroke-width="5" stroke-linejoin="round"/><path d="M56 32V22h62v10m-31-10V13" fill="none" stroke="#005eb8" stroke-width="4"/>
+</svg>

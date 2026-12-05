@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Közérthető bemutató a Játékos Nyelvtan tanári feladatbankjáról diákoknak, pedagógusoknak és családoknak.">
+    <meta name="theme-color" content="#eef7ff">
+    <title>Tanári feladatbank – Játékos Nyelvtan</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #14345a;
+        --muted: #45627d;
+        --blue: #1168b5;
+        --blue-dark: #075398;
+        --blue-soft: #e7f4ff;
+        --green: #2f8d4e;
+        --green-soft: #e9f8e9;
+        --orange: #e97816;
+        --orange-soft: #fff1df;
+        --purple: #7654bd;
+        --purple-soft: #f1ebff;
+        --paper: #fffefa;
+        --line: #d3e2ef;
+        --shadow: 0 12px 32px rgb(34 77 115 / 9%);
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background: #eef7ff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(180deg, #eef7ff 0%, #fffefa 42rem); }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid #ec8c1f; outline-offset: 4px; border-radius: 6px; }
+      .page { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 850; line-height: 1.15; }
+      .brand img { width: 52px; height: 52px; object-fit: contain; }
+      .brand span { max-width: 170px; }
+      .nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+      .nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 750; text-decoration: none; }
+      .nav a:hover { border-color: var(--line); background: white; color: var(--blue-dark); }
+      .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 250px; align-items: center; gap: 26px; overflow: hidden; min-height: 360px; padding: clamp(26px, 5vw, 58px); border: 1px solid #c9e2f5; border-radius: 32px; background: linear-gradient(120deg, #dff3ff 0%, #f6fbff 52%, #fff1d9 100%); box-shadow: var(--shadow); }
+      .hero::after { position: absolute; right: -5%; bottom: -96px; left: -5%; height: 150px; border-radius: 50% 50% 0 0 / 45% 45% 0 0; background: linear-gradient(90deg, #afe075, #d4ef91 55%, #9bd960); content: ""; }
+      .hero-copy, .hero-art { position: relative; z-index: 1; }
+      .hero-copy { max-width: 720px; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 13px; padding: 7px 12px; border: 1px solid #b9d8ef; border-radius: 999px; background: rgb(255 255 255 / 78%); color: var(--blue-dark); font-size: 13px; font-weight: 850; }
+      h1 { max-width: 760px; margin: 0; font-size: clamp(36px, 6vw, 62px); letter-spacing: -.045em; line-height: 1.02; }
+      .hero-copy > p { max-width: 650px; margin: 18px 0 24px; color: var(--muted); font-size: clamp(17px, 2.2vw, 20px); line-height: 1.55; }
+      .hero-art { display: flex; justify-content: center; align-items: center; }
+      .hero-art img { width: min(100%, 225px); height: auto; filter: drop-shadow(0 10px 12px rgb(40 73 107 / 18%)); }
+      .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 0; border-radius: 14px; background: var(--blue); box-shadow: 0 5px 0 #064b89; color: white; font-weight: 850; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+      .button:hover { transform: translateY(2px); background: var(--blue-dark); box-shadow: 0 3px 0 #064b89; }
+      .button:active { transform: translateY(4px); box-shadow: 0 1px 0 #064b89; }
+      .section { padding: 54px 0 0; scroll-margin-top: 20px; }
+      .section-heading { max-width: 750px; margin: 0 auto 24px; text-align: center; }
+      .section-heading .eyebrow { margin-bottom: 10px; }
+      h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.035em; line-height: 1.12; }
+      .section-heading p { margin: 12px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+      .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .feature { min-height: 190px; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 5px 18px rgb(34 77 115 / 5%); }
+      .feature .number { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 14px; border-radius: 14px; background: var(--blue-soft); color: var(--blue-dark); font-size: 18px; font-weight: 900; }
+      .feature:nth-child(2) .number { background: var(--purple-soft); color: var(--purple); }
+      .feature:nth-child(3) .number { background: var(--green-soft); color: var(--green); }
+      .feature:nth-child(4) .number { background: var(--orange-soft); color: var(--orange); }
+      .feature h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
+      .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
+      .sample { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; min-width: 0; margin-top: 18px; padding: 22px 24px; border: 1px solid #f1d09d; border-radius: 22px; background: linear-gradient(110deg, #fff7e9, #fffefa); }
+      .sample-copy h3 { margin: 0 0 5px; font-size: 18px; }
+      .sample-copy p { margin: 0; color: var(--muted); line-height: 1.55; }
+      .sample-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+      .tag { display: inline-flex; min-height: 36px; align-items: center; padding: 0 12px; border: 1px solid #d5e5f1; border-radius: 999px; background: white; color: var(--blue-dark); font-size: 13px; font-weight: 800; }
+      .note { margin: 12px 0 0; color: #67562e; font-size: 13px; line-height: 1.5; }
+      .howto-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .howto-card { position: relative; padding: 22px 22px 22px 78px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 5px 18px rgb(34 77 115 / 5%); }
+      .howto-card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; }
+      .howto-card p { margin: 0; color: var(--muted); line-height: 1.6; }
+      .howto-number { position: absolute; top: 20px; left: 20px; display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: var(--blue-soft); color: var(--blue-dark); font-size: 18px; font-weight: 900; }
+      .howto-card:nth-child(2) .howto-number { background: var(--purple-soft); color: var(--purple); }
+      .howto-card:nth-child(3) .howto-number { background: var(--green-soft); color: var(--green); }
+      .howto-card:nth-child(4) .howto-number { background: var(--orange-soft); color: var(--orange); }
+      .route-link { display: inline-flex; min-height: 42px; align-items: center; margin-top: 14px; padding: 0 13px; border: 1px solid #c5dced; border-radius: 12px; background: #f5fbff; color: var(--blue-dark); font-weight: 800; text-decoration: none; }
+      .route-link:hover { background: var(--blue-soft); }
+      .separate-workflow { margin-top: 18px; padding: 23px; border: 1px solid #b9dfc2; border-radius: 22px; background: linear-gradient(110deg, #eff9ec, #fffefa); }
+      .separate-workflow h3 { margin: 0 0 8px; font-size: 20px; }
+      .separate-workflow > p { margin: 0; color: #315d3b; line-height: 1.6; }
+      .workflow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: workflow; }
+      .workflow-steps li { position: relative; min-height: 105px; padding: 14px 14px 14px 46px; border: 1px solid #c8e4cb; border-radius: 16px; background: white; color: #315d3b; font-size: 14px; font-weight: 700; line-height: 1.45; counter-increment: workflow; }
+      .workflow-steps li::before { position: absolute; top: 12px; left: 12px; display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: #d7f0d7; color: #226e3a; content: counter(workflow); font-size: 12px; font-weight: 900; }
+      .independent-practice { margin-top: 16px; padding: 15px 18px; border-left: 5px solid var(--orange); border-radius: 0 14px 14px 0; background: var(--orange-soft); color: #78400e; line-height: 1.55; }
+      .audiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .audience { padding: 24px; border: 1px solid var(--line); border-radius: 24px; background: white; box-shadow: var(--shadow); }
+      .audience .label { display: inline-flex; min-height: 30px; align-items: center; margin-bottom: 14px; padding: 0 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-size: 13px; font-weight: 850; }
+      .audience:nth-child(2) .label { background: var(--green-soft); color: #226e3a; }
+      .audience:nth-child(3) .label { background: var(--orange-soft); color: #99500f; }
+      .audience h3 { margin: 0 0 9px; font-size: 22px; }
+      .audience p { margin: 0; color: var(--muted); line-height: 1.65; }
+      .privacy { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; margin-top: 22px; padding: 22px 24px; border: 1px solid #b8dfbe; border-radius: 20px; background: #effaef; }
+      .privacy-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #d7f0d7; color: #226e3a; font-size: 21px; font-weight: 900; }
+      .privacy h3 { margin: 1px 0 5px; font-size: 18px; }
+      .privacy p { margin: 0; color: #315d3b; line-height: 1.6; }
+      .student-guide { padding: clamp(20px, 4vw, 32px); border: 1px solid #d7cafa; border-radius: 28px; background: linear-gradient(140deg, #f3edff 0%, #fff 50%, #e9f8ff 100%); box-shadow: var(--shadow); }
+      .student-guide-heading { display: grid; grid-template-columns: 1fr 130px; align-items: center; gap: 16px; }
+      .student-guide-heading p { max-width: 700px; margin: 11px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; }
+      .student-guide-heading img { width: 126px; height: 126px; object-fit: contain; }
+      .practice-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: practice; }
+      .practice-flow li { position: relative; min-height: 184px; padding: 50px 15px 16px; border: 1px solid #d7e2ee; border-radius: 20px; background: white; box-shadow: 0 5px 14px rgb(34 77 115 / 6%); counter-increment: practice; }
+      .practice-flow li::before { position: absolute; top: 14px; left: 14px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--blue); color: white; content: counter(practice); font-size: 14px; font-weight: 900; }
+      .practice-flow li:not(:last-child)::after { position: absolute; top: 22px; right: -17px; z-index: 1; width: 22px; height: 16px; color: var(--orange); content: "➜"; font-size: 20px; font-weight: 900; }
+      .practice-flow li:nth-child(2)::before { background: var(--purple); }
+      .practice-flow li:nth-child(3)::before { background: var(--orange); }
+      .practice-flow li:nth-child(4)::before { background: var(--green); }
+      .practice-flow li:nth-child(5)::before { background: #d85a37; }
+      .practice-flow h3 { margin: 0 0 7px; font-size: 17px; line-height: 1.3; }
+      .practice-flow p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+      .progress-example { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; padding: 16px 18px; border: 1px solid #c5dced; border-radius: 18px; background: white; }
+      .progress-example-copy { font-weight: 800; }
+      .progress-example-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 500; }
+      .mini-progress { display: flex; flex: 1 1 240px; align-items: center; gap: 10px; }
+      .mini-progress-track { height: 12px; flex: 1; overflow: hidden; border-radius: 999px; background: #e4edf4; }
+      .mini-progress-fill { width: 25%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #24a4e8, #53b84d); }
+      .mini-progress strong { color: var(--blue-dark); white-space: nowrap; }
+      .assignment-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+      .assignment-guide article { padding: 20px; border: 1px solid #f1d09d; border-radius: 20px; background: #fffaf1; }
+      .assignment-guide h3 { margin: 0 0 8px; font-size: 18px; }
+      .assignment-guide p { margin: 0; color: var(--muted); line-height: 1.6; }
+      .student-reminder { margin-top: 16px; padding: 16px 18px; border: 1px solid #c7e4c8; border-radius: 16px; background: var(--green-soft); color: #285d38; line-height: 1.6; }
+      .end-card { position: relative; overflow: hidden; margin: 56px 0 34px; padding: clamp(26px, 5vw, 46px); border-radius: 28px; background: linear-gradient(120deg, #155e9b, #0d78bd); color: white; }
+      .end-card::after { position: absolute; right: -36px; bottom: -92px; width: 260px; height: 160px; border-radius: 50%; background: #82cf63; content: ""; opacity: .8; }
+      .end-card > * { position: relative; z-index: 1; }
+      .end-card h2 { max-width: 680px; }
+      .end-card p { max-width: 660px; margin: 12px 0 20px; color: #e5f4ff; line-height: 1.6; }
+      .end-card .button { background: white; box-shadow: 0 5px 0 #c6e7ff; color: var(--blue-dark); }
+      footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; text-align: center; }
+      @media (max-width: 760px) {
+        .topbar { align-items: flex-start; flex-direction: column; }
+        .nav { width: 100%; justify-content: flex-start; }
+        .nav a { padding-inline: 11px; font-size: 13px; }
+        .hero { grid-template-columns: 1fr; gap: 6px; min-height: 0; padding-bottom: 26px; }
+        .hero-art { position: absolute; right: 4px; bottom: 8px; opacity: .2; }
+        .hero-art img { width: 145px; }
+        .hero-copy { z-index: 2; }
+        .hero-copy > p { max-width: 560px; }
+        .feature-grid, .audiences, .howto-grid, .assignment-guide { grid-template-columns: 1fr; }
+        .feature { min-height: 0; }
+        .sample { grid-template-columns: 1fr; }
+        .sample-tags { justify-content: flex-start; }
+        .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .practice-flow { grid-template-columns: 1fr; }
+        .practice-flow li { min-height: 0; padding: 20px 16px 18px 58px; }
+        .practice-flow li::before { top: 17px; left: 16px; }
+        .practice-flow li:not(:last-child)::after { top: auto; right: auto; bottom: -19px; left: 20px; content: "↓"; }
+        .student-guide-heading { grid-template-columns: 1fr 76px; }
+        .student-guide-heading img { width: 76px; height: 76px; }
+      }
+      @media (max-width: 420px) {
+        .page { width: min(100% - 24px, 1120px); }
+        .hero { border-radius: 24px; }
+        .button { width: 100%; }
+        .privacy { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .button { transition-duration: .01ms; }
+      }
+      @media print {
+        :root, body { background: white; }
+        .nav, .button { display: none; }
+        .page { width: 100%; }
+        .hero, .feature, .audience, .sample, .privacy, .howto-card, .practice-flow li, .separate-workflow { break-inside: avoid; box-shadow: none; }
+        .section { padding-top: 28px; }
+        .end-card { background: #e7f4ff; color: var(--ink); }
+        .end-card p { color: var(--muted); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <a class="brand" href="#eleje" aria-label="Játékos Nyelvtan bemutató – az oldal elejére">
+          <img src="https://jatekosnyelvtan.vercel.app/brand/fox-mark.png" alt="A Játékos Nyelvtan rókás jele" width="52" height="52">
+          <span>Magyar nyelvtan<br>játékosan</span>
+        </a>
+        <nav class="nav" aria-label="Ugrás a bemutató részeihez">
+          <a href="#feladatbank">Mit tud?</a>
+          <a href="#tanarok">Tanároknak</a>
+          <a href="#diakok">Diákoknak</a>
+          <a href="#csaladok">Családoknak</a>
+        </nav>
+      </header>
+
+      <main id="eleje">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow">A tanári feladatbank bemutatója</p>
+            <h1 id="page-title">Jó feladatot találni most egyszerűbb.</h1>
+            <p>A tanár gyorsan megkeresheti a megfelelő nyelvtani feladatot, átnézheti a hozzá tartozó információkat, és – ha már van elég közös gyakorlási eredmény – képet kaphat arról is, hogyan boldogul vele az osztály.</p>
+            <a class="button" href="#feladatbank">Mutasd, hogyan működik</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <img src="https://jatekosnyelvtan.vercel.app/brand/fox-mascot.png" alt="" width="225" height="225">
+          </div>
+        </section>
+
+        <section class="section" id="feladatbank" aria-labelledby="features-title">
+          <div class="section-heading">
+            <p class="eyebrow">A tanár eszköztára</p>
+            <h2 id="features-title">A feladatok között könnyebb eligazodni</h2>
+            <p>Minden információ a feladat megfelelő változatához kapcsolódik, így a tanár azt látja, amit éppen keres.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature">
+              <span class="number" aria-hidden="true">01</span>
+              <h3>Keresés név és szempontok szerint</h3>
+              <p>Lehet keresni a feladat nevére, évfolyamra, témakörre, feladattípusra és címkére. A tanár a saját címkéit is használhatja, például „ismétlés” vagy „következő órára”.</p>
+            </article>
+            <article class="feature">
+              <span class="number" aria-hidden="true">02</span>
+              <h3>Verzió és ellenőrzési állapot</h3>
+              <p>A tanár látja, hogy melyik feladatváltozatot nézi. A szakmai ellenőrzés csak akkor jelenik meg ellenőrzöttként, ha annak ténye valóban rögzítve van.</p>
+            </article>
+            <article class="feature">
+              <span class="number" aria-hidden="true">03</span>
+              <h3>Visszajelzés a közös gyakorlásból</h3>
+              <p>Ha legalább öt különböző, a tanárhoz tartozó tanuló gyakorolta a feladatot, megjelenhet, mely válaszok voltak gyakoriak, és a rendszer könnyűnek, közepesnek vagy nehéznek becsüli-e a feladatot. Ez csak tájékoztató csoportkép: nem írja át a feladat eredeti nehézségét. A házi feladatok és dolgozatok nem számítanak bele.</p>
+            </article>
+            <article class="feature">
+              <span class="number" aria-hidden="true">04</span>
+              <h3>Saját jegyzet, csak a tanárnak</h3>
+              <p>A tanár minden feladatváltozathoz elmentheti a saját jegyzetét és címkéit. Ezek segítik a későbbi keresést, és más tanár vagy diák nem látja őket.</p>
+            </article>
+          </div>
+
+          <fieldset class="sample" aria-label="Kitalált példa a keresési szempontokra">
+            <div class="sample-copy">
+              <h3>Egy keresés például így nézhet ki</h3>
+              <p>„Mutasd a 2–3. évfolyamos szótagolási feladatokat, amelyek a kétjegyű mássalhangzókat gyakoroltatják.”</p>
+            </div>
+            <div class="sample-tags" aria-hidden="true">
+              <span class="tag">2–3. évfolyam</span>
+              <span class="tag">Szótagolás</span>
+              <span class="tag">Kétjegyű mássalhangzók</span>
+            </div>
+          </fieldset>
+          <p class="note">A fenti mondat csak szemléltető példa, nem valós tanulói adat vagy konkrét feladatbank-találat.</p>
+        </section>
+
+        <section class="section" id="tanarok" aria-labelledby="teacher-title">
+          <div class="section-heading">
+            <p class="eyebrow">Pedagógusoknak · gyakorlati útmutató</p>
+            <h2 id="teacher-title">Mit tudsz csinálni a tanári oldalon?</h2>
+            <p>A tanári kezdőlapon az osztályaidat, a kiadott feladatokat és az üzeneteket találod. A Feladatbankban pedig megtalálod a keresést és a saját jegyzeteidet.</p>
+          </div>
+
+          <div class="howto-grid">
+            <article class="howto-card">
+              <span class="howto-number" aria-hidden="true">1</span>
+              <h3>Nyisd meg a Feladatbankot</h3>
+              <p>A tanári kezdőlapon kattints a <strong>Feladatbank</strong> gombra. Itt a közzétett feladatok között kereshetsz.</p>
+              <a class="route-link" href="https://jatekosnyelvtan.vercel.app/teacher/exercises" target="_blank" rel="noopener noreferrer">Feladatbank megnyitása</a>
+            </article>
+            <article class="howto-card">
+              <span class="howto-number" aria-hidden="true">2</span>
+              <h3>Szűkítsd a keresést</h3>
+              <p>Írj be nevet vagy kulcsszót, majd válassz évfolyamot, témakört, feladattípust, vagy keress közös és saját címkére. Több szempontot is megadhatsz, aztán kattints a <strong>Keresés</strong> gombra.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-number" aria-hidden="true">3</span>
+              <h3>Nézd át a feladat adatait</h3>
+              <p>A kártyán látod a feladat előnézetét, évfolyamát, témáját, nehézségét, verzióját és a szakmai ellenőrzés rögzített állapotát. Ha még nincs ellenőrzés rögzítve, ezt is egyértelműen jelzi.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-number" aria-hidden="true">4</span>
+              <h3>Tájékozódj a csoport válaszaiból</h3>
+              <p>Legalább öt különböző, hozzád tartozó tanuló szabad vagy vezetett gyakorlása után csoportos nehézségjelzés és válaszeloszlás jelenhet meg. A házi feladat és a dolgozat nem része ennek az összesítésnek.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-number" aria-hidden="true">5</span>
+              <h3>Ments saját jegyzetet és címkét</h3>
+              <p>A feladatkártyán írj a <strong>Saját jegyzet</strong> mezőbe, adj meg vesszővel elválasztott <strong>Saját címkéket</strong>, majd kattints a <strong>Jegyzet mentése</strong> gombra. Ezeket csak te látod.</p>
+            </article>
+            <article class="howto-card">
+              <span class="howto-number" aria-hidden="true">6</span>
+              <h3>Kövesd az osztályt és kommunikálj</h3>
+              <p>A kezdőlapon megnyithatod a hozzád rendelt osztályokat, követheted a beadásokat és az eredményeket, valamint üzenetet küldhetsz osztálynak vagy tanulónak.</p>
+            </article>
+          </div>
+
+          <div class="separate-workflow">
+            <h3>Házi feladat vagy dolgozat kiadása külön folyamat</h3>
+            <p>A Feladatbank keresője feladatot talál; a tényleges kiadást a tanári kezdőlapon állítod össze.</p>
+            <ol class="workflow-steps">
+              <li>Válaszd ki: házi feladat vagy dolgozat.</li>
+              <li>Adj címet, válassz osztályt vagy tanulót, majd témakört.</li>
+              <li>Jelöld ki a feladatokat és állítsd be a határidőt, illetve dolgozatnál az időkeretet.</li>
+              <li>Ments piszkozatot, nézd át, majd kattints a „Kiadás az osztálynak” gombra.</li>
+            </ol>
+            <a class="route-link" href="https://jatekosnyelvtan.vercel.app/teacher#assignments" target="_blank" rel="noopener noreferrer">Feladatkészítés megnyitása</a>
+            <p class="independent-practice"><strong>A szabad gyakorlás ettől független:</strong> a diák maga választhat témát, nem csak a kiadott házi feladatokat oldhatja meg.</p>
+          </div>
+        </section>
+
+        <section class="section" id="diakok" aria-labelledby="student-guide-title">
+          <div class="student-guide">
+            <div class="student-guide-heading">
+              <div>
+                <p class="eyebrow">Diákoknak · képes útmutató</p>
+                <h2 id="student-guide-title">Így gyakorolj – lépésről lépésre!</h2>
+                <p>Nem kell mindent egyszerre tudnod. Menj végig a képes lépéseken, és mindig látni fogod, mi a következő.</p>
+              </div>
+              <img src="https://jatekosnyelvtan.vercel.app/brand/fox-mascot.png" alt="A róka végigvezet a gyakorláson" width="126" height="126" loading="lazy">
+            </div>
+
+            <ol class="practice-flow" aria-label="A szabad gyakorlás öt lépése">
+              <li>
+                <h3>Kattints a Gyakorlásra</h3>
+                <p>A kezdőlapon válaszd a <strong>Gyakorlás indítása</strong> gombot.</p>
+              </li>
+              <li>
+                <h3>Válassz témát</h3>
+                <p>Keresd meg, mit szeretnél gyakorolni, például a szótagolást vagy a J/ly-t.</p>
+              </li>
+              <li>
+                <h3>Válassz gyakorlást</h3>
+                <p>A <strong>Szabad gyakorlás</strong> önálló menet. A <strong>Lépésenkénti tanulás</strong> közben segítséget és magyarázatot is kapsz.</p>
+              </li>
+              <li>
+                <h3>Válaszolj, majd ellenőrizd</h3>
+                <p>Válaszd ki vagy írd be a megoldást, aztán nyomd meg a <strong>Válasz ellenőrzése</strong> gombot.</p>
+              </li>
+              <li>
+                <h3>Olvasd el, és lépj tovább</h3>
+                <p>Nézd meg, helyes-e, olvasd el a magyarázatot, majd válaszd a <strong>Következő feladat</strong> gombot.</p>
+              </li>
+            </ol>
+
+            <figure class="progress-example">
+              <figcaption class="progress-example-copy">Felül látod, hol tartasz<small>Példa: 3. kérdés a 12-ből · 10 feladat van hátra</small></figcaption>
+              <div class="mini-progress" aria-hidden="true"><div class="mini-progress-track"><div class="mini-progress-fill"></div></div><strong>3 / 12</strong></div>
+            </figure>
+
+            <div class="assignment-guide">
+              <article>
+                <h3>Ha házi feladatot kaptál</h3>
+                <p>A kezdőlapon nyisd meg a <strong>Házi feladataim</strong> részt, válaszd ki a feladat nevét, olvasd el az útmutatót, majd oldd meg és küldd be.</p>
+                <a class="route-link" href="https://jatekosnyelvtan.vercel.app/student/assignments?type=homework" target="_blank" rel="noopener noreferrer">Házi feladataim</a>
+              </article>
+              <article>
+                <h3>Ha dolgozatot írsz</h3>
+                <p>A <strong>Dolgozataim</strong> résznél nyisd meg a dolgozatot. A megoldásokat és a visszajelzést a tanár által beállított időpontban, lezárás után látod.</p>
+                <a class="route-link" href="https://jatekosnyelvtan.vercel.app/student/assignments?type=test" target="_blank" rel="noopener noreferrer">Dolgozataim</a>
+              </article>
+            </div>
+
+            <p class="student-reminder"><strong>Jó tudni:</strong> ha a szabad gyakorlást félbehagyod, a témaválasztónál megjelenik a folytatás lehetősége. A sáv mutatja, hány kérdésen mentél már végig és mennyi van még hátra.</p>
+            <a class="route-link" href="https://jatekosnyelvtan.vercel.app/student/practice" target="_blank" rel="noopener noreferrer">Gyakorlás megnyitása</a>
+          </div>
+        </section>
+
+        <section class="section" id="csaladok" aria-labelledby="family-title">
+          <div class="section-heading">
+            <p class="eyebrow">Szülőknek és családoknak</p>
+            <h2 id="family-title">Az összesített eredmény nem rangsor</h2>
+            <p>A feladat nehézségére vonatkozó jelzés azt mutatja, hogyan sikerült a feladat a csoportban. Nem minősíti a gyermeket, és nem helyettesíti a tanár személyes visszajelzését.</p>
+          </div>
+          <aside class="privacy" aria-labelledby="privacy-title">
+            <div class="privacy-mark" aria-hidden="true">✓</div>
+            <div>
+              <h3 id="privacy-title">A gyerekek eredményei védve maradnak</h3>
+              <p>A feladatbank ezen részében csoportos összesítés látható, nem gyermekenkénti válaszlista. Az összesített válaszeloszlás csak legalább öt különböző tanuló gyakorlása után válik láthatóvá, és csak a tanár saját osztályaihoz kapcsolódó szabad vagy vezetett gyakorlást veszi figyelembe.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="end-card" aria-labelledby="end-title">
+          <h2 id="end-title">Több idő maradhat arra, ami igazán számít: a tanulókra.</h2>
+          <p>A feladatkereső rendezi az információkat. A pedagógus ismeri a csoportját, a diák pedig játékosan gyakorolhat.</p>
+          <a class="button" href="https://jatekosnyelvtan.vercel.app/" target="_blank" rel="noopener noreferrer">Játékos Nyelvtan megnyitása</a>
+        </section>
+      </main>
+
+      <footer>
+        Játékos Nyelvtan · Közérthető bemutató pedagógusoknak, diákoknak és családoknak
+      </footer>
+    </div>
+  </body>
+</html>

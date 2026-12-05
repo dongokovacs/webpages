@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Vízmérték</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<rect x="20" y="38" width="120" height="32" rx="5" fill="#c2410c" stroke="#16232b" stroke-width="4"/><rect x="63" y="43" width="34" height="22" rx="11" fill="#f7f7f4" stroke="#16232b" stroke-width="2"/><path d="M80 44v9" stroke="#005eb8" stroke-width="3"/><path d="M28 46h10m94 0h-10" stroke="#f2c200" stroke-width="4"/>
+</svg>

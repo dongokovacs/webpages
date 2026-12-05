@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Glettvas</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M45 43h70l-10 42H55z" fill="#c3c9cc" stroke="#16232b" stroke-width="3"/><path d="M69 42V27h22v15m-11-15v-8" fill="none" stroke="#16232b" stroke-width="5" stroke-linecap="round"/><path d="M57 77h46" stroke="#005eb8" stroke-width="3"/>
+</svg>

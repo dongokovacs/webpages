@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Fogantyús habarcslehúzó</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M31 70h98v17H31z" fill="#c3c9cc" stroke="#16232b" stroke-width="3"/><path d="M53 69V52h54v17m-27-17V34" fill="none" stroke="#16232b" stroke-width="5" stroke-linejoin="round"/><path d="M69 34h22" stroke="#c2410c" stroke-width="8" stroke-linecap="round"/><path d="M39 77h82" stroke="#005eb8" stroke-width="3"/>
+</svg>

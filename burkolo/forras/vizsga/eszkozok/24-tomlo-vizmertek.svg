@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Tömlő-vízmérték</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M33 84V38q0-12 12-12t12 12v23m58 23V38q0-12-12-12t-12 12v23M57 61c9 33 47 33 46 0" fill="none" stroke="#005eb8" stroke-width="7" stroke-linecap="round"/><path d="M34 60h22m58 0h-22" stroke="#c2410c" stroke-width="4"/><path d="M28 84h34m36 0h34" stroke="#16232b" stroke-width="4"/>
+</svg>

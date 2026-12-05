@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Elektromos habarcskeverő</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M63 16h34v11H63zM70 27h20v24H70z" fill="#c2410c"/><path d="M70 33H58v20h12m20-20h12v20H90" fill="none" stroke="#16232b" stroke-width="6" stroke-linejoin="round"/><path d="M80 51v36" stroke="#16232b" stroke-width="5"/><path d="M80 87c-15 0-17 11-2 14m2-14c15 0 17 11 2 14m-2-14v16" fill="none" stroke="#005eb8" stroke-width="4" stroke-linecap="round"/>
+</svg>

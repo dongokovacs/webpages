@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Térdvédő</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<ellipse cx="80" cy="101" rx="48" ry="6" fill="#c3c9cc"/><rect x="34" y="29" width="37" height="59" rx="16" fill="#16232b"/><rect x="89" y="29" width="37" height="59" rx="16" fill="#16232b"/><path d="M38 43h29M92 43h29M38 74h29M92 74h29" stroke="#f2c200" stroke-width="5"/><ellipse cx="52" cy="57" rx="9" ry="13" fill="#c2410c"/><ellipse cx="107" cy="57" rx="9" ry="13" fill="#c2410c"/>
+</svg>

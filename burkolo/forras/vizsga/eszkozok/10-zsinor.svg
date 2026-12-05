@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Kitűző zsinór</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M46 35c0-10 68-10 68 0v48c0 10-68 10-68 0z" fill="#f2c200" stroke="#16232b" stroke-width="4"/><ellipse cx="80" cy="35" rx="34" ry="10" fill="#f7f7f4" stroke="#16232b" stroke-width="4"/><ellipse cx="80" cy="35" rx="20" ry="6" fill="none" stroke="#c2410c" stroke-width="4"/><path d="M114 57h18q9 0 9 9v20" fill="none" stroke="#005eb8" stroke-width="4" stroke-linecap="round"/><path d="M132 84v12" stroke="#16232b" stroke-width="4"/>
+</svg>

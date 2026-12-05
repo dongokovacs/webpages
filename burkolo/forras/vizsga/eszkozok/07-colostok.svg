@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Colostok</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M32 30h39v15H32zM71 45h39v15H71zM32 60h39v15H32zM71 75h39v15H71z" fill="#f2c200" stroke="#16232b" stroke-width="3"/><path d="M42 31v7m10-7v5m10-5v7m21 3v7m10-7v5m10-5v7M42 61v7m10-7v5m10-5v7m21 3v7m10-7v5m10-5v7" stroke="#c2410c" stroke-width="2"/>
+</svg>

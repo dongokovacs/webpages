@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Tokos vízmérték</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<rect x="20" y="40" width="120" height="28" rx="5" fill="#f2c200" stroke="#16232b" stroke-width="4"/><rect x="66" y="44" width="29" height="20" rx="10" fill="#f7f7f4" stroke="#16232b" stroke-width="2"/><path d="M80 45v8" stroke="#005eb8" stroke-width="3"/><path d="M29 46v16m10-16v10m92-10v16m-10-16v10" stroke="#16232b" stroke-width="2"/>
+</svg>

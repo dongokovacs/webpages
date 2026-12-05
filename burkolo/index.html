@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --grout:#DDE1E3;--grout-dark:#C3C9CC;--tile:#FFFFFF;
+  --grout:#DDE1E3;--grout-dark:#C3C9CC;--tile:#FFFFFF;--paper:#F7F7F4;
   --ink:#16232B;--ink-soft:#4A5862;
   --yellow:#F2C200;--blue:#005EB8;--orange:#C2410C;
   --display:"Archivo","Arial Narrow",Arial,sans-serif;
@@ -46,7 +46,119 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .card .go span{transition:transform .18s ease}
 .card.safe{border-top:6px solid var(--yellow)}
 .card.proj{border-top:6px solid var(--orange)}
+.card.exam h2{color:#c62828;font-size:clamp(2.7rem,7vw,4rem);line-height:1;letter-spacing:-.04em}
 @media (prefers-reduced-motion:reduce){.card,.card .go span{transition:none}.card:hover{transform:none}}
+.exam-prep{margin:0 auto 72px;scroll-margin-top:24px}
+.exam-heading{margin-bottom:20px}
+.exam-heading .eyebrow{margin:0 0 8px;color:#b42318;font:800 .78rem/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.exam-heading h2{margin:0 0 8px;font:900 clamp(2rem,5vw,3rem)/1.05 var(--display);letter-spacing:-.04em}
+.exam-heading p{max-width:62ch;margin:0;color:var(--ink-soft)}
+.exam-topic{background:var(--tile);border-top:6px solid #b42318}
+.exam-topic summary{display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;list-style:none}
+.exam-topic summary::-webkit-details-marker{display:none}
+.exam-topic summary::marker{content:""}
+.topic-number{flex:none;display:grid;place-items:center;width:46px;height:46px;background:#b42318;color:#fff;font:900 1.05rem/1 var(--display)}
+.topic-title{display:grid;gap:3px}
+.topic-title strong{font:850 clamp(1.25rem,3vw,1.7rem)/1.1 var(--display)}
+.topic-title small{color:var(--ink-soft);font:400 .92rem/1.4 var(--body)}
+.topic-toggle{margin-left:auto;color:#b42318;font:700 1.8rem/1 var(--display);transition:transform .18s ease}
+.exam-topic[open] .topic-toggle{transform:rotate(45deg)}
+.exam-content{padding:0 22px 26px}
+.infographic{border-top:1px solid var(--grout-dark);padding-top:22px}
+.infographic-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.7fr);gap:24px;align-items:end;margin-bottom:26px}
+.infographic-intro h3{margin:0 0 8px;font:900 clamp(1.6rem,4vw,2.4rem)/1.05 var(--display);letter-spacing:-.035em}
+.infographic-intro p{max-width:58ch;margin:0;color:var(--ink-soft)}
+.infographic-aside{padding:14px 16px;background:#fff0d6;border-left:5px solid var(--orange);font-size:.94rem}
+.infographic-aside strong{display:block;margin-bottom:4px;font-family:var(--display)}
+.infographic-section{margin-top:30px}
+.infographic-section>h4{margin:0 0 12px;font:850 1.25rem/1.2 var(--display)}
+.definition-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.definition-step{min-height:148px;padding:16px;background:#fff;border-top:5px solid var(--step-color)}
+.definition-step span{display:block;margin-bottom:14px;color:var(--step-color);font:900 1.7rem/1 var(--display);font-variant-numeric:tabular-nums}
+.definition-step strong{display:block;margin-bottom:5px;font:850 1.08rem/1.2 var(--display)}
+.definition-step p{margin:0;color:var(--ink-soft);font-size:.94rem;line-height:1.45}
+.risk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.risk-item{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-content:start;padding:15px 16px;background:#fff}
+.risk-item::before{content:"";width:14px;height:14px;margin-top:3px;background:var(--risk-color)}
+.risk-item strong{display:block;margin-bottom:4px;font:800 1rem/1.2 var(--display)}
+.risk-item p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.45}
+.response-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;counter-reset:response}
+.response-step{position:relative;min-height:148px;padding:18px 16px;background:#16232b;color:#fff}
+.response-step::before{counter-increment:response;content:"0" counter(response);display:block;margin-bottom:18px;color:var(--yellow);font:900 1.25rem/1 var(--display)}
+.response-step strong{display:block;margin-bottom:6px;font:800 1rem/1.2 var(--display)}
+.response-step p{margin:0;color:#d9e0e3;font-size:.92rem;line-height:1.45}
+.aid-list{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);margin:0;background:#fff}
+.aid-list dt,.aid-list dd{margin:0;padding:12px 14px;border-bottom:1px solid var(--grout)}
+.aid-list dt{font-weight:800}
+.aid-list dd{color:var(--ink-soft)}
+.aid-list dt:last-of-type,.aid-list dd:last-of-type{border-bottom:0}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.role{padding:18px;background:#fff;border-top:5px solid var(--role-color)}
+.role h5{margin:0 0 8px;font:850 1.08rem/1.2 var(--display)}
+.role ul{margin:0;padding-left:1.1em;color:var(--ink-soft)}
+.role li+li{margin-top:5px}
+.study-note{margin:18px 0 0;padding:14px 16px;background:#e6f0fa;border-left:5px solid var(--blue);font-size:.94rem}
+.sample-questions{margin:0;padding:0;list-style:none;counter-reset:question;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sample-questions li{position:relative;min-height:74px;padding:14px 14px 14px 52px;background:#fff}
+.sample-questions li::before{counter-increment:question;content:counter(question,decimal-leading-zero);position:absolute;left:14px;top:15px;color:#b42318;font:900 .95rem/1 var(--display);font-variant-numeric:tabular-nums}
+.source-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--grout-dark);font-size:.94rem}
+.source-links a{font-weight:700;color:var(--blue)}
+.source-links p{margin:0;color:var(--ink-soft)}
+@media(max-width:700px){
+  .exam-topic summary{gap:12px;padding:15px}
+  .exam-content{padding:0 15px 20px}
+  .infographic-intro{grid-template-columns:1fr}
+  .definition-flow,.response-steps{grid-template-columns:1fr 1fr}
+  .definition-step{min-height:0}
+  .risk-list,.roles,.sample-questions{grid-template-columns:1fr}
+}
+@media(max-width:440px){
+  .topic-number{width:40px;height:40px}
+  .topic-title small{font-size:.84rem}
+  .definition-flow,.response-steps{grid-template-columns:1fr}
+  .aid-list{grid-template-columns:1fr}
+  .aid-list dt{padding-bottom:2px;border-bottom:0;font-size:.94rem}
+  .aid-list dd{padding-top:2px}
+}
+@media(prefers-reduced-motion:reduce){.topic-toggle{transition:none}}
+.roof-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.roof-card{display:grid;grid-template-rows:76px auto 1fr;gap:7px;min-width:0;padding:16px;background:#fff}
+.roof-card svg{width:100%;height:76px}
+.roof-card-head{display:flex;align-items:baseline;gap:9px}
+.roof-card-head span{color:var(--roof-accent);font:900 .85rem/1 var(--display);font-variant-numeric:tabular-nums}
+.roof-card h5{margin:0;font:850 1.08rem/1.2 var(--display)}
+.roof-card p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.45}
+.roof-structure{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px;align-items:stretch}
+.roof-frame-drawing{display:grid;place-items:center;min-height:260px;padding:14px;background:#fff}
+.roof-frame-drawing svg{width:100%;height:auto}
+.roof-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.roof-part{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-content:start;padding:10px;background:#fff}
+.roof-part b{display:grid;place-items:center;width:28px;height:28px;background:var(--part-color);color:#fff;font:900 .88rem/1 var(--display)}
+.roof-part strong{display:block;margin:2px 0 3px;font:800 .91rem/1.2 var(--display)}
+.roof-part span{display:block;color:var(--ink-soft);font-size:.82rem;line-height:1.35}
+.load-path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none;counter-reset:load}
+.load-path li{position:relative;display:grid;align-content:center;min-height:100px;padding:14px 12px;background:#16232b;color:#fff;text-align:center;font:800 .93rem/1.3 var(--display)}
+.load-path li::before{counter-increment:load;content:"0" counter(load);display:block;margin-bottom:8px;color:var(--yellow);font:900 1.1rem/1 var(--display)}
+.load-path li+li::after{content:"→";position:absolute;left:-12px;top:calc(50% - .6em);z-index:1;color:#c2410c;font:900 1.1rem/1 var(--display)}
+.structure-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.structure-type{padding:16px;background:#fff;border-top:5px solid var(--type-color)}
+.structure-type h5{margin:0 0 7px;font:850 1.08rem/1.2 var(--display)}
+.structure-type p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.45}
+.structure-type .span-note{display:block;margin-top:8px;color:var(--ink);font-weight:700;font-size:.86rem}
+@media(max-width:700px){
+  .roof-structure{grid-template-columns:1fr}
+  .roof-frame-drawing{min-height:0}
+  .load-path{grid-template-columns:1fr}
+  .load-path li{min-height:70px}
+  .load-path li+li::after{content:"↓";left:calc(50% - .35em);top:-11px}
+}
+@media(max-width:440px){.roof-parts{grid-template-columns:1fr}}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.tool-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;min-width:0;padding:12px;background:#fff}
+.tool-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--paper)}
+.tool-card h5{margin:0 0 5px;font:850 1rem/1.2 var(--display)}
+.tool-card p{margin:0;color:var(--ink-soft);font-size:.88rem;line-height:1.4}
+@media(max-width:440px){.tool-card{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:10px}}
 </style>
 </head>
 <body>
@@ -143,18 +255,18 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       <span class="go">Tananyag megnyitása <span aria-hidden="true">→</span></span>
     </a>
 
-    <a class="card safe" href="tetoszerkezet-lepcso.html">
+    <a class="card safe exam" href="#vizsga-felkeszules">
       <div class="icon" aria-hidden="true">
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#16232B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22 20 6l17 16"/><path d="M12 14v14M28 14v14M8 28h24"/><path d="M14 36h4v-3h4v-3h4"/></svg>
       </div>
-      <h2>Tetőszerkezet és lépcső</h2>
-      <p>Témazáró B: állószékes fedélszék, az épület szerkezeti elemei, lépcsőfogalmak és lépcsőméretezés.</p>
+      <h2>VIZSGA</h2>
+      <p>Vizsgafelkészítő részek burkolóknak, lenyitható jegyzetekkel és példakérdésekkel.</p>
       <ul>
-        <li>Magyarázat képekkel, lépésről lépésre</li>
-        <li>Képes feladatok: nevek a helyükre kattintással</li>
-        <li>Pontozott gyakorló teszt, hibalistával</li>
+        <li>Munkabaleset: felismerés és megelőzés</li>
+        <li>Tetőformák és fedélszékek</li>
+        <li>Eszközismeret képekkel, teszt nélküli példakérdésekkel</li>
       </ul>
-      <span class="go">Tananyag és teszt megnyitása <span aria-hidden="true">→</span></span>
+      <span class="go">Felkészítő megnyitása <span aria-hidden="true">→</span></span>
     </a>
 
     <a class="card proj" href="epuletszerkezetek.html">
@@ -171,6 +283,516 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       <span class="go">PDF előnézet megnyitása <span aria-hidden="true">→</span></span>
     </a>
   </div>
+
+  <section class="exam-prep" id="vizsga-felkeszules" aria-labelledby="exam-prep-title">
+    <header class="exam-heading">
+      <p class="eyebrow">Vizsgafelkészítő · 1–2. rész</p>
+      <h2 id="exam-prep-title">Burkoló vizsgafelkészítő</h2>
+      <p>Lenyitható, ábrákkal és példakérdésekkel kiegészített jegyzetek burkoló szakmai témákhoz.</p>
+    </header>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">01</span>
+        <span class="topic-title"><strong>Munkabaleset</strong><small>Fogalom · veszélyek · teendők · mintakérdések</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic" aria-labelledby="accident-infographic-title">
+          <div class="infographic-intro">
+            <div>
+              <h3 id="accident-infographic-title">Előzd meg. Tedd biztonságossá. Jelentsd.</h3>
+              <p>A burkolásnál egy éles lap, a szálló por, a nedves padló vagy egy hibás gép is sérüléshez vezethet. Ismerd fel a veszélyt, és ne hagyd szó nélkül.</p>
+            </div>
+            <aside class="infographic-aside">
+              <strong>Röviden a fogalom</strong>
+              A munkabaleset a szervezett munkavégzés során vagy azzal összefüggésben bekövetkező, egészségkárosodást okozó baleset, a törvényi feltételek szerint.
+            </aside>
+          </div>
+
+          <section class="infographic-section" aria-labelledby="accident-steps-title">
+            <h4 id="accident-steps-title">Három dologból áll össze</h4>
+            <div class="definition-flow">
+              <div class="definition-step" style="--step-color:#005eb8">
+                <span>01</span><strong>Munkavégzés</strong>
+                <p>Szervezett munka közben vagy azzal összefüggő helyzet.</p>
+              </div>
+              <div class="definition-step" style="--step-color:#c2410c">
+                <span>02</span><strong>Baleset</strong>
+                <p>Váratlan esemény történik, például vágás, esés vagy áramütés.</p>
+              </div>
+              <div class="definition-step" style="--step-color:#b42318">
+                <span>03</span><strong>Egészségkárosodás</strong>
+                <p>A baleset sérülést vagy más egészségkárosodást okoz.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="accident-risks-title">
+            <h4 id="accident-risks-title">Hol leselkedik veszély a burkoláskor?</h4>
+            <div class="risk-list">
+              <div class="risk-item" style="--risk-color:#b42318">
+                <div><strong>Éles lap, vágógép, leeső szerszám</strong><p>Vágást, zúzódást vagy szemsérülést okozhat. Vágáskor a szemvédelem és a gép védőburkolata is fontos.</p></div>
+              </div>
+              <div class="risk-item" style="--risk-color:#e5a900">
+                <div><strong>Por, ragasztó és vegyszerek</strong><p>A por légzőszervi ártalmat, a cementes vagy vegyi anyag bőrirritációt, marást vagy allergiás reakciót okozhat.</p></div>
+              </div>
+              <div class="risk-item" style="--risk-color:#005eb8">
+                <div><strong>Nedves padló, sérült kábel, hibás gép</strong><p>Elcsúszás, áramütés, égés vagy tűz lehet a következmény. Hibás eszközzel ne folytasd a munkát.</p></div>
+              </div>
+              <div class="risk-item" style="--risk-color:#00843d">
+                <div><strong>Nehéz lapok, rossz emelés, tartós térdelés</strong><p>Túlterhelheti a hátat és a térdet. Tartsd a terhet közel, kerüld a csavaró mozdulatot, és kérj segítséget vagy használj segédeszközt.</p></div>
+              </div>
+              <div class="risk-item" style="--risk-color:#6938a5">
+                <div><strong>Rendetlen, rosszul megvilágított munkaterület</strong><p>A szabadon hagyott kábelek, törött lapok és eltorlaszolt utak botlást, esést vagy mások sérülését okozhatják.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="accident-response-title">
+            <h4 id="accident-response-title">Ha baleset történik</h4>
+            <div class="response-steps">
+              <div class="response-step"><strong>Állítsd meg a veszélyt</strong><p>Csak akkor avatkozz be, ha ezzel nem veszélyezteted magad. Áramütésnél előbb biztonságosan szüntesd meg az áramforrást.</p></div>
+              <div class="response-step"><strong>Védd a sérültet és a többieket</strong><p>Figyelmeztesd a közelben lévőket, biztosítsd a helyszínt, és ne idézz elő újabb balesetet.</p></div>
+              <div class="response-step"><strong>Hívj segítséget</strong><p>Súlyos sérülésnél vagy áramütésnél hívd a 112-t. Esés után a sérültet ne mozgasd szükségtelenül.</p></div>
+              <div class="response-step"><strong>Jelentsd haladéktalanul</strong><p>A munkabalesetet azonnal jelezd a munkáltatónak vagy a munkavezetőnek.</p></div>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="first-aid-title">
+            <h4 id="first-aid-title">Gyors elsősegély-emlékeztető</h4>
+            <dl class="aid-list">
+              <dt>Vágási sérülés</dt><dd>Vérzéscsillapítás és steril fedés; súlyos sérülésnél mentő.</dd>
+              <dt>Por a szemben</dt><dd>Óvatos öblítés tiszta vízzel; szükség esetén orvosi ellátás.</dd>
+              <dt>Vegyszer a szemben</dt><dd>Azonnali, bő vizes öblítés és sürgős orvosi segítség.</dd>
+              <dt>Áramütés</dt><dd>Az áramforrást csak biztonságosan szüntesd meg, majd hívj segítséget; szükség esetén újraélesztés.</dd>
+              <dt>Esés vagy súlyos sérülés</dt><dd>Biztosítsd a helyszínt, hívd a 112-t, és kerüld a sérült szükségtelen mozgatását.</dd>
+            </dl>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="accident-roles-title">
+            <h4 id="accident-roles-title">Kinek mi a feladata?</h4>
+            <div class="roles">
+              <div class="role" style="--role-color:#005eb8">
+                <h5>Munkavállaló</h5>
+                <ul>
+                  <li>Betartja az oktatáson tanultakat, rendeltetésszerűen használja az eszközöket és a védőfelszerelést.</li>
+                  <li>Rendben tartja a munkaterületet, és haladéktalanul jelzi a veszélyt vagy a balesetet.</li>
+                  <li>Nem veszélyezteti saját vagy mások testi épségét. Saját közvetlen és súlyos veszélyeztetettsége esetén megtagadhatja, mások ilyen veszélyeztetése esetén meg kell tagadnia a munkát.</li>
+                </ul>
+              </div>
+              <div class="role" style="--role-color:#c2410c">
+                <h5>Munkáltató</h5>
+                <ul>
+                  <li>Biztosítja a biztonságos munkavégzés feltételeit és felméri a kockázatokat.</li>
+                  <li>Gondoskodik a szükséges oktatásról, megfelelő munkaeszközökről és védőeszközökről.</li>
+                  <li>Kivizsgálja és a szabályok szerint dokumentálja a munkabalesetet.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <p class="study-note"><strong>Fontos:</strong> ez a jegyzet tanulási célú összefoglaló. Munka közben kövesd a munkavédelmi oktatáson tanultakat és a helyszíni eljárásrendet. Vészhelyzetben hívd a 112-t.</p>
+
+          <section class="infographic-section" aria-labelledby="sample-questions-title">
+            <h4 id="sample-questions-title">Példakérdések – nem teszt</h4>
+            <ol class="sample-questions">
+              <li>Mit nevezünk munkabalesetnek a tananyag szerint?</li>
+              <li>Sorolj fel három burkolás közben előforduló veszélyforrást, és mondd el, milyen sérülést okozhatnak.</li>
+              <li>Miért veszélyes a száraz csempevágás megfelelő por- és szemvédelem nélkül?</li>
+              <li>Mit teszel, ha sérült kábelű elektromos gépet találsz egy nedves munkaterületen?</li>
+              <li>Mi a teendő, ha vegyszer fröccsen valakinek a szemébe?</li>
+              <li>Mit kell tenni esés vagy súlyos sérülés esetén, és miért nem szabad a sérültet feleslegesen mozgatni?</li>
+              <li>Kinek kell haladéktalanul jelenteni a munkabalesetet, és ki végzi a kivizsgálást?</li>
+              <li>Milyen feltételek mellett tagadhatja meg a munkavállaló a munkavégzést?</li>
+            </ol>
+          </section>
+
+          <div class="source-links">
+            <p>Forrás: a PDF I. Tananyagának munkabalesetekről és elsősegélyről szóló részei. A II. beadandó gyakorlati feladat kimaradt.</p>
+            <a href="forras/vizsga/Munka%20%C3%A9s%20k%C3%B6rnyezetv%C3%A9delem.pdf" target="_blank" rel="noopener">Eredeti PDF megnyitása ↗</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">02</span>
+        <span class="topic-title"><strong>Tetőformák és fedélszékek</strong><small>Alapformák · szerkezeti elemek · fedélszék-típusok</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic" aria-labelledby="roof-infographic-title">
+          <div class="infographic-intro">
+            <div>
+              <h3 id="roof-infographic-title">Ismerd fel a tető alakját, kövesd a terhek útját.</h3>
+              <p>A tető védi az épületet az időjárástól. A formáját az alaprajz, a helyi előírások és a tetőtér tervezett használata is befolyásolja.</p>
+            </div>
+            <aside class="infographic-aside">
+              <strong>Két fogalom, amit ne keverj össze</strong>
+              A <b>tetőforma</b> a tetősíkok alakját írja le. A <b>fedélszék</b> a magastető teherhordó váza.
+            </aside>
+          </div>
+
+          <section class="infographic-section" aria-labelledby="roof-forms-title">
+            <h4 id="roof-forms-title">10 tetőforma egy pillantásra</h4>
+            <div class="roof-gallery">
+              <article class="roof-card" style="--roof-accent:#c2410c">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M18 18h114v48H18z" fill="#fff0d6" stroke="#16232b" stroke-width="2.5"/>
+                  <path d="m18 18 30 18h54l30-18M18 66l30-18h54l30 18M48 36v12m54-12v12" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <div class="roof-card-head"><span>01</span><h5>Kontytető</h5></div>
+                <p>Négy irányba lejt; a végeken kontysíkok zárják le, oromfal nélkül. Szélnek jól ellenáll, de kisebb lehet a tetőtér.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#b42318">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M20 66V40l55-28 55 28v26" fill="#fde8e6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="m20 40 22 4 33-32 33 32 22-4" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M42 44v22m66-22v22" stroke="#16232b" stroke-width="2"/>
+                </svg>
+                <div class="roof-card-head"><span>02</span><h5>Csonkakontytető</h5></div>
+                <p>A nyeregtető és a kontytető közötti forma: az oromfal felső részét rövid kontysík vágja le.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#005eb8">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M24 66V40l51-29 51 29v26" fill="#e6f0fa" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M24 40h102M75 11v55" fill="none" stroke="#005eb8" stroke-width="3"/>
+                  <path d="M24 40 75 11l51 29" fill="none" stroke="#16232b" stroke-width="2.5"/>
+                </svg>
+                <div class="roof-card-head"><span>03</span><h5>Nyeregtető</h5></div>
+                <p>Két tetősík fut össze a gerincnél; a rövid végeken háromszög alakú oromfal látható. Egyszerű, gyakori forma.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#00843d">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M25 67V37l100-27v57" fill="#e3f3e8" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M25 37h100" fill="none" stroke="#00843d" stroke-width="3"/>
+                  <path d="M25 67h100M25 37v30m100-57v57" fill="none" stroke="#16232b" stroke-width="2"/>
+                </svg>
+                <div class="roof-card-head"><span>04</span><h5>Félnyeregtető</h5></div>
+                <p>Egyetlen tetősíkja egy irányba lejt. Bővítésnél és telekhatárra épített épületnél is használható.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#6938a5">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="m27 59 48-40 48 40-48 18z" fill="#eee7f6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M75 12v7M27 59l48-40 48 40M75 19v58" fill="none" stroke="#6938a5" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <div class="roof-card-head"><span>05</span><h5>Sátortető</h5></div>
+                <p>Négyzetes vagy sokszögű alaprajz fölött a ferde síkok egy csúcsban találkoznak; nincs gerincvonala.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#c2410c">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M25 67V31l15 4 35-24 35 24 15-4v36" fill="#fff0d6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="m25 31 15 4 35-24 35 24 15-4" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M40 35v32m70-32v32" stroke="#16232b" stroke-width="2"/>
+                </svg>
+                <div class="roof-card-head"><span>06</span><h5>Manzárdtető</h5></div>
+                <p>Tört tetősíkú: az alsó rész meredekebb, a felső laposabb. Így több hasznos tetőtéri hely alakítható ki.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#005eb8">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M25 66V25h100v41" fill="#e6f0fa" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="m25 25 100 2" fill="none" stroke="#005eb8" stroke-width="4"/>
+                  <path d="M35 32h82" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="4 4"/>
+                  <path d="M25 66h100" stroke="#16232b" stroke-width="2"/>
+                </svg>
+                <div class="roof-card-head"><span>07</span><h5>Lapostető</h5></div>
+                <p>Nem teljesen sík: kis lejtést kap a csapadék elvezetéséhez. Attika és belső összefolyó is jellemző lehet.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#00843d">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M18 66V43l24-27 24 27V16l24 27V16l24 27v23" fill="#e3f3e8" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M42 16v27m24-27v27m24-27v27m24-27v27" stroke="#00843d" stroke-width="3"/>
+                  <path d="M18 66h96" stroke="#16232b" stroke-width="2"/>
+                </svg>
+                <div class="roof-card-head"><span>08</span><h5>Fűrésztető</h5></div>
+                <p>Ismétlődő, aszimmetrikus tetősíkok sora. Az üvegezett, meredek oldalak természetes fényt adnak a csarnoknak.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#b42318">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M18 20h72v45H18zM56 42h76v23H56z" fill="#fde8e6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="m18 20 24 16 48-16m-34 22 24 12 52-12M90 20v45m-34-23v23" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+                <div class="roof-card-head"><span>09</span><h5>Összetett tető</h5></div>
+                <p>L vagy T alakú alaprajznál több tetőszárny találkozik. A befelé forduló síkok között vápa gyűjti a vizet.</p>
+              </article>
+
+              <article class="roof-card" style="--roof-accent:#6938a5">
+                <svg viewBox="0 0 150 84" aria-hidden="true">
+                  <path d="M20 66V51a55 35 0 0 1 110 0v15" fill="#eee7f6" stroke="#16232b" stroke-width="2.5"/>
+                  <path d="M20 66h110M29 51a46 29 0 0 1 92 0" fill="none" stroke="#6938a5" stroke-width="3"/>
+                  <path d="M38 66V47m74 19V47" stroke="#16232b" stroke-width="2"/>
+                </svg>
+                <div class="roof-card-head"><span>10</span><h5>Dongatető és héj</h5></div>
+                <p>Íves dongatető vagy kettős görbületű héjszerkezet; nagy fesztávú csarnokok és közösségi terek fedésére.</p>
+              </article>
+            </div>
+            <p class="study-note">A rajzok vázlatok, nem méretarányos építészeti tervek.</p>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="roof-frame-title">
+            <h4 id="roof-frame-title">A fedélszék: a tető teherhordó váza</h4>
+            <p class="lead">A fedélszék a héjalás önsúlyát, a szél és a hó terhét a teherhordó falakra, illetve a födémre vezeti.</p>
+            <div class="roof-structure">
+              <figure class="roof-frame-drawing">
+                <svg viewBox="0 0 760 340" role="img" aria-labelledby="frame-svg-title frame-svg-desc">
+                  <title id="frame-svg-title">Kétállószékes fedélszék sematikus keresztmetszete</title>
+                  <desc id="frame-svg-desc">A rajzon a számozott jelölések a talpszelemen, szarufa, derékszelemen, taréjszelemen, székoszlop, fogópár, könyökfa, valamint a lécezés és héjalás helyét mutatják.</desc>
+                  <path d="M135 160 380 36 625 160" fill="none" stroke="#c2410c" stroke-width="13" stroke-linejoin="round"/>
+                  <path d="M148 166 380 48 612 166" fill="none" stroke="#16232b" stroke-width="8" stroke-linejoin="round"/>
+                  <path d="M155 175 380 60 605 175" fill="none" stroke="#f2c200" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M165 174v116m430-116v116M130 290h500" fill="none" stroke="#16232b" stroke-width="6"/>
+                  <path d="M165 174h30m400 0h30" fill="none" stroke="#005eb8" stroke-width="12"/>
+                  <path d="M280 110v180m200-180v180" fill="none" stroke="#00843d" stroke-width="8"/>
+                  <path d="M280 110h-15m215 0h-15" fill="none" stroke="#00843d" stroke-width="12"/>
+                  <path d="M180 220h400" fill="none" stroke="#6938a5" stroke-width="8"/>
+                  <path d="m280 210 45-85m155 85-45-85" fill="none" stroke="#b42318" stroke-width="8"/>
+                  <path d="M365 52h30" fill="none" stroke="#005eb8" stroke-width="12"/>
+                  <g font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">
+                    <g><circle cx="175" cy="174" r="15" fill="#005eb8"/><text x="175" y="180" fill="#fff">1</text></g>
+                    <g><circle cx="245" cy="118" r="15" fill="#c2410c"/><text x="245" y="124" fill="#fff">2</text></g>
+                    <g><circle cx="280" cy="110" r="15" fill="#00843d"/><text x="280" y="116" fill="#fff">3</text></g>
+                    <g><circle cx="380" cy="48" r="15" fill="#005eb8"/><text x="380" y="54" fill="#fff">4</text></g>
+                    <g><circle cx="280" cy="194" r="15" fill="#00843d"/><text x="280" y="200" fill="#fff">5</text></g>
+                    <g><circle cx="380" cy="220" r="15" fill="#6938a5"/><text x="380" y="226" fill="#fff">6</text></g>
+                    <g><circle cx="318" cy="146" r="15" fill="#b42318"/><text x="318" y="152" fill="#fff">7</text></g>
+                    <g><circle cx="314" cy="76" r="15" fill="#c2410c"/><text x="314" y="82" fill="#fff">8</text></g>
+                  </g>
+                </svg>
+              </figure>
+              <ol class="roof-parts">
+                <li class="roof-part" style="--part-color:#005eb8"><b>1</b><div><strong>Talpszelemen</strong><span>A fal tetején fogadja a szarufák alsó végét, elosztja a terhet.</span></div></li>
+                <li class="roof-part" style="--part-color:#c2410c"><b>2</b><div><strong>Szarufa</strong><span>A tető lejtésében fut; erre kerül a lécezés és a fedés.</span></div></li>
+                <li class="roof-part" style="--part-color:#00843d"><b>3</b><div><strong>Derékszelemen</strong><span>Közbenső alátámasztást ad a szarufáknak.</span></div></li>
+                <li class="roof-part" style="--part-color:#005eb8"><b>4</b><div><strong>Taréjszelemen</strong><span>A gerinc alatt támasztja a szarufák felső találkozását.</span></div></li>
+                <li class="roof-part" style="--part-color:#00843d"><b>5</b><div><strong>Székoszlop</strong><span>A szelemen terhét a födémre vagy belső falra vezeti.</span></div></li>
+                <li class="roof-part" style="--part-color:#6938a5"><b>6</b><div><strong>Fogópár</strong><span>Összeköti a szemközti szarufákat és gátolja a szétcsúszást.</span></div></li>
+                <li class="roof-part" style="--part-color:#b42318"><b>7</b><div><strong>Könyökfa</strong><span>Ferde merevítő, amely stabilizálja a szerkezetet.</span></div></li>
+                <li class="roof-part" style="--part-color:#c2410c"><b>8</b><div><strong>Lécezés és héjalás</strong><span>A fedés alátámasztása és a külső vízzáró réteg.</span></div></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="roof-load-title">
+            <h4 id="roof-load-title">Így halad tovább a tető terhe</h4>
+            <ol class="load-path">
+              <li>Héjalás</li>
+              <li>Lécezés</li>
+              <li>Szarufák</li>
+              <li>Szelemenek és oszlopok</li>
+              <li>Teherhordó falak és födém</li>
+            </ol>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="roof-frames-title">
+            <h4 id="roof-frames-title">Fedélszék-típusok</h4>
+            <div class="structure-types">
+              <article class="structure-type" style="--type-color:#005eb8">
+                <h5>Üres (szarufás) fedélszék</h5>
+                <p>A szemközti szarufák egymásnak támaszkodnak; belső székoszlop nélkül készül.</p>
+                <span class="span-note">A dokumentum példája: kisebb fesztáv, kb. 6–8 m-ig.</span>
+              </article>
+              <article class="structure-type" style="--type-color:#c2410c">
+                <h5>Állószékes fedélszék</h5>
+                <p>A szelemeneket függőleges székoszlopok támasztják alá. Egy-, két- vagy háromállószékes változata lehet.</p>
+                <span class="span-note">A dokumentum példája: közepes fesztáv, kb. 8–12 m.</span>
+              </article>
+              <article class="structure-type" style="--type-color:#00843d">
+                <h5>Dűltszékes fedélszék</h5>
+                <p>A székoszlopok ferdén állnak, így kevesebb függőleges akadály marad a padlástérben.</p>
+              </article>
+              <article class="structure-type" style="--type-color:#b42318">
+                <h5>Függesztőműves fedélszék</h5>
+                <p>Ferde dúcok és függesztőelemek vezetik a terheket a külső főfalakhoz; nagyobb belső tér áthidalására alkalmas.</p>
+                <span class="span-note">A dokumentum példája: kb. 10–18 m fesztáv.</span>
+              </article>
+              <article class="structure-type" style="--type-color:#6938a5">
+                <h5>Szeglemezes rácsostartó</h5>
+                <p>Üzemben előregyártott fa rácsostartó, acél szeglemezes kapcsolatokkal. A tetőtér általában nem beépíthető.</p>
+                <span class="span-note">A dokumentum példája: kb. 10–25 m fesztáv.</span>
+              </article>
+            </div>
+            <p class="study-note">A fesztávok a forrásdokumentum tájékoztató példái; nem helyettesítik a konkrét tető méretezését vagy szakember tervét.</p>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="roof-questions-title">
+            <h4 id="roof-questions-title">Példakérdések – nem teszt</h4>
+            <ol class="sample-questions">
+              <li>Miben különbözik a nyeregtető a kontytetőtől az oromfalak és a tetősíkok alapján?</li>
+              <li>Miért nevezhető a csonkakontytető átmenetnek a nyeregtető és a kontytető között?</li>
+              <li>Hogyan találkoznak a tetősíkok a sátortető csúcsánál?</li>
+              <li>Miben tér el a manzárdtető alsó és felső tetősíkjának hajlása?</li>
+              <li>Miért nem teljesen vízszintes a lapostető, és mi a vápa feladata egy összetett tetőnél?</li>
+              <li>Miért alkalmaznak fűrésztetőt műhelyekben vagy ipari csarnokokban?</li>
+              <li>Sorold fel a fedélszék főbb elemeit, és magyarázd el a szarufa és a talpszelemen feladatát.</li>
+              <li>Hogyan halad át a tető terhe a fedésből az épület teherhordó szerkezetére?</li>
+              <li>Mi a különbség az üres és az állószékes fedélszék alátámasztása között?</li>
+              <li>Melyik fedélszék-típusnál használnak üzemben előregyártott rácsostartókat, és mi a tetőtér korlátja?</li>
+            </ol>
+          </section>
+
+          <div class="source-links">
+            <p>Forrás: Tetőformák és fedélszékek szerkezettana. Az ábrák szemléltető vázlatok.</p>
+            <a href="forras/vizsga/Tetoformak_es_fedelszekek.docx" target="_blank" rel="noopener">Eredeti dokumentum megnyitása ↗</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">03</span>
+        <span class="topic-title"><strong>Eszközök</strong><small>Felismerés · felhasználás · biztonságos választás</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic" aria-labelledby="tools-infographic-title">
+          <div class="infographic-intro">
+            <div>
+              <h3 id="tools-infographic-title">Ismerd fel az eszközt, és tudd, mire való.</h3>
+              <p>A megfelelő szerszám pontosabb munkát és kevesebb hibát jelent. Használat előtt ellenőrizd, hogy ép-e, és a feladathoz való-e.</p>
+            </div>
+            <aside class="infographic-aside">
+              <strong>Biztonsági emlékeztető</strong>
+              Vágásnál, fúrásnál és keverésnél viselj a kockázatnak megfelelő védőeszközt; a gépeket csak ép állapotban használd.
+            </aside>
+          </div>
+
+          <section class="infographic-section" aria-labelledby="tools-gallery-title">
+            <h4 id="tools-gallery-title">Burkolóeszközök képekkel</h4>
+            <div class="tool-grid">
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/01-terdvedo.svg" alt="Két térdvédő hevederekkel és párnázott előlappal." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Térdvédő</h5><p>Hosszan tartó térdelésnél csökkenti a térdre jutó nyomást és kényelmesebbé teszi a munkát.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/02-kevero.svg" alt="Elektromos habarcskeverő spirálos keverőszárral." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Keverő</h5><p>Ragasztó, fuga vagy más keverék egyenletes összekeverésére szolgál; a termék előírását kövesd.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/03-spiralos-furoszar.svg" alt="Spirál alakú habarcskeverő fúrószár." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Spirálos fúrószár</h5><p>A keverőgépbe fogott spirál a poranyagot és a vizet dolgozza össze.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/04-glettvas.svg" alt="Sima élű, fogantyús glettvas." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Glettvas</h5><p>Felületet simít, glettet vagy vékony anyagréteget terít el.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/05-vedoszemcsi.svg" alt="Átlátszó lencséjű védőszemüveg." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Védőszemüveg</h5><p>Repülő szilánkok, por és fröccsenő anyag ellen védi a szemet.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/06-tolomero.svg" alt="Mérőpofás tolómérő skálával." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Tolómérő</h5><p>Kisebb tárgyak, vastagságok és belső méretek pontosabb mérésére használható.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/07-colostok.svg" alt="Kihajtható, tagolt colostok." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Colostok</h5><p>Helyszíni hossz- és távolságméréshez használható összecsukható mérőléc.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/08-tokos-vizmertek.svg" alt="Hosszúkás tokos vízmérték beépített libellával." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Tokos vízmérték</h5><p>Rövid felületek vízszintességének és függőlegességének ellenőrzésére való.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/09-acsceruza.svg" alt="Hegyes ácsceruza." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Ácsceruza</h5><p>Méretek, vágási vonalak és illesztések megjelölésére használható.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/10-zsinor.svg" alt="Feltekert kitűzőzsinór kihúzott zsinórvéggel." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Zsinór</h5><p>Egyenes vezetővonal vagy burkolási sor kitűzésére segít.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/11-lyukfuresz.svg" alt="Fogazott peremű, kör alakú lyukfűrész." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Lyukfűrész</h5><p>Kör alakú nyílás készítésére használható; a lap anyagához való típust válaszd.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/12-csempevago.svg" alt="Vezetősínes kézi csempevágó törőkerékkel." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Csempevágó</h5><p>Burkolólap egyenes karcolására és a vágás mentén történő eltörésére szolgál.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/13-egyenes-lec.svg" alt="Hosszú, egyenes ellenőrzőléc jelölésekkel." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Egyenes léc</h5><p>Nagyobb felület síkjának és egyenességének ellenőrzésére, illetve vezetésre használható.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/14-habarcslehuzo.svg" alt="Fogantyús habarcslehúzó széles lehúzóéllel." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Fogantyús habarcslehúzó</h5><p>Habarcs vagy ágyazóanyag elterítésére és lehúzására használható.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/15-serpenyo-fandli.svg" alt="Fándli, vagyis kézi habarcsserpenyő fogantyúval." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Serpenyő (fándli)</h5><p>Kisebb adag habarcs vagy ragasztó felvételére és kézi mozgatására való.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/16-komuveskanal.svg" alt="Háromszögletű kőműveskanál nyéllel." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Kőműveskanál</h5><p>Habarcs felvételére, adagolására és kisebb felületen történő elterítésére szolgál.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/17-fogas-glettvas.svg" alt="Fogazott élű glettvas ragasztó terítéséhez." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Fogas glettvas</h5><p>Ragasztót egyenletes bordákban terít; a fogméretet az anyaghoz és a laphoz kell választani.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/18-festohenger.svg" alt="Festőhenger kengyellel és nyéllel." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Festőhenger</h5><p>Alapozó vagy más, hengerrel felhordható bevonat egyenletes eloszlatására való.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/19-lehuzoracs.svg" alt="Festéklehúzó rács párhuzamos bordákkal." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Lehúzórács</h5><p>A festőhengerre tapadt felesleges anyag lehúzására és eloszlatására szolgál.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/20-csokulcs.svg" alt="Állítható pofájú csőkulcs." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Csőkulcs</h5><p>Csövek és szerelvények megfogására, illetve menetes kötések szerelésére használható.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/21-kinyomopisztoly.svg" alt="Tömítőanyag-kazettához való kinyomópisztoly." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Kinyomópisztoly</h5><p>Kazettás szilikon vagy tömítőanyag szabályozott kinyomására használható.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/22-csavarszorito.svg" alt="F alakú csavarszorító állítható szorítópofával." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Csavarszorító</h5><p>Munkadarabok rögzítésére és összeszorítására használható vágás vagy illesztés közben.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/23-vizmertek.svg" alt="Hagyományos vízmérték buborékos libellával." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Vízmérték</h5><p>Felületek vízszintességének vagy függőlegességének ellenőrzésére szolgál.</p></div>
+              </article>
+              <article class="tool-card">
+                <img src="forras/vizsga/eszkozok/24-tomlo-vizmertek.svg" alt="Két átlátszó csövet összekötő tömlő-vízmérték." width="160" height="120" loading="lazy" decoding="async">
+                <div><h5>Tömlő-vízmérték</h5><p>Vízzel telt tömlővel azonos magasság jelölhető ki egymástól távoli pontokon.</p></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="tools-questions-title">
+            <h4 id="tools-questions-title">Példakérdések – nem teszt</h4>
+            <ol class="sample-questions">
+              <li>Mire használjuk a tokos vízmértéket, és mikor lehet hasznos a tömlő-vízmérték?</li>
+              <li>Mi a különbség a sima glettvas és a fogas glettvas feladata között?</li>
+              <li>Melyik eszközzel készítenél egyenes vágást burkolólapon, és melyikkel kör alakú nyílást?</li>
+              <li>Miért fontos a védőszemüveg csempevágás és fúrás közben?</li>
+              <li>Milyen feladatot végez a keverőgép spirálos szára?</li>
+              <li>Mire való a colostok, és mikor lehet pontosabb választás a tolómérő?</li>
+              <li>Hogyan segíti a festőhenger munkáját a lehúzórács?</li>
+              <li>Melyik eszközzel adagolnál habarcsot, és melyikkel húznád el nagyobb felületen?</li>
+            </ol>
+          </section>
+
+          <p class="study-note">A képek saját készítésű, helyben tárolt SVG-illusztrációk; internetkapcsolat nélkül is betöltődnek.</p>
+        </article>
+      </div>
+    </details>
+
+    <p class="source-links"><span>További tananyag:</span> <a href="tetoszerkezet-lepcso.html">Tetőszerkezet és lépcső – témazáró anyag</a></p>
+  </section>
 </main>
 </body>
 </html>

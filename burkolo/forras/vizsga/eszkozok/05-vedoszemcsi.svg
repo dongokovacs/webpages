@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title">
+<title id="title">Védőszemüveg</title>
+<rect x="4" y="4" width="152" height="112" rx="5" fill="#f7f7f4"/>
+<path d="M20 101h120" stroke="#c3c9cc" stroke-width="2"/>
+<path d="M20 46h14l5 8h30l7-8h14l7 8h30l5-8h14" fill="none" stroke="#16232b" stroke-width="5" stroke-linejoin="round"/><path d="M39 54h30l-4 28H48zM91 54h30l-5 28h-17z" fill="#005eb8" fill-opacity=".2" stroke="#005eb8" stroke-width="4"/><path d="M47 61l13 13m41-13 13 13" stroke="#f2c200" stroke-width="3"/>
+</svg>
