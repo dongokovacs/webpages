@@ -121,16 +121,20 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
   .aid-list dd{padding-top:2px}
 }
 @media(prefers-reduced-motion:reduce){.topic-toggle{transition:none}}
+.roof-source-figures{display:grid;gap:10px}
+.roof-source-figure{margin:0;padding:8px;background:#fff}
+.roof-source-figure img{display:block;width:100%;height:auto}
+.roof-source-figure figcaption{padding:9px 4px 2px;color:var(--ink-soft);font-size:.9rem}
 .roof-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
-.roof-card{display:grid;grid-template-rows:76px auto 1fr;gap:7px;min-width:0;padding:16px;background:#fff}
-.roof-card svg{width:100%;height:76px}
+.roof-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;background:#fff}
 .roof-card-head{display:flex;align-items:baseline;gap:9px}
 .roof-card-head span{color:var(--roof-accent);font:900 .85rem/1 var(--display);font-variant-numeric:tabular-nums}
 .roof-card h5{margin:0;font:850 1.08rem/1.2 var(--display)}
 .roof-card p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.45}
-.roof-structure{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:8px;align-items:stretch}
-.roof-frame-drawing{display:grid;place-items:center;min-height:260px;padding:14px;background:#fff}
-.roof-frame-drawing svg{width:100%;height:auto}
+.roof-structure{display:grid;grid-template-columns:1fr;gap:8px;align-items:stretch}
+.roof-frame-drawing{margin:0;padding:8px;background:#fff}
+.roof-frame-drawing img{display:block;width:100%;height:auto}
+.roof-frame-drawing figcaption{padding:9px 4px 2px;color:var(--ink-soft);font-size:.9rem}
 .roof-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
 .roof-part{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-content:start;padding:10px;background:#fff}
 .roof-part b{display:grid;place-items:center;width:28px;height:28px;background:var(--part-color);color:#fff;font:900 .88rem/1 var(--display)}
@@ -438,102 +442,75 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
           </div>
 
           <section class="infographic-section" aria-labelledby="roof-forms-title">
-            <h4 id="roof-forms-title">10 tetőforma egy pillantásra</h4>
+            <h4 id="roof-forms-title">A tetőformák ábrái a forrásdokumentumból</h4>
+            <div class="roof-source-figures">
+              <figure class="roof-source-figure">
+                <a href="forras/vizsga/tetoformak-01-alapformak.jpeg" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/tetoformak-01-alapformak.jpeg" alt="A dokumentum első ábrája: kontytető, csonkakontytető, nyeregtető és félnyeregtető térbeli modelljei és felülnézeti rajzai." loading="lazy" decoding="async">
+                </a>
+                <figcaption>1–4. Konty-, csonkakonty-, nyereg- és félnyeregtető, térbeli modellel és felülnézeti alaprajzzal.</figcaption>
+              </figure>
+              <figure class="roof-source-figure">
+                <a href="forras/vizsga/tetoformak-02-alapformak.jpeg" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/tetoformak-02-alapformak.jpeg" alt="A dokumentum második ábrája: sátortető, manzárdtető, attikás lapostető és fűrésztető térbeli modelljei és felülnézetei." loading="lazy" decoding="async">
+                </a>
+                <figcaption>5–8. Sátor-, manzárd-, lapos- és fűrésztető, a jellegzetes élekkel és vízelvezetéssel.</figcaption>
+              </figure>
+              <figure class="roof-source-figure">
+                <a href="forras/vizsga/tetoformak-03-specialis-formak.jpeg" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/tetoformak-03-specialis-formak.jpeg" alt="A dokumentum harmadik ábrája: összetett L alakú tető és dongatető, térbeli modellel és felülnézeti alaprajzzal." loading="lazy" decoding="async">
+                </a>
+                <figcaption>Összetett L alakú tető és dongatető, térbeli, illetve felülnézeti ábrával.</figcaption>
+              </figure>
+            </div>
+            <h4>Rövid felismerési jegyzet</h4>
             <div class="roof-gallery">
               <article class="roof-card" style="--roof-accent:#c2410c">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M18 18h114v48H18z" fill="#fff0d6" stroke="#16232b" stroke-width="2.5"/>
-                  <path d="m18 18 30 18h54l30-18M18 66l30-18h54l30 18M48 36v12m54-12v12" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
-                </svg>
                 <div class="roof-card-head"><span>01</span><h5>Kontytető</h5></div>
                 <p>Négy irányba lejt; a végeken kontysíkok zárják le, oromfal nélkül. Szélnek jól ellenáll, de kisebb lehet a tetőtér.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#b42318">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M20 66V40l55-28 55 28v26" fill="#fde8e6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="m20 40 22 4 33-32 33 32 22-4" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M42 44v22m66-22v22" stroke="#16232b" stroke-width="2"/>
-                </svg>
                 <div class="roof-card-head"><span>02</span><h5>Csonkakontytető</h5></div>
                 <p>A nyeregtető és a kontytető közötti forma: az oromfal felső részét rövid kontysík vágja le.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#005eb8">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M24 66V40l51-29 51 29v26" fill="#e6f0fa" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="M24 40h102M75 11v55" fill="none" stroke="#005eb8" stroke-width="3"/>
-                  <path d="M24 40 75 11l51 29" fill="none" stroke="#16232b" stroke-width="2.5"/>
-                </svg>
                 <div class="roof-card-head"><span>03</span><h5>Nyeregtető</h5></div>
                 <p>Két tetősík fut össze a gerincnél; a rövid végeken háromszög alakú oromfal látható. Egyszerű, gyakori forma.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#00843d">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M25 67V37l100-27v57" fill="#e3f3e8" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="M25 37h100" fill="none" stroke="#00843d" stroke-width="3"/>
-                  <path d="M25 67h100M25 37v30m100-57v57" fill="none" stroke="#16232b" stroke-width="2"/>
-                </svg>
                 <div class="roof-card-head"><span>04</span><h5>Félnyeregtető</h5></div>
                 <p>Egyetlen tetősíkja egy irányba lejt. Bővítésnél és telekhatárra épített épületnél is használható.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#6938a5">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="m27 59 48-40 48 40-48 18z" fill="#eee7f6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="M75 12v7M27 59l48-40 48 40M75 19v58" fill="none" stroke="#6938a5" stroke-width="3" stroke-linejoin="round"/>
-                </svg>
                 <div class="roof-card-head"><span>05</span><h5>Sátortető</h5></div>
                 <p>Négyzetes vagy sokszögű alaprajz fölött a ferde síkok egy csúcsban találkoznak; nincs gerincvonala.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#c2410c">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M25 67V31l15 4 35-24 35 24 15-4v36" fill="#fff0d6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="m25 31 15 4 35-24 35 24 15-4" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M40 35v32m70-32v32" stroke="#16232b" stroke-width="2"/>
-                </svg>
                 <div class="roof-card-head"><span>06</span><h5>Manzárdtető</h5></div>
                 <p>Tört tetősíkú: az alsó rész meredekebb, a felső laposabb. Így több hasznos tetőtéri hely alakítható ki.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#005eb8">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M25 66V25h100v41" fill="#e6f0fa" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="m25 25 100 2" fill="none" stroke="#005eb8" stroke-width="4"/>
-                  <path d="M35 32h82" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="4 4"/>
-                  <path d="M25 66h100" stroke="#16232b" stroke-width="2"/>
-                </svg>
                 <div class="roof-card-head"><span>07</span><h5>Lapostető</h5></div>
                 <p>Nem teljesen sík: kis lejtést kap a csapadék elvezetéséhez. Attika és belső összefolyó is jellemző lehet.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#00843d">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M18 66V43l24-27 24 27V16l24 27V16l24 27v23" fill="#e3f3e8" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="M42 16v27m24-27v27m24-27v27m24-27v27" stroke="#00843d" stroke-width="3"/>
-                  <path d="M18 66h96" stroke="#16232b" stroke-width="2"/>
-                </svg>
                 <div class="roof-card-head"><span>08</span><h5>Fűrésztető</h5></div>
                 <p>Ismétlődő, aszimmetrikus tetősíkok sora. Az üvegezett, meredek oldalak természetes fényt adnak a csarnoknak.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#b42318">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M18 20h72v45H18zM56 42h76v23H56z" fill="#fde8e6" stroke="#16232b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="m18 20 24 16 48-16m-34 22 24 12 52-12M90 20v45m-34-23v23" fill="none" stroke="#b42318" stroke-width="3" stroke-linejoin="round"/>
-                </svg>
                 <div class="roof-card-head"><span>09</span><h5>Összetett tető</h5></div>
                 <p>L vagy T alakú alaprajznál több tetőszárny találkozik. A befelé forduló síkok között vápa gyűjti a vizet.</p>
               </article>
 
               <article class="roof-card" style="--roof-accent:#6938a5">
-                <svg viewBox="0 0 150 84" aria-hidden="true">
-                  <path d="M20 66V51a55 35 0 0 1 110 0v15" fill="#eee7f6" stroke="#16232b" stroke-width="2.5"/>
-                  <path d="M20 66h110M29 51a46 29 0 0 1 92 0" fill="none" stroke="#6938a5" stroke-width="3"/>
-                  <path d="M38 66V47m74 19V47" stroke="#16232b" stroke-width="2"/>
-                </svg>
                 <div class="roof-card-head"><span>10</span><h5>Dongatető és héj</h5></div>
                 <p>Íves dongatető vagy kettős görbületű héjszerkezet; nagy fesztávú csarnokok és közösségi terek fedésére.</p>
               </article>
@@ -546,40 +523,22 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
             <p class="lead">A fedélszék a héjalás önsúlyát, a szél és a hó terhét a teherhordó falakra, illetve a födémre vezeti.</p>
             <div class="roof-structure">
               <figure class="roof-frame-drawing">
-                <svg viewBox="0 0 760 340" role="img" aria-labelledby="frame-svg-title frame-svg-desc">
-                  <title id="frame-svg-title">Kétállószékes fedélszék sematikus keresztmetszete</title>
-                  <desc id="frame-svg-desc">A rajzon a számozott jelölések a talpszelemen, szarufa, derékszelemen, taréjszelemen, székoszlop, fogópár, könyökfa, valamint a lécezés és héjalás helyét mutatják.</desc>
-                  <path d="M135 160 380 36 625 160" fill="none" stroke="#c2410c" stroke-width="13" stroke-linejoin="round"/>
-                  <path d="M148 166 380 48 612 166" fill="none" stroke="#16232b" stroke-width="8" stroke-linejoin="round"/>
-                  <path d="M155 175 380 60 605 175" fill="none" stroke="#f2c200" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M165 174v116m430-116v116M130 290h500" fill="none" stroke="#16232b" stroke-width="6"/>
-                  <path d="M165 174h30m400 0h30" fill="none" stroke="#005eb8" stroke-width="12"/>
-                  <path d="M280 110v180m200-180v180" fill="none" stroke="#00843d" stroke-width="8"/>
-                  <path d="M280 110h-15m215 0h-15" fill="none" stroke="#00843d" stroke-width="12"/>
-                  <path d="M180 220h400" fill="none" stroke="#6938a5" stroke-width="8"/>
-                  <path d="m280 210 45-85m155 85-45-85" fill="none" stroke="#b42318" stroke-width="8"/>
-                  <path d="M365 52h30" fill="none" stroke="#005eb8" stroke-width="12"/>
-                  <g font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">
-                    <g><circle cx="175" cy="174" r="15" fill="#005eb8"/><text x="175" y="180" fill="#fff">1</text></g>
-                    <g><circle cx="245" cy="118" r="15" fill="#c2410c"/><text x="245" y="124" fill="#fff">2</text></g>
-                    <g><circle cx="280" cy="110" r="15" fill="#00843d"/><text x="280" y="116" fill="#fff">3</text></g>
-                    <g><circle cx="380" cy="48" r="15" fill="#005eb8"/><text x="380" y="54" fill="#fff">4</text></g>
-                    <g><circle cx="280" cy="194" r="15" fill="#00843d"/><text x="280" y="200" fill="#fff">5</text></g>
-                    <g><circle cx="380" cy="220" r="15" fill="#6938a5"/><text x="380" y="226" fill="#fff">6</text></g>
-                    <g><circle cx="318" cy="146" r="15" fill="#b42318"/><text x="318" y="152" fill="#fff">7</text></g>
-                    <g><circle cx="314" cy="76" r="15" fill="#c2410c"/><text x="314" y="82" fill="#fff">8</text></g>
-                  </g>
-                </svg>
+                <a href="forras/vizsga/fedelszek-szerkezeti-abra.png" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/fedelszek-szerkezeti-abra.png" alt="Kétállószékes fedélszék keresztmetszete a héjalás, a szelemenek, a szarufák, a fogópár, a székoszlopok, a könyökfák, a talpszelemen, a koszorú és az eresz számozott jelölésével." loading="lazy" decoding="async">
+                </a>
+                <figcaption>A forrásdokumentum keresztmetszeti ábrája; kattints rá a nagyobb méretű megnyitáshoz.</figcaption>
               </figure>
               <ol class="roof-parts">
-                <li class="roof-part" style="--part-color:#005eb8"><b>1</b><div><strong>Talpszelemen</strong><span>A fal tetején fogadja a szarufák alsó végét, elosztja a terhet.</span></div></li>
-                <li class="roof-part" style="--part-color:#c2410c"><b>2</b><div><strong>Szarufa</strong><span>A tető lejtésében fut; erre kerül a lécezés és a fedés.</span></div></li>
-                <li class="roof-part" style="--part-color:#00843d"><b>3</b><div><strong>Derékszelemen</strong><span>Közbenső alátámasztást ad a szarufáknak.</span></div></li>
-                <li class="roof-part" style="--part-color:#005eb8"><b>4</b><div><strong>Taréjszelemen</strong><span>A gerinc alatt támasztja a szarufák felső találkozását.</span></div></li>
-                <li class="roof-part" style="--part-color:#00843d"><b>5</b><div><strong>Székoszlop</strong><span>A szelemen terhét a födémre vagy belső falra vezeti.</span></div></li>
-                <li class="roof-part" style="--part-color:#6938a5"><b>6</b><div><strong>Fogópár</strong><span>Összeköti a szemközti szarufákat és gátolja a szétcsúszást.</span></div></li>
-                <li class="roof-part" style="--part-color:#b42318"><b>7</b><div><strong>Könyökfa</strong><span>Ferde merevítő, amely stabilizálja a szerkezetet.</span></div></li>
-                <li class="roof-part" style="--part-color:#c2410c"><b>8</b><div><strong>Lécezés és héjalás</strong><span>A fedés alátámasztása és a külső vízzáró réteg.</span></div></li>
+                <li class="roof-part" style="--part-color:#c2410c"><b>1</b><div><strong>Héjalás és tetőlécezés</strong><span>A külső fedés és annak alátámasztó lécezése.</span></div></li>
+                <li class="roof-part" style="--part-color:#005eb8"><b>2</b><div><strong>Taréjszelemen</strong><span>A gerincnél futó tartó, amely a szarufák felső részét támasztja.</span></div></li>
+                <li class="roof-part" style="--part-color:#c2410c"><b>3</b><div><strong>Szarufa</strong><span>A tető lejtésében futó ferde tartóelem.</span></div></li>
+                <li class="roof-part" style="--part-color:#00843d"><b>4</b><div><strong>Derékszelemen</strong><span>Közbenső alátámasztást ad a szarufáknak.</span></div></li>
+                <li class="roof-part" style="--part-color:#6938a5"><b>5</b><div><strong>Fogópár</strong><span>Összeköti a szemközti szarufákat és gátolja a szétcsúszásukat.</span></div></li>
+                <li class="roof-part" style="--part-color:#00843d"><b>6</b><div><strong>Székoszlop</strong><span>A szelemen terhét a födémre vagy belső teherhordó falra vezeti.</span></div></li>
+                <li class="roof-part" style="--part-color:#b42318"><b>7</b><div><strong>Könyökfa</strong><span>Ferde merevítőelem, amely stabilizálja a fedélszéket.</span></div></li>
+                <li class="roof-part" style="--part-color:#005eb8"><b>8</b><div><strong>Talpszelemen</strong><span>A fal tetején fogadja a szarufák alsó végét, és elosztja a terhet.</span></div></li>
+                <li class="roof-part" style="--part-color:#16232b"><b>9</b><div><strong>Vasbeton koszorú</strong><span>A fal tetején kialakított teherelosztó szerkezeti elem.</span></div></li>
+                <li class="roof-part" style="--part-color:#c2410c"><b>10</b><div><strong>Eresz túlnyúlás</strong><span>A tető széle túlnyúlik a homlokzati fal síkján.</span></div></li>
               </ol>
             </div>
           </section>
