@@ -207,6 +207,12 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .terrace-figure{min-width:0;margin:0;padding:10px;background:#fff}
 .terrace-figure img,.terrace-figure svg{display:block;width:100%;height:auto}
 .terrace-figure figcaption{margin-top:8px;color:var(--ink-soft);font-size:.9rem}
+.terrace-calculation .gres-region{stroke:var(--ink);stroke-width:2}
+.terrace-calculation .gres-measure{stroke:var(--blue);stroke-width:2;fill:none}
+.terrace-calculation .gres-dimension{fill:var(--blue);font:700 19px var(--body)}
+.terrace-calculation .gres-area-label{fill:var(--ink);font:800 18px var(--body);text-anchor:middle}
+.terrace-calculation .gres-area-small{fill:var(--ink-soft);font:700 14px var(--body);text-anchor:middle}
+.terrace-calculation .gres-split{stroke:#fff;stroke-width:3;stroke-dasharray:8 7;fill:none}
 .terrace-calculation .infographic-section h5{margin:0 0 8px;font:850 1.08rem/1.2 var(--display)}
 .terrace-calculation .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .terrace-calculation .formula{margin:12px 0;padding:13px 15px;background:#fff;border-left:4px solid var(--orange);font-variant-numeric:tabular-nums}
@@ -1238,6 +1244,100 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
             </div>
             <p class="study-note">A padló és a lábazat mennyiségét külön, óvatos becslésként számoltuk; nem vontuk le a padlólapok esetleges, lábazatnak még felhasználható vágási maradékát. Dobozszámhoz a csomagban lévő lapok számát is tudni kell.</p>
           </section>
+
+          <section class="infographic-section" aria-labelledby="gres-second-task-title">
+            <h4 id="gres-second-task-title">Másik feladat: összetett helyiség greslapozása</h4>
+            <p>Most egy másik alaprajzon gyakoroljuk a részterületek összeadását. Itt 5% ráhagyás és 1,26 m²-es doboz szerepel; ez a példa nem része a fenti terasz 176 lapos becslésének.</p>
+
+            <div class="grid-2">
+              <figure class="terrace-figure">
+                <svg viewBox="0 0 760 590" role="img" aria-labelledby="gres-example-plan-title gres-example-plan-desc">
+                  <title id="gres-example-plan-title">A gres járólapos helyiség felosztása három alakzatra</title>
+                  <desc id="gres-example-plan-desc">A 3-szor 3 méteres téglalap 9 négyzetméter, a 3 és 4 méteres befogójú háromszög 6 négyzetméter, a 4-szer 4 méteres téglalap 16 négyzetméter. A ferde oldal 5 méter.</desc>
+                  <defs>
+                    <marker id="gres-example-arrow-start" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M7 0 0 3.5 7 7" fill="none" stroke="#005eb8" stroke-width="1.5"/></marker>
+                    <marker id="gres-example-arrow-end" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="m0 0 7 3.5L0 7" fill="none" stroke="#005eb8" stroke-width="1.5"/></marker>
+                  </defs>
+                  <path d="M130 90H340V300H130Z" fill="#f2c200" class="gres-region"/>
+                  <path d="M340 90 620 300H340Z" fill="#f6df82" class="gres-region"/>
+                  <path d="M340 300H620V580H340Z" fill="#d9e8ef" class="gres-region"/>
+                  <path d="M340 90V300M130 300H340M340 300H620" class="gres-split"/>
+                  <path d="M130 62H340M130 70V54M340 70V54" class="gres-measure" marker-start="url(#gres-example-arrow-start)" marker-end="url(#gres-example-arrow-end)"/>
+                  <text x="235" y="48" class="gres-dimension" text-anchor="middle">3 m</text>
+                  <path d="M92 90V300M100 90H84M100 300H84" class="gres-measure" marker-start="url(#gres-example-arrow-start)" marker-end="url(#gres-example-arrow-end)"/>
+                  <text x="65" y="200" class="gres-dimension" text-anchor="middle" transform="rotate(-90 65 200)">3 m</text>
+                  <path d="M340 335H620M340 327V343M620 327V343" class="gres-measure" marker-start="url(#gres-example-arrow-start)" marker-end="url(#gres-example-arrow-end)"/>
+                  <text x="480" y="367" class="gres-dimension" text-anchor="middle">4 m</text>
+                  <path d="M655 300V580M647 300H663M647 580H663" class="gres-measure" marker-start="url(#gres-example-arrow-start)" marker-end="url(#gres-example-arrow-end)"/>
+                  <text x="690" y="445" class="gres-dimension" text-anchor="middle" transform="rotate(-90 690 445)">4 m</text>
+                  <text x="485" y="164" class="gres-dimension" text-anchor="middle" transform="rotate(36.9 485 164)">5 m</text>
+                  <text x="235" y="190" class="gres-area-label">3 × 3 m</text>
+                  <text x="235" y="218" class="gres-area-small">9,00 m²</text>
+                  <text x="435" y="245" class="gres-area-label">3 × 4 ÷ 2</text>
+                  <text x="435" y="272" class="gres-area-small">6,00 m²</text>
+                  <text x="480" y="435" class="gres-area-label">4 × 4 m</text>
+                  <text x="480" y="463" class="gres-area-small">16,00 m²</text>
+                </svg>
+                <figcaption>A ferde rész háromszög, ezért a befogók szorzatát elfelezzük.</figcaption>
+              </figure>
+              <div>
+                <h5>1. Váltsd méterre a méreteket</h5>
+                <p>Területet méterben mért oldalakból számolunk. Milliméterről méterre váltáskor 1 000-rel osztunk.</p>
+                <div class="formula">3 000 mm ÷ 1 000 <span class="result">= 3 m</span></div>
+                <div class="formula">4 000 mm ÷ 1 000 <span class="result">= 4 m</span></div>
+                <div class="formula">5 000 mm ÷ 1 000 <span class="result">= 5 m</span></div>
+                <div class="callout"><strong>Ellenőrzés:</strong> a ferde oldal 5 m, mert √(3² + 4²) = 5 m. Ez a Pitagorasz-tétel szerinti 3–4–5-ös derékszögű háromszög.</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <h5>2. Számold ki külön a három részt</h5>
+                <p>A téglalap területe szélesség × magasság. A háromszög területe az alap × magasság fele, mert a háromszög egy vele azonos méretű téglalap fele.</p>
+                <div class="formula">3 m × 3 m <span class="result">= 9,00 m²</span></div>
+                <div class="formula">(3 m × 4 m) ÷ 2 <span class="result">= 6,00 m²</span></div>
+                <div class="formula">4 m × 4 m <span class="result">= 16,00 m²</span></div>
+              </div>
+              <div>
+                <h5>3. Add össze, majd számolj ráhagyást</h5>
+                <p>Az alaprajzon kívüli vágások és esetleges törések miatt 5%-kal több lapot veszünk. Az 5% tizedes alakja 0,05, tehát a szorzó 1 + 0,05 = 1,05.</p>
+                <div class="formula">9,00 + 6,00 + 16,00 <span class="result">= 31,00 m² nettó terület</span></div>
+                <div class="formula">31,00 m² × 1,05 <span class="result">= 32,55 m² ráhagyással</span></div>
+              </div>
+            </div>
+
+            <section class="infographic-section" aria-labelledby="gres-boxes-title">
+              <h5 id="gres-boxes-title">4. Váltsd át a mennyiséget dobozokra</h5>
+              <p>Egy doboz 1,26 m² burkolólapot tartalmaz. A ráhagyással növelt területet elosztjuk a doboz kiszerelésével; dobozból csak egész számot lehet rendelni, ezért felfelé kerekítünk.</p>
+              <div class="formula">32,55 m² ÷ 1,26 m²/doboz <span class="result">= 25,83 → 26 doboz</span></div>
+              <div class="answer" aria-label="A második feladat eredménye">
+                <div><strong>26 doboz</strong><p>Ennyi kell a 31 m²-es helyiség burkolásához az 5% ráhagyással.</p></div>
+                <div class="math"><b>Ellenőrzés</b><br>26 × 1,26 = 32,76 m²<br>32,76 − 32,55 = 0,21 m² marad</div>
+              </div>
+            </section>
+
+            <section class="infographic-section" aria-labelledby="gres-source-images-title">
+              <h5 id="gres-source-images-title">Az eredeti feladatlap képei</h5>
+              <div class="terrace-figures">
+                <figure class="terrace-figure">
+                  <a href="forras/gres_kiszamitas1.jpg" target="_blank" rel="noopener">
+                    <img src="forras/gres_kiszamitas1.jpg" alt="Az eredeti greslap-számítás első oldala: méretátváltás, részterületek és a 31 négyzetméteres összeg." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>1. oldal – méretátváltás és a burkolandó terület.</figcaption>
+                </figure>
+                <figure class="terrace-figure">
+                  <a href="forras/gres_kiszamitas2.jpg" target="_blank" rel="noopener">
+                    <img src="forras/gres_kiszamitas2.jpg" alt="Az eredeti greslap-számítás második oldala: 5 százalékos ráhagyás, 26 dobozra kerekítés és ellenőrzés." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption>2. oldal – ráhagyás, dobozszám és ellenőrzés.</figcaption>
+                </figure>
+              </div>
+              <div class="source-links">
+                <p>Ez a példa külön feladat; a teljes levezetést külön oldalon is megnyithatod.</p>
+                <a href="gres-anyagszukseglet.html">Gres járólap számítása ↗</a>
+              </div>
+            </section>
+          </section>
         </article>
       </div>
     </details>
@@ -1252,6 +1352,13 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       if (!topic.open) return;
       examTopics.forEach((otherTopic) => {
         if (otherTopic !== topic) otherTopic.open = false;
+      });
+      requestAnimationFrame(() => {
+        topic.querySelector("summary").scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "center",
+          inline: "nearest"
+        });
       });
     });
   });
