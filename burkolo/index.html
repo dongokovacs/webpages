@@ -111,11 +111,13 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
   .definition-flow,.response-steps{grid-template-columns:1fr 1fr}
   .definition-step{min-height:0}
   .risk-list,.roles,.sample-questions{grid-template-columns:1fr}
+  .moisture-compare{grid-template-columns:1fr}
 }
 @media(max-width:440px){
   .topic-number{width:40px;height:40px}
   .topic-title small{font-size:.84rem}
   .definition-flow,.response-steps{grid-template-columns:1fr}
+  .moisture-flow{grid-template-columns:1fr}
   .aid-list{grid-template-columns:1fr}
   .aid-list dt{padding-bottom:2px;border-bottom:0;font-size:.94rem}
   .aid-list dd{padding-top:2px}
@@ -149,12 +151,49 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .structure-type h5{margin:0 0 7px;font:850 1.08rem/1.2 var(--display)}
 .structure-type p{margin:0;color:var(--ink-soft);font-size:.92rem;line-height:1.45}
 .structure-type .span-note{display:block;margin-top:8px;color:var(--ink);font-weight:700;font-size:.86rem}
+.moisture-figures{display:grid;gap:10px}
+.moisture-figure{margin:0;padding:8px;background:#fff}
+.moisture-figure img{display:block;width:100%;height:auto}
+.moisture-figure figcaption{padding:9px 4px 2px;color:var(--ink-soft);font-size:.9rem}
+.moisture-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.moisture-group{padding:17px 18px;background:#fff;border-top:5px solid var(--moisture-color)}
+.moisture-group h5{margin:0 0 8px;font:850 1.08rem/1.2 var(--display)}
+.moisture-group p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.5}
+.moisture-group p+p{margin-top:7px}
+.moisture-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:water}
+.moisture-flow div{min-height:145px;padding:15px 14px;background:#16232b;color:#fff}
+.moisture-flow div::before{counter-increment:water;content:"0" counter(water);display:block;margin-bottom:15px;color:var(--yellow);font:900 1.15rem/1 var(--display)}
+.moisture-flow strong{display:block;margin-bottom:6px;font:800 .97rem/1.25 var(--display)}
+.moisture-flow p{margin:0;color:#d9e0e3;font-size:.88rem;line-height:1.45}
+.moisture-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.moisture-compare article{padding:18px 20px;background:#fff;border-top:5px solid var(--water-color)}
+.moisture-compare h5{margin:0 0 8px;font:850 1.1rem/1.2 var(--display)}
+.moisture-compare p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.moisture-compare p+p{margin-top:8px}
+.moisture-table{overflow-x:auto;background:#fff}
+.moisture-table table{width:100%;min-width:680px;border-collapse:collapse;font-size:.92rem}
+.moisture-table th,.moisture-table td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--grout)}
+.moisture-table th{background:#e6f0fa;font:800 .78rem/1.3 var(--display);letter-spacing:.04em}
+.moisture-table tr:last-child td{border-bottom:0}
+.moisture-tip{margin:16px 0 0;padding:14px 16px;background:#fff0d6;border-left:5px solid var(--orange);font-size:.94rem}
+.building-figure{margin:0;padding:8px;background:#fff}
+.building-figure>a{display:block}
+.building-figure img{display:block;width:100%;height:auto}
+.building-figure figcaption{padding:10px 4px 2px;color:var(--ink-soft);font-size:.9rem}
+.building-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
+.building-group{padding:16px;background:#fff;border-top:5px solid var(--building-color)}
+.building-group h5{margin:0 0 10px;font:850 1.05rem/1.2 var(--display)}
+.building-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.building-parts li{display:flex;align-items:flex-start;gap:7px;min-width:0;font-size:.86rem;line-height:1.35}
+.building-parts b{flex:none;display:grid;place-items:center;min-width:23px;height:23px;padding-inline:3px;background:var(--building-color);color:#fff;font:800 .76rem/1 var(--display);font-variant-numeric:tabular-nums}
+.building-note{margin:16px 0 0;padding:14px 16px;background:#e6f0fa;border-left:5px solid var(--blue);font-size:.94rem}
 @media(max-width:700px){
   .roof-structure{grid-template-columns:1fr}
   .roof-frame-drawing{min-height:0}
   .load-path{grid-template-columns:1fr}
   .load-path li{min-height:70px}
   .load-path li+li::after{content:"↓";left:calc(50% - .35em);top:-11px}
+  .moisture-flow{grid-template-columns:1fr 1fr}
 }
 @media(max-width:440px){.roof-parts{grid-template-columns:1fr}}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:6px;padding:6px;background:var(--grout-dark)}
@@ -163,6 +202,30 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .tool-card h5{margin:0 0 5px;font:850 1rem/1.2 var(--display)}
 .tool-card p{margin:0;color:var(--ink-soft);font-size:.88rem;line-height:1.4}
 @media(max-width:440px){.tool-card{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:10px}}
+@media(max-width:440px){.building-parts{grid-template-columns:1fr}}
+.terrace-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.terrace-figure{min-width:0;margin:0;padding:10px;background:#fff}
+.terrace-figure img,.terrace-figure svg{display:block;width:100%;height:auto}
+.terrace-figure figcaption{margin-top:8px;color:var(--ink-soft);font-size:.9rem}
+.terrace-calculation .infographic-section h5{margin:0 0 8px;font:850 1.08rem/1.2 var(--display)}
+.terrace-calculation .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.terrace-calculation .formula{margin:12px 0;padding:13px 15px;background:#fff;border-left:4px solid var(--orange);font-variant-numeric:tabular-nums}
+.terrace-calculation .formula .result{display:block;margin-top:3px;font:800 1.16rem/1.35 var(--display)}
+.terrace-calculation .callout{margin:16px 0 0;padding:14px 16px;background:#fff4c2;border-left:5px solid var(--yellow)}
+.terrace-calculation .answer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding:20px;background:var(--ink);color:#fff}
+.terrace-calculation .answer strong{display:block;color:var(--yellow);font:850 clamp(1.6rem,4vw,2.1rem)/1.1 var(--display)}
+.terrace-calculation .answer p{margin:6px 0 0;color:#d9e0e3}
+.terrace-calculation .answer .math{padding-left:16px;border-left:1px solid #53616a;font-variant-numeric:tabular-nums}
+.terrace-dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:var(--grout-dark)}
+.terrace-dimensions div{padding:10px 12px;background:#fff}
+.terrace-dimensions dt{color:var(--ink-soft);font-size:.85rem}
+.terrace-dimensions dd{margin:2px 0 0;font:800 1rem/1.3 var(--display);font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+  .terrace-figures,.terrace-calculation .grid-2{grid-template-columns:1fr}
+  .terrace-calculation .answer{grid-template-columns:1fr}
+  .terrace-calculation .answer .math{padding:12px 0 0;border-left:0;border-top:1px solid #53616a}
+}
+@media(max-width:440px){.terrace-dimensions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -266,9 +329,9 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       <h2>VIZSGA</h2>
       <p>Vizsgafelkészítő részek burkolóknak, lenyitható jegyzetekkel és példakérdésekkel.</p>
       <ul>
-        <li>Munkabaleset: felismerés és megelőzés</li>
-        <li>Tetőformák és fedélszékek</li>
-        <li>Eszközismeret képekkel, teszt nélküli példakérdésekkel</li>
+        <li>Munkabalesetek és eszközismeret</li>
+        <li>Tetőformák, nedvességek és épületrészek</li>
+        <li>Jegyzetek és mintakérdések, teszt nélkül</li>
       </ul>
       <span class="go">Felkészítő megnyitása <span aria-hidden="true">→</span></span>
     </a>
@@ -290,7 +353,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 
   <section class="exam-prep" id="vizsga-felkeszules" aria-labelledby="exam-prep-title">
     <header class="exam-heading">
-      <p class="eyebrow">Vizsgafelkészítő · 1–2. rész</p>
+      <p class="eyebrow">Vizsgafelkészítő · tananyagok és számítási példák</p>
       <h2 id="exam-prep-title">Burkoló vizsgafelkészítő</h2>
       <p>Lenyitható, ábrákkal és példakérdésekkel kiegészített jegyzetek burkoló szakmai témákhoz.</p>
     </header>
@@ -746,6 +809,435 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
           </section>
 
           <p class="study-note">A képek saját készítésű, helyben tárolt SVG-illusztrációk; internetkapcsolat nélkül is betöltődnek.</p>
+        </article>
+      </div>
+    </details>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">04</span>
+        <span class="topic-title"><strong>Nedvesség és vízterhelések</strong><small>Honnan érkezik a víz? · hogyan hat az épületre? · mire figyeljen a burkoló?</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic" aria-labelledby="moisture-infographic-title">
+          <div class="infographic-intro">
+            <div>
+              <h3 id="moisture-infographic-title">A nedvességet előbb értsd meg, csak utána burkold le.</h3>
+              <p>A víz érkezhet az égből, a talajból vagy az épületen belülről. A károk megelőzéséhez fontos felismerni a forrást, a víz mozgását és azt, hogy gyakorol-e nyomást a szerkezetre.</p>
+            </div>
+            <aside class="infographic-aside">
+              <strong>Az alapgondolat</strong>
+              A nedves folt csak tünet. A tartós megoldáshoz a víz eredetét és útját is meg kell keresni.
+            </aside>
+          </div>
+
+          <section class="infographic-section" aria-labelledby="moisture-illustrations-title">
+            <h4 id="moisture-illustrations-title">Két ábra: a víz forrása és az épületre gyakorolt hatása</h4>
+            <div class="moisture-figures">
+              <figure class="moisture-figure">
+                <a href="forras/vizsga/nedvessegkep1.png" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/nedvessegkep1.png" alt="Metszeti házábra a csapadék, a fröccsenő és felszíni víz, a talajnedvesség, a kapilláris víz, a talaj- és rétegvíz, a belső használati és üzemi víz, a kondenzvíz, valamint az árvíz helyét és a nedvesedés lehetséges következményeit bemutató jelmagyarázattal." loading="lazy" decoding="async">
+                </a>
+                <figcaption>1. ábra – A vízterhelések lehetséges forrásai, támadáspontjai és a nedvesedés gyakori következményei.</figcaption>
+              </figure>
+              <figure class="moisture-figure">
+                <a href="forras/vizsga/nedvessegkep2.jpg" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/nedvessegkep2.jpg" alt="Épületmetszet, amely a külső csapadékot, talajnedvességet és kapilláris felszívódást, nyomás alatt álló talajvizet, belső csőtörésből eredő vizet, valamint ezek lehetséges szerkezeti kárait mutatja." loading="lazy" decoding="async">
+                </a>
+                <figcaption>2. ábra – Vízterhelések eredete és hatása: átnedvesedés, sókivirágzás, penész, beázás és felhajtóerő.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="moisture-sources-title">
+            <h4 id="moisture-sources-title">Az öt fő vízterhelési csoport</h4>
+            <div class="moisture-groups">
+              <article class="moisture-group" style="--moisture-color:#005eb8">
+                <h5>1. Külső, felszíni és csapadékvizek</h5>
+                <p><strong>Honnan jön?</strong> Esőből, hóból, ónos esőből, tetőről lefolyó vagy a terepen összegyűlő vízből.</p>
+                <p>A járdáról vagy burkolatról felcsapódó víz különösen a lábazat alsó, körülbelül 30–50 cm-es sávját éri, gyakran sárral szennyezve.</p>
+                <p><strong>Kockázat:</strong> homlokzati és lábazati átnedvesedés, fagyási kár, felázás.</p>
+              </article>
+              <article class="moisture-group" style="--moisture-color:#c2410c">
+                <h5>2. Talajnedvesség és kapilláris víz</h5>
+                <p><strong>Honnan jön?</strong> A talaj pórusaiban jelen lévő nedvességből. A hajszálcsöves pórusokban a víz felfelé vagy oldalirányba is mozoghat.</p>
+                <p>Ez a csoport a forrás szerint nem fejt ki mérhető hidrosztatikai nyomást.</p>
+                <p><strong>Kockázat:</strong> fal és padló tartós nedvesedése, sókivirágzás, vakolatleválás, penész.</p>
+              </article>
+              <article class="moisture-group" style="--moisture-color:#16232b">
+                <h5>3. Talajvíz, rétegvíz és torlódó víz</h5>
+                <p><strong>Honnan jön?</strong> A talajvíz összefüggő vízszintjéből, vagy a csapadék után egy kevésbé áteresztő réteg fölött megrekedő torlódó vízből. A rétegvíz vízzáró rétegek között is nyomás alatt állhat.</p>
+                <p><strong>Kockázat:</strong> hidrosztatikai nyomás, pincebeázás vagy -elárasztás, repedéseken át történő vízbetörés, szélsőséges esetben felhajtóerő.</p>
+              </article>
+              <article class="moisture-group" style="--moisture-color:#00843d">
+                <h5>4. Belső használati és üzemi vizek</h5>
+                <p><strong>Honnan jön?</strong> Fürdőből, konyhából, mosdóból, WC-ből, takarításból, illetve gépekből vagy technológiai folyamatokból.</p>
+                <p>Csőtörés, lefolyóhiba vagy hibás szigetelés esetén a víz gyorsan eláztathatja a födémet, aljzatot és válaszfalakat. Az üzemi víz meleg, vegyszeres vagy szennyezett is lehet.</p>
+              </article>
+              <article class="moisture-group" style="--moisture-color:#6938a5">
+                <h5>5. Különleges és egyéb vízterhelések</h5>
+                <p><strong>Kondenzvíz:</strong> a levegő párája hideg felületen csapódik le; hőhídnál vagy hideg szerkezeten penészedést okozhat.</p>
+                <p><strong>Árvíz, belvíz, felhőszakadás:</strong> rövid idő alatt nagy mennyiségű, dinamikusan érkező víz terheli az épületet, és az alsó szinteket elöntheti.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="moisture-path-title">
+            <h4 id="moisture-path-title">Egyszerű sorrend a felismeréshez</h4>
+            <div class="moisture-flow">
+              <div><strong>1. Hol látszik?</strong><p>Tetőn, homlokzaton, lábazaton, pincében vagy belső vizes helyiségben?</p></div>
+              <div><strong>2. Mikor jelenik meg?</strong><p>Eső után, tartósan, fűtési szezonban vagy csőtörés után?</p></div>
+              <div><strong>3. Honnan jöhet?</strong><p>Csapadékból, talajból, belső használatból vagy lecsapódó párából?</p></div>
+              <div><strong>4. Van-e víznyomás?</strong><p>Kapilláris nedvesedésről vagy nyomást gyakorló vízről lehet szó?</p></div>
+              <div><strong>5. Mi legyen a következő lépés?</strong><p>A kiváltó ok tisztázása és a megfelelő szakember bevonása a burkolás előtt.</p></div>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="moisture-pressure-title">
+            <h4 id="moisture-pressure-title">Fontos különbség: kapilláris nedvesség vagy víznyomás?</h4>
+            <div class="moisture-compare">
+              <article style="--water-color:#c2410c">
+                <h5>Kapilláris víz – nyomás nélkül</h5>
+                <p>A talaj pórusaiban a víz hajszálcsövesség miatt a gravitációval szemben is felszívódhat a falban vagy a padlószerkezetben.</p>
+                <p><strong>Jellemző jelek:</strong> tartós alsó falsáv-nedvesedés, sókivirágzás, vakolatkárosodás, penész.</p>
+              </article>
+              <article style="--water-color:#005eb8">
+                <h5>Hidrosztatikus víz – nyomással</h5>
+                <p>A talajvíz vagy torlódó víz a föld alatti falra és lemezre víznyomást, esetenként felhajtóerőt gyakorolhat.</p>
+                <p><strong>Jellemző kockázat:</strong> repedéseken át szivárgás, pincebeázás, beáramlás vagy elárasztás.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="moisture-summary-title">
+            <h4 id="moisture-summary-title">Gyors áttekintő</h4>
+            <div class="moisture-table">
+              <table>
+                <thead><tr><th>Vízterhelés</th><th>Jellemző hely</th><th>Nyomás</th><th>Fő kockázat</th></tr></thead>
+                <tbody>
+                  <tr><td>Külső és csapadékvizek</td><td>Tető, homlokzat, nyílászáró, lábazat</td><td>Lefolyó, jellemzően nyomás nélkül</td><td>Ázás, fagykár, lábazati felázás</td></tr>
+                  <tr><td>Talajnedvesség, kapilláris víz</td><td>Alapozás, felmenő fal, talajon fekvő padló</td><td>Kapilláris, nyomás nélkül</td><td>Felszívódás, sókivirágzás, penész</td></tr>
+                  <tr><td>Talaj-, réteg- és torlódó víz</td><td>Pincefal, alaplemez, mélygarázs</td><td>Hidrosztatikai nyomás, felhajtóerő is lehet</td><td>Beáramlás, elárasztás, felúszás</td></tr>
+                  <tr><td>Belső használati és üzemi víz</td><td>Vizesblokk, födém, aljzat, gépészeti tér</td><td>Cső- vagy üzemi nyomás</td><td>Gyors belső átázás, esetleges vegyi hatás</td></tr>
+                  <tr><td>Kondenzvíz és rendkívüli elöntés</td><td>Hideg felület, hőhíd, alsó épületszint</td><td>Párakicsapódás vagy dinamikus víz</td><td>Penészedés vagy elöntés</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="tiler-moisture-title">
+            <h4 id="tiler-moisture-title">Mire figyeljen a burkoló?</h4>
+            <div class="roles">
+              <div class="role" style="--role-color:#005eb8">
+                <h5>Burkolás előtt</h5>
+                <ul>
+                  <li>Figyeld meg a nedves foltokat, sókivirágzást, vakolatleválást és penészt; ezek a nedvesedés jelei lehetnek.</li>
+                  <li>Ha aktív beázás, csőtörés vagy talajból felszívódó nedvesség gyanúja merül fel, a burkolás előtt tisztázni kell a kiváltó okot.</li>
+                  <li>Ellenőrizd az aljzat állapotát és nedvességét; a mérési eredményt az aljzat és a választott rendszer előírása szerint értékeld.</li>
+                </ul>
+              </div>
+              <div class="role" style="--role-color:#c2410c">
+                <h5>Ne takard el a problémát</h5>
+                <ul>
+                  <li>A burkolat önmagában nem szünteti meg a víz forrását vagy a víznyomást.</li>
+                  <li>Vizes helyiségben a vízszigetelést az előírt rétegrendben és a rendszer gyártói útmutatója szerint kell kialakítani.</li>
+                  <li>Bizonytalan vagy visszatérő nedvesedésnél egyeztess műszaki szakemberrel; a javítás módja a vízterhelés típusától függ.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="moisture-tip"><strong>Ne keverd össze:</strong> a felületi vízszigetelés és az épület talajnedvesség vagy talajvíz elleni védelme különböző feladat. A megfelelő megoldást a tényleges vízterhelés és az épületszerkezet határozza meg.</p>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="moisture-questions-title">
+            <h4 id="moisture-questions-title">Példakérdések – nem teszt</h4>
+            <ol class="sample-questions">
+              <li>Sorold fel az épületet érő öt fő vízterhelési csoportot!</li>
+              <li>Mi a különbség a közvetlen csapadékvíz, a felszíni víz és a fröccsenő víz között?</li>
+              <li>Mit jelent a kapilláris víz, és milyen károkat okozhat a falban?</li>
+              <li>Miben különbözik a talajnedvesség a hidrosztatikai nyomást gyakorló talajvíztől?</li>
+              <li>Hogyan alakulhat ki torlódó víz egy kevésbé áteresztő talajréteg fölött?</li>
+              <li>Milyen belső hibák okozhatnak gyors beázást födémben vagy aljzatban?</li>
+              <li>Mi a kondenzvíz, és milyen felületeken jelenhet meg?</li>
+              <li>Miért nem szabad a nedvesedés okának tisztázása nélkül egyszerűen leburkolni a felületet?</li>
+            </ol>
+          </section>
+
+          <div class="source-links">
+            <p>Forrás: Épületekre ható vízterhelések csoportosítása. A képek szemléltető ábrák; a konkrét épület vizsgálatát nem helyettesítik.</p>
+            <a href="forras/vizsga/%C3%89p%C3%BCletekre-hat%C3%B3-v%C3%ADzterhel%C3%A9sek-csoportos%C3%ADt%C3%A1sa.pdf" target="_blank" rel="noopener">Forrás-PDF megnyitása ↗</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">05</span>
+        <span class="topic-title"><strong>Épületrészek</strong><small>Számozott ábra · színkódolt jelmagyarázat · alapvető szerkezeti elemek</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic" aria-labelledby="building-infographic-title">
+          <div class="infographic-intro">
+            <div>
+              <h3 id="building-infographic-title">Ismerd fel az épület részeit tetőtől az alapig.</h3>
+              <p>A nagy felbontású ábrán a számok az egyes szerkezeti elemekre mutatnak. Keresd meg a számot az alatta lévő, azonos színnel jelölt jegyzékben.</p>
+            </div>
+            <aside class="infographic-aside">
+              <strong>Színkulcs</strong>
+              Barna: tető · kék: homlokzat és külső fal · zöld: födém és belső szerkezet · szürke: terep, lábazat és alapozás.
+            </aside>
+          </div>
+
+          <section class="infographic-section" aria-labelledby="building-image-title">
+            <h4 id="building-image-title">Jelölt épületmetszet</h4>
+            <figure class="building-figure">
+              <a href="forras/vizsga/epuletreszek-jelolesek.png" target="_blank" rel="noopener">
+                <img src="forras/vizsga/epuletreszek-jelolesek.png" alt="Nagy felbontású épületmetszet színes, számozott jelölésekkel. A barna számok a tetőt, a kékek a homlokzatot, a zöldek a födémeket és belső részeket, a szürkék a lábazatot, talajt és alapozást jelölik. A részletes megnevezések az ábra alatt találhatók." loading="lazy" decoding="async">
+              </a>
+              <figcaption>A jelölések színe a szerkezeti csoportot mutatja. Kattints a képre a teljes méretű ábra megnyitásához.</figcaption>
+            </figure>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="building-legend-title">
+            <h4 id="building-legend-title">Jelmagyarázat – 41 épületrész</h4>
+            <div class="building-groups">
+              <section class="building-group" style="--building-color:#76512f" aria-labelledby="building-roof-title">
+                <h5 id="building-roof-title">Tető és fedélszék · barna</h5>
+                <ol class="building-parts">
+                  <li><b>1</b><span>Kürtő</span></li>
+                  <li><b>2</b><span>Kémény</span></li>
+                  <li><b>3</b><span>Kúpcserép</span></li>
+                  <li><b>4</b><span>Tetőhéjalás</span></li>
+                  <li><b>5</b><span>Szorítóléc (ellenléc)</span></li>
+                  <li><b>6</b><span>Tetőfólia</span></li>
+                  <li><b>7</b><span>Eresz</span></li>
+                  <li><b>8</b><span>Taréjszelemen</span></li>
+                  <li><b>9</b><span>Szarufa</span></li>
+                  <li><b>10</b><span>Fogópárok</span></li>
+                  <li><b>11</b><span>Talpszelemen</span></li>
+                </ol>
+              </section>
+
+              <section class="building-group" style="--building-color:#005eb8" aria-labelledby="building-facade-title">
+                <h5 id="building-facade-title">Homlokzat és külső fal · kék</h5>
+                <ol class="building-parts">
+                  <li><b>12</b><span>Homlokzati fal</span></li>
+                  <li><b>13</b><span>Ablak</span></li>
+                  <li><b>14</b><span>Párkány (könyöklő)</span></li>
+                  <li><b>32</b><span>Hőszigetelés</span></li>
+                  <li><b>35</b><span>Külső fal</span></li>
+                  <li><b>39</b><span>Térdfal</span></li>
+                  <li><b>40</b><span>Térdfal-koszorú</span></li>
+                </ol>
+              </section>
+
+              <section class="building-group" style="--building-color:#00843d" aria-labelledby="building-structure-title">
+                <h5 id="building-structure-title">Födémek és belső szerkezetek · zöld</h5>
+                <ol class="building-parts">
+                  <li><b>26</b><span>Közbenső födém</span></li>
+                  <li><b>27</b><span>Zárófödém</span></li>
+                  <li><b>28</b><span>Padlószerkezet</span></li>
+                  <li><b>29</b><span>Koszorú</span></li>
+                  <li><b>30</b><span>Áthidaló</span></li>
+                  <li><b>31</b><span>Erkélylemez</span></li>
+                  <li><b>33</b><span>Korlát</span></li>
+                  <li><b>34</b><span>Belső fal</span></li>
+                  <li><b>36</b><span>Padlóburkolat</span></li>
+                  <li><b>37</b><span>Belső ajtó</span></li>
+                  <li><b>38</b><span>Belső téglafal</span></li>
+                </ol>
+              </section>
+
+              <section class="building-group" style="--building-color:#68747b" aria-labelledby="building-ground-title">
+                <h5 id="building-ground-title">Lábazat, terep és alapozás · szürke</h5>
+                <ol class="building-parts">
+                  <li><b>15</b><span>Lábazat</span></li>
+                  <li><b>16</b><span>Járda</span></li>
+                  <li><b>17</b><span>Előlépcső</span></li>
+                  <li><b>18</b><span>Kavicsfeltöltés</span></li>
+                  <li><b>19</b><span>Termett talaj</span></li>
+                  <li><b>20</b><span>Szigetelést védő téglafal</span></li>
+                  <li><b>21</b><span>Vízszigetelés</span></li>
+                  <li><b>22</b><span>Pincefal</span></li>
+                  <li><b>23</b><span>Alap</span></li>
+                  <li><b>24</b><span>Talajon fekvő padló</span></li>
+                  <li><b>25</b><span>Pincefödém</span></li>
+                  <li><b>41</b><span>Összekötő vasbeton oszlop</span></li>
+                </ol>
+              </section>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="building-questions-title">
+            <h4 id="building-questions-title">Példakérdések – nem teszt</h4>
+            <ol class="sample-questions">
+              <li>Melyik szám jelöli a szarufát, a taréjszelemenet és a fogópárokat?</li>
+              <li>Mi a különbség a tetőhéjalás, a tetőfólia és az ellenléc helye között?</li>
+              <li>Melyik számmal találod az ablakot, a párkányt és az áthidalót?</li>
+              <li>Sorolj fel három elemet, amely a földszint alatti szerkezetekhez tartozik!</li>
+              <li>Mely szerkezeti részeket jelöli a barna, a zöld és a szürke szín?</li>
+              <li>Hol található a vízszigetelés az ábrán, és mely szerkezeti részek védelméhez kapcsolódik?</li>
+            </ol>
+          </section>
+
+          <p class="building-note"><strong>Tanulási tipp:</strong> haladj felülről lefelé: tető és fedélszék → falak és födémek → lábazat, pince és alapozás. Így könnyebb megjegyezni, melyik elem hol helyezkedik el.</p>
+
+          <div class="source-links">
+            <p>Az éles alapábra az Épületszerkezetek tananyag vektoros PDF-jéből készült; a jelölések a csatolt feliratozott rajz alapján kerültek rá.</p>
+            <a href="forras/vizsga/Epuletszerkezetek.pdf" target="_blank" rel="noopener">Eredeti PDF megnyitása ↗</a>
+          </div>
+        </article>
+      </div>
+    </details>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">06</span>
+        <span class="topic-title"><strong>Gres járólap, teraszburkolat számítás</strong><small>Alapterület · 4% veszteség · 10 cm-es lábazat</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic terrace-calculation" aria-labelledby="terrace-calculation-title">
+          <div class="infographic-intro">
+            <div>
+              <h3 id="terrace-calculation-title">Külön számold ki a padlót és a lábazatot.</h3>
+              <p>A teraszt két téglalapra bontjuk. Előbb a nettó felületet számoljuk ki, aztán hozzáadjuk a 4% vágási veszteséget. A lábazatnál a teljes peremből levonjuk az ajtónyílást.</p>
+            </div>
+            <aside class="infographic-aside">
+              <strong>Mit jelent az 1,04-es szorzó?</strong>
+              Az alapmennyiség 100%, a 4% ráhagyás még 4%. Együtt 104%, vagyis 1,04-szeres mennyiség.
+            </aside>
+          </div>
+
+          <section class="infographic-section" aria-labelledby="terrace-data-title">
+            <h4 id="terrace-data-title">A rajzról leolvasott adatok</h4>
+            <dl class="terrace-dimensions">
+              <div><dt>Bal alsó szakasz</dt><dd>2 200 mm = 2,20 m</dd></div>
+              <div><dt>Jobb oldali szakasz</dt><dd>3 750 mm = 3,75 m</dd></div>
+              <div><dt>Bal oldali magasság</dt><dd>1 000 mm = 1,00 m</dd></div>
+              <div><dt>Belső függőleges szakasz</dt><dd>2 000 mm = 2,00 m</dd></div>
+              <div><dt>Teljes magasság</dt><dd>3 000 mm = 3,00 m</dd></div>
+              <div><dt>Teraszajtó szélessége</dt><dd>90 cm = 0,90 m</dd></div>
+              <div><dt>Lábazat magassága</dt><dd>10 cm = 0,10 m</dd></div>
+              <div><dt>Járólap mérete</dt><dd>30 × 30 cm = 0,30 × 0,30 m</dd></div>
+              <div><dt>Veszteség</dt><dd>4%</dd></div>
+              <div><dt>Veszteségi szorzó</dt><dd>1,04</dd></div>
+            </dl>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="terrace-drawings-title">
+            <h4 id="terrace-drawings-title">Az alaprajz és a számolás ábrája</h4>
+            <div class="terrace-figures">
+              <figure class="terrace-figure">
+                <a href="forras/vizsga/terasz-labazat-alaprajz.png" target="_blank" rel="noopener">
+                  <img src="forras/vizsga/terasz-labazat-alaprajz.png" alt="A megadott terasz-alaprajz: két téglalapból álló alapforma, 2 200 és 3 750 mm-es alsó szakaszokkal, 1 000 és 2 000 mm-es magasságokkal, 3 000 mm teljes magassággal, 90 cm-es ajtóval és 10 cm-es lábazattal." loading="lazy" decoding="async">
+                </a>
+                <figcaption>Eredeti vázlat a feladat méreteivel. Kattints a teljes méretű képért.</figcaption>
+              </figure>
+              <figure class="terrace-figure">
+                <svg viewBox="0 0 720 470" role="img" aria-labelledby="terrace-split-title terrace-split-desc">
+                  <title id="terrace-split-title">A terasz felosztása két téglalapra</title>
+                  <desc id="terrace-split-desc">Az 1-es terület 2,20 méter szor 1,00 méter, azaz 2,20 négyzetméter. A 2-es terület 3,75 méter szor 3,00 méter, azaz 11,25 négyzetméter. A felső falon 90 centiméteres ajtónyílás van.</desc>
+                  <path d="M92 300H268V380H92Z" fill="#f2c200"/>
+                  <path d="M268 60H568V300H268Z" fill="#d9e8ef"/>
+                  <path d="M92 380H568V60H482M410 60H268V300H92V380" fill="none" stroke="#16232b" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M268 300H92" stroke="#fff" stroke-width="5" stroke-dasharray="9 8"/>
+                  <path d="M268 300V380" stroke="#16232b" stroke-width="2" stroke-dasharray="7 6"/>
+                  <path d="M410 44V20M482 44V20M410 30H482" fill="none" stroke="#c2410c" stroke-width="2"/>
+                  <path d="m410 30 9-5v10ZM482 30l-9-5v10Z" fill="#c2410c"/>
+                  <text x="446" y="16" fill="#c2410c" font-size="16" font-weight="700" text-anchor="middle">0,90 m ajtó</text>
+                  <text x="180" y="338" fill="#16232b" font-size="25" font-weight="800" text-anchor="middle">1. rész</text>
+                  <text x="180" y="363" fill="#16232b" font-size="17" text-anchor="middle">2,20 × 1,00 = 2,20 m²</text>
+                  <text x="418" y="183" fill="#16232b" font-size="25" font-weight="800" text-anchor="middle">2. rész</text>
+                  <text x="418" y="210" fill="#16232b" font-size="18" text-anchor="middle">3,75 × 3,00 = 11,25 m²</text>
+                  <text x="180" y="426" fill="#005eb8" font-size="17" font-weight="700" text-anchor="middle">2,20 m</text>
+                  <text x="418" y="426" fill="#005eb8" font-size="17" font-weight="700" text-anchor="middle">3,75 m</text>
+                  <text x="596" y="225" fill="#005eb8" font-size="17" font-weight="700" transform="rotate(90 596 225)" text-anchor="middle">3,00 m</text>
+                  <text x="68" y="341" fill="#005eb8" font-size="15" font-weight="700" transform="rotate(-90 68 341)" text-anchor="middle">1,00 m</text>
+                </svg>
+                <figcaption>Sárga és kék terület: a két téglalap, amelynek területét összeadjuk.</figcaption>
+              </figure>
+              <figure class="terrace-figure">
+                <svg viewBox="0 0 720 430" role="img" aria-labelledby="terrace-skirting-title terrace-skirting-desc">
+                  <title id="terrace-skirting-title">A lábazat számításánál figyelembe vett teraszperem</title>
+                  <desc id="terrace-skirting-desc">A narancssárgával jelölt teljes 17,90 méteres peremből a 0,90 méteres ajtónyílást levonjuk. Így 17,00 méter lábazat marad.</desc>
+                  <path d="M92 350H568V60H268V270H92Z" fill="#f7f7f4"/>
+                  <path d="M92 350H568V60H482M410 60H268V270H92V350" fill="none" stroke="#16232b" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M92 350H568V60H482M410 60H268V270H92V350" fill="none" stroke="#c2410c" stroke-width="9" stroke-linejoin="round"/>
+                  <path d="M410 60H482" stroke="#005eb8" stroke-width="5" stroke-dasharray="7 6"/>
+                  <text x="330" y="392" fill="#c2410c" font-size="18" font-weight="800" text-anchor="middle">Lábazat a teljes peremen, az ajtó nélkül</text>
+                  <text x="446" y="40" fill="#005eb8" font-size="16" font-weight="700" text-anchor="middle">0,90 m ajtó</text>
+                  <text x="330" y="220" fill="#16232b" font-size="21" font-weight="800" text-anchor="middle">17,90 m teljes perem</text>
+                  <text x="330" y="249" fill="#16232b" font-size="18" text-anchor="middle">− 0,90 m ajtó = 17,00 m lábazat</text>
+                  <path d="M410 46V19M482 46V19M410 27H482" fill="none" stroke="#005eb8" stroke-width="2"/>
+                </svg>
+                <figcaption>A narancssárga vonal mentén készül a lábazat; a kék szaggatás jelöli a levont ajtónyílást.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="terrace-floor-title">
+            <h4 id="terrace-floor-title">1. Padlólap: előbb terület, aztán darabszám</h4>
+            <div class="grid-2">
+              <div>
+                <h5>Oszd két téglalapra</h5>
+                <p>Az 1-es rész csak a bal oldali, 1 méter mély sáv. A 2-es rész a jobb oldali, teljes 3 méteres mélységű téglalap.</p>
+                <div class="formula">1. rész: 2,20 m × 1,00 m <span class="result">= 2,20 m²</span></div>
+                <div class="formula">2. rész: 3,75 m × 3,00 m <span class="result">= 11,25 m²</span></div>
+                <div class="formula">Nettó terület: 2,20 + 11,25 <span class="result">= 13,45 m²</span></div>
+              </div>
+              <div>
+                <h5>Add hozzá a 4% vágási ráhagyást</h5>
+                <p>A 4%-ot tizedes törtként 0,04-nek írjuk. Az alapmennyiséggel együtt: 1 + 0,04 = 1,04.</p>
+                <div class="formula">13,45 m² × 1,04 <span class="result">= 13,988 m² burkolólap</span></div>
+                <p>A 30 × 30 cm-es lap területe négyzetméterben:</p>
+                <div class="formula">0,30 m × 0,30 m <span class="result">= 0,09 m² / lap</span></div>
+                <div class="formula">13,988 m² ÷ 0,09 m²/lap <span class="result">= 155,42 → 156 lap</span></div>
+              </div>
+            </div>
+            <div class="answer" aria-label="Szükséges padlólap mennyiség">
+              <div><strong>156 db padlólap</strong><p>A tört darabszámot felfelé kerekítjük, hogy a teljes burkolható felületre jusson lap.</p></div>
+              <div class="math"><b>Ellenőrzés</b><br>156 × 0,09 = 14,04 m²<br>14,04 − 13,988 = 0,052 m² ráhagyás</div>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="terrace-skirting-calc-title">
+            <h4 id="terrace-skirting-calc-title">2. Lábazat: peremhossz × magasság</h4>
+            <div class="grid-2">
+              <div>
+                <h5>Számold körbe a terasz szélét</h5>
+                <p>A teljes L alakú perem mind a hat szakaszát összeadjuk. A 2,20 m-es és 3,75 m-es alsó szakasz együtt adja az 5,95 m-es teljes alsó oldalt.</p>
+                <div class="formula">5,95 + 3,00 + 3,75 + 2,00 + 2,20 + 1,00 <span class="result">= 17,90 m teljes kerület</span></div>
+                <div class="formula">17,90 m − 0,90 m ajtónyílás <span class="result">= 17,00 m lábazat</span></div>
+              </div>
+              <div>
+                <h5>Váltsd át a lábazatot lapmennyiségre</h5>
+                <p>A lábazat felülete a megmaradó peremhossz szorozva a 10 cm-es magassággal. Ezután ugyanúgy hozzáadjuk a 4%-ot.</p>
+                <div class="formula">17,00 m × 0,10 m <span class="result">= 1,70 m² lábazat</span></div>
+                <div class="formula">1,70 m² × 1,04 <span class="result">= 1,768 m² ráhagyással</span></div>
+                <div class="formula">1,768 m² ÷ 0,09 m²/lap <span class="result">= 19,64 → 20 lap</span></div>
+              </div>
+            </div>
+            <div class="callout"><strong>Miért jön ki ez a darabszám?</strong> Egy 30 × 30 cm-es lapból három darab 30 × 10 cm-es lábazatcsík vágható. Egy egész lap így 0,90 m lábazathosszt ad; 17,00 ÷ 0,90 = 18,89 lap, 4% ráhagyással 19,64, vagyis felfelé kerekítve 20 lap.</div>
+            <div class="answer" aria-label="Szükséges lábazatlap mennyiség">
+              <div><strong>20 db lábazatlap</strong><p>A számítás a 90 cm-es ajtónyílással nem számol lábazati szakaszként.</p></div>
+              <div class="math"><b>Fontos feltevés</b><br>A teljes perem lábazatos,<br>kivéve az ajtónyílást.</div>
+            </div>
+          </section>
+
+          <section class="infographic-section" aria-labelledby="terrace-total-title">
+            <h4 id="terrace-total-title">Megrendelési összesítés</h4>
+            <div class="answer" aria-label="A teljes szükséges lapmennyiség">
+              <div><strong>176 db 30 × 30 cm-es lap</strong><p>156 db a terasz padlójára + 20 db külön számolt lábazatlap.</p></div>
+              <div class="math"><b>Összesen</b><br>156 + 20 = 176 db</div>
+            </div>
+            <p class="study-note">A padló és a lábazat mennyiségét külön, óvatos becslésként számoltuk; nem vontuk le a padlólapok esetleges, lábazatnak még felhasználható vágási maradékát. Dobozszámhoz a csomagban lévő lapok számát is tudni kell.</p>
+          </section>
         </article>
       </div>
     </details>
