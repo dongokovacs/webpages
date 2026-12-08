@@ -123,10 +123,33 @@ jobs:
           npm install --no-save allure-commandline
           npx allure generate allure-results --clean -o allure-report
 
+      # ---------- epitoalapok ----------
+      - name: Cache epitoalapok build
+        id: epitoalapok
+        uses: actions/cache@v4
+        with:
+          path: epitoalapok/dist
+          key: epitoalapok-${{ hashFiles('epitoalapok/**', '!epitoalapok/dist/**', '!epitoalapok/node_modules/**') }}
+
+      - name: Setup Node for epitoalapok
+        if: steps.epitoalapok.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: epitoalapok/package-lock.json
+
+      - name: Build epitoalapok
+        if: steps.epitoalapok.outputs.cache-hit != 'true'
+        working-directory: epitoalapok
+        env:
+          GITHUB_PAGES: 'true'
+        run: npm ci && npm run build
+
       # ---------- összerakás ----------
       - name: Assemble site
         run: |
-          mkdir -p _site/bube-viragbolt _site/v0-ai-chat _site/steeldecor-story _site/sophiegarden _site/nanogas-allure-report _site/aquatech _site/vakolatbolt _site/burkolo _site/burkolobiztonsag
+          mkdir -p _site/bube-viragbolt _site/v0-ai-chat _site/steeldecor-story _site/sophiegarden _site/epitoalapok _site/nanogas-allure-report _site/aquatech _site/vakolatbolt _site/burkolo _site/burkolobiztonsag
           cp index.html projects.json robots.txt sitemap.xml _site/
           cp aquatech/*.html aquatech/favicon.svg _site/aquatech/
           cp -r aquatech/css aquatech/images aquatech/js _site/aquatech/
@@ -135,6 +158,7 @@ jobs:
           cp -r v0-ai-chat/dist/. _site/v0-ai-chat/
           cp -r steeldecor-story/dist/. _site/steeldecor-story/
           cp -r sophiegarden/dist/. _site/sophiegarden/
+          cp -r epitoalapok/dist/. _site/epitoalapok/
           cp -r nanogas/tests-py/allure-report/. _site/nanogas-allure-report/ || true
           cp -r beauty _site/beauty
           cp vakolatbolt/index.html _site/vakolatbolt/

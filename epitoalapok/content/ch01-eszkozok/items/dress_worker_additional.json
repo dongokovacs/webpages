@@ -1,0 +1,222 @@
+[
+  {
+    "id": "dress-ppe-004",
+    "type": "dress_worker",
+    "competencies": ["ppe_head", "ppe_foot_knee"],
+    "dimension": "select",
+    "difficulty": 1,
+    "prompt": "Válaszd ki a munkaterületen végzett anyagmozgatáshoz szükséges felszerelést.",
+    "explanation": "A sisakot és a munkavédelmi lábbelit a helyszín kockázatai szerint kell viselni. A mérőeszköz nem védőfelszerelés.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "scenario": "A dolgozó építőelemeket mozgat a kijelölt munkaterületen.",
+        "equipment": [
+          { "id": "helmet", "label": "Védősisak" },
+          { "id": "boots", "label": "Munkavédelmi lábbeli" },
+          { "id": "knee", "label": "Térdvédő" },
+          { "id": "folding-rule", "label": "Colstok" },
+          { "id": "caliper", "label": "Tolómérő" }
+        ],
+        "required": ["helmet", "boots"],
+        "distractors": ["knee", "folding-rule", "caliper"]
+      },
+      {
+        "id": "v2",
+        "scenario": "A munkás anyagokat visz át a szerelési terület egyik részéről a másikra.",
+        "equipment": [
+          { "id": "helmet", "label": "Védősisak" },
+          { "id": "boots", "label": "Munkavédelmi lábbeli" },
+          { "id": "knee", "label": "Térdvédő" },
+          { "id": "folding-rule", "label": "Colstok" },
+          { "id": "caliper", "label": "Tolómérő" }
+        ],
+        "required": ["helmet", "boots"],
+        "distractors": ["knee", "folding-rule", "caliper"]
+      }
+    ]
+  },
+  {
+    "id": "dress-ppe-005",
+    "type": "dress_worker",
+    "competencies": ["ppe_respiratory", "ppe_eye"],
+    "dimension": "select",
+    "difficulty": 2,
+    "prompt": "Jelöld ki a poros munkához illő védőfelszerelést.",
+    "explanation": "Poros munkánál a légutak és a szem védelmét külön kell biztosítani. A mérőeszközök nem helyettesítik a védőfelszerelést.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "scenario": "A dolgozó zsákos, száraz anyagot tölt át, és por kerül a levegőbe.",
+        "equipment": [
+          { "id": "mask", "label": "A feladathoz illő védőálarc" },
+          { "id": "goggles", "label": "Védőszemüveg" },
+          { "id": "tape", "label": "Mérőszalag" },
+          { "id": "caliper", "label": "Tolómérő" }
+        ],
+        "required": ["mask", "goggles"],
+        "distractors": ["tape", "caliper"]
+      },
+      {
+        "id": "v2",
+        "scenario": "A munkás száraz keveréket adagol egy poros helyiségben.",
+        "equipment": [
+          { "id": "mask", "label": "A feladathoz illő védőálarc" },
+          { "id": "goggles", "label": "Védőszemüveg" },
+          { "id": "tape", "label": "Mérőszalag" },
+          { "id": "caliper", "label": "Tolómérő" }
+        ],
+        "required": ["mask", "goggles"],
+        "distractors": ["tape", "caliper"]
+      }
+    ]
+  },
+  {
+    "id": "dress-ppe-006",
+    "type": "dress_worker",
+    "competencies": ["ppe_hand"],
+    "dimension": "select",
+    "difficulty": 1,
+    "prompt": "Válaszd ki a kéz védelméhez megfelelő felszerelést.",
+    "explanation": "Anyagmozgatáshoz a feladat igénybevételéhez megfelelő munkakesztyűt válassz. A gumikesztyű más jellegű munkához való.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "scenario": "A dolgozó érdes építőelemeket kézzel rak egymásra.",
+        "equipment": [
+          { "id": "work-gloves", "label": "Anyagmozgatáshoz való munkakesztyű" },
+          { "id": "rubber-gloves", "label": "Gumikesztyű" },
+          { "id": "knee", "label": "Térdvédő" },
+          { "id": "tape", "label": "Mérőszalag" }
+        ],
+        "required": ["work-gloves"],
+        "distractors": ["rubber-gloves", "knee", "tape"]
+      },
+      {
+        "id": "v2",
+        "scenario": "A munkás durva felületű építőanyagot emel és helyez a rakatra.",
+        "equipment": [
+          { "id": "work-gloves", "label": "Anyagmozgatáshoz való munkakesztyű" },
+          { "id": "rubber-gloves", "label": "Gumikesztyű" },
+          { "id": "knee", "label": "Térdvédő" },
+          { "id": "tape", "label": "Mérőszalag" }
+        ],
+        "required": ["work-gloves"],
+        "distractors": ["rubber-gloves", "knee", "tape"]
+      }
+    ]
+  },
+  {
+    "id": "dress-ppe-007",
+    "type": "dress_worker",
+    "competencies": ["ppe_foot_knee"],
+    "dimension": "select",
+    "difficulty": 2,
+    "prompt": "Állítsd össze a térdelve végzett burkolási munkához szükséges felszerelést.",
+    "explanation": "A munkavédelmi lábbeli védi a lábat, a térdvédő pedig a térdelő munkavégzésnél hasznos.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "scenario": "A burkoló térdelve illeszti a lapokat a padló szélénél.",
+        "equipment": [
+          { "id": "boots", "label": "Munkavédelmi lábbeli" },
+          { "id": "knee", "label": "Térdvédő" },
+          { "id": "rubber-gloves", "label": "Gumikesztyű" },
+          { "id": "caliper", "label": "Tolómérő" }
+        ],
+        "required": ["boots", "knee"],
+        "distractors": ["rubber-gloves", "caliper"]
+      },
+      {
+        "id": "v2",
+        "scenario": "A dolgozó hosszabb ideig térdelve igazítja a burkolatot.",
+        "equipment": [
+          { "id": "boots", "label": "Munkavédelmi lábbeli" },
+          { "id": "knee", "label": "Térdvédő" },
+          { "id": "rubber-gloves", "label": "Gumikesztyű" },
+          { "id": "caliper", "label": "Tolómérő" }
+        ],
+        "required": ["boots", "knee"],
+        "distractors": ["rubber-gloves", "caliper"]
+      }
+    ]
+  },
+  {
+    "id": "dress-ppe-008",
+    "type": "dress_worker",
+    "competencies": ["ppe_head", "ppe_eye"],
+    "dimension": "select",
+    "difficulty": 2,
+    "prompt": "Válaszd ki a fej és a szem védelméhez szükséges eszközöket.",
+    "explanation": "A védősisak óvja a fejet, a védőszemüveg pedig a szemet a munkafolyamat veszélyeitől.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "scenario": "A dolgozó a kivitelezési területen burkolóelemet igazít méretre.",
+        "equipment": [
+          { "id": "helmet", "label": "Védősisak" },
+          { "id": "goggles", "label": "Védőszemüveg" },
+          { "id": "tape", "label": "Mérőszalag" },
+          { "id": "square", "label": "Acél derékszög" }
+        ],
+        "required": ["helmet", "goggles"],
+        "distractors": ["tape", "square"]
+      },
+      {
+        "id": "v2",
+        "scenario": "A munkás vágás közelében dolgozik, ahol apró szemcsék pattanhatnak fel.",
+        "equipment": [
+          { "id": "helmet", "label": "Védősisak" },
+          { "id": "goggles", "label": "Védőszemüveg" },
+          { "id": "tape", "label": "Mérőszalag" },
+          { "id": "square", "label": "Acél derékszög" }
+        ],
+        "required": ["helmet", "goggles"],
+        "distractors": ["tape", "square"]
+      }
+    ]
+  },
+  {
+    "id": "dress-ppe-009",
+    "type": "dress_worker",
+    "competencies": ["ppe_hand", "ppe_head", "ppe_foot_knee"],
+    "dimension": "select",
+    "difficulty": 2,
+    "prompt": "Jelöld ki az anyagmozgatás során indokolt védőfelszereléseket.",
+    "explanation": "A fej, a kéz és a láb védelmét az építési terület kockázataihoz kell igazítani.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "scenario": "A dolgozó faanyagot mozgat a kijelölt munkaterületen.",
+        "equipment": [
+          { "id": "helmet", "label": "Védősisak" },
+          { "id": "boots", "label": "Munkavédelmi lábbeli" },
+          { "id": "work-gloves", "label": "Munkakesztyű" },
+          { "id": "rubber-gloves", "label": "Gumikesztyű" },
+          { "id": "folding-rule", "label": "Colstok" }
+        ],
+        "required": ["helmet", "boots", "work-gloves"],
+        "distractors": ["rubber-gloves", "folding-rule"]
+      },
+      {
+        "id": "v2",
+        "scenario": "A munkás építőelemeket emel át a szállítóhelyről a munkapadhoz.",
+        "equipment": [
+          { "id": "helmet", "label": "Védősisak" },
+          { "id": "boots", "label": "Munkavédelmi lábbeli" },
+          { "id": "work-gloves", "label": "Munkakesztyű" },
+          { "id": "rubber-gloves", "label": "Gumikesztyű" },
+          { "id": "folding-rule", "label": "Colstok" }
+        ],
+        "required": ["helmet", "boots", "work-gloves"],
+        "distractors": ["rubber-gloves", "folding-rule"]
+      }
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "helmet",
+    "illustration": "helmet",
+    "category": "ppe",
+    "name": "Védősisak",
+    "purpose": "A fejet óvja a munkaterületen előforduló ütődéstől és leeső tárgyaktól.",
+    "usage": "Olyan építési munkaterületen viseld, ahol a fej sérülésének kockázata fennáll.",
+    "caution": "A sérült sisak védőképessége csökkenhet; ellenőrizd használat előtt.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "respirator",
+    "illustration": "respirator",
+    "category": "ppe",
+    "name": "Védőálarc",
+    "purpose": "A légutak védelmére szolgál poros munkakörnyezetben.",
+    "usage": "A feladathoz és a levegőben lévő szennyeződéshez megfelelő típust válaszd.",
+    "caution": "Az arcra nem megfelelően illeszkedő álarc mellett szennyeződés juthat a légutakba.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "safety-glasses",
+    "illustration": "safety-glasses",
+    "category": "ppe",
+    "name": "Védőszemüveg",
+    "purpose": "A szemet védi a munkavégzés közben felverődő szemcséktől és portól.",
+    "usage": "Akkor használd, ha a munkafolyamat során a szem sérülésének vagy szennyeződésének veszélye áll fenn.",
+    "caution": "A karcos vagy rosszul illeszkedő szemüveg ronthatja a védelmet és a látást.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "work-gloves",
+    "illustration": "work-gloves",
+    "category": "ppe",
+    "name": "Munkakesztyű",
+    "purpose": "A kéz védelmére való anyagmozgatás és kézi munkavégzés közben.",
+    "usage": "A munkadarabhoz és a feladat jellegéhez illő kesztyűt válassz.",
+    "caution": "A nem megfelelő méretű kesztyű akadályozhatja a biztos fogást.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "rubber-gloves",
+    "illustration": "rubber-gloves",
+    "category": "ppe",
+    "name": "Gumikesztyű",
+    "purpose": "Nedves munkáknál védheti a kezet a víztől és az anyaggal való közvetlen érintkezéstől.",
+    "usage": "Válaszd az adott munkához megfelelő anyagú és méretű kesztyűt.",
+    "caution": "A gumikesztyű nem helyettesíti a mechanikai igénybevételhez való munkakesztyűt.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "safety-boots",
+    "illustration": "safety-boots",
+    "category": "ppe",
+    "name": "Munkavédelmi lábbeli",
+    "purpose": "A lábat védi a munkaterület veszélyeitől és segíti a biztos járást.",
+    "usage": "Az építési terület és a munkafolyamat kockázatai szerint válassz lábbelit.",
+    "caution": "A sérült vagy nem megfelelően rögzített lábbeli növelheti a balesetveszélyt.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "knee-pads",
+    "illustration": "knee-pads",
+    "category": "ppe",
+    "name": "Térdvédő",
+    "purpose": "Térdelő munkavégzés közben csökkenti a térdet érő nyomást.",
+    "usage": "Burkolási vagy más, tartós térdeléssel járó feladatnál használd.",
+    "caution": "Ellenőrizd, hogy a térdvédő stabilan a helyén marad-e mozgás közben.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "folding-rule",
+    "illustration": "folding-rule",
+    "category": "length",
+    "name": "Colstok (csuklós mérőléc)",
+    "purpose": "Rövidebb méretek felvételére és átvitelére használható.",
+    "usage": "Fektesd a mérendő élhez, és az osztást a kezdőponttól olvasd le.",
+    "caution": "A meglazult csuklók miatt a léc megtörhet, ezért méréskor tartsd egyenesben.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "tape-measure",
+    "illustration": "tape-measure",
+    "category": "length",
+    "name": "Mérőszalag",
+    "purpose": "Közepes hosszúságú távolságok mérésére alkalmas.",
+    "usage": "A kezdőpontot illeszd a mérés elejéhez, majd vezesd a szalagot egyenesen.",
+    "caution": "A ferdén futó vagy laza szalag hibás leolvasást eredményezhet.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "long-tape",
+    "illustration": "long-tape",
+    "category": "length",
+    "name": "Kétoldali mérőszalag",
+    "purpose": "Hosszabb távolságok felmérésére használható.",
+    "usage": "A mérés irányában feszesen és egyenesen vezesd a szalagot.",
+    "caution": "A laza vagy ferdén vezetett szalag pontatlan eredményt adhat.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "caliper",
+    "illustration": "caliper",
+    "category": "length",
+    "name": "Tolómérő",
+    "purpose": "Külső és belső méretek, valamint mélység mérésére szolgál.",
+    "usage": "A megfelelő mérőfelületet illeszd a munkadarabhoz, és a skálát a nullponttól olvasd le.",
+    "caution": "Ferde vagy túl szoros illesztés esetén a leolvasott méret pontatlan lehet.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "laser-distance-meter",
+    "illustration": "laser-distance-meter",
+    "category": "length",
+    "name": "Lézeres távolságmérő",
+    "purpose": "Távolabbi pontok közötti távolság gyors mérésére alkalmas.",
+    "usage": "A műszert a mérési irányba tartsd, és a lézerpontot a célfelületre irányítsd.",
+    "caution": "A mérési eredményhez megfelelő célfelület és stabil irányzás szükséges.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "steel-square",
+    "illustration": "steel-square",
+    "category": "angle",
+    "name": "Acél derékszög",
+    "purpose": "Rögzített 90 fokos szög ellenőrzésére és kijelölésére való.",
+    "usage": "A derékszög két szárát illeszd a munkadarab két éléhez.",
+    "caution": "A hézagos illesztés vagy sérült él pontatlan ellenőrzéshez vezethet.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "protractor",
+    "illustration": "protractor",
+    "category": "angle",
+    "name": "Szögmérő",
+    "purpose": "Szögek mérésére vagy beállítására használható.",
+    "usage": "A szög csúcsát igazítsd a műszer középpontjához, egyik szárát pedig a kezdővonalhoz.",
+    "caution": "A középpont vagy a kezdővonal elcsúszása hibás szögértéket okoz.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "digital-angle-gauge",
+    "illustration": "digital-angle-gauge",
+    "category": "angle",
+    "name": "Digitális szögmérő",
+    "purpose": "A mért szögértéket digitális kijelzőn mutatja.",
+    "usage": "A műszer szárát fektesd fel a mérendő felületekre, majd olvasd le a kijelzőt.",
+    "caution": "A mérés előtt ellenőrizd a nullpontot és a szárak felfekvését.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "angle-copy",
+    "illustration": "angle-copy",
+    "category": "angle",
+    "name": "Szögmásoló",
+    "purpose": "Egy meglévő szög alakjának átvitelére szolgál.",
+    "usage": "A két szárat illeszd a mintaszög két oldalához, majd rögzítsd a csuklót.",
+    "caution": "Ha a csukló elmozdul, az átvitt szög eltérhet a mintától.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  }
+]

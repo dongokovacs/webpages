@@ -1,0 +1,110 @@
+[
+  {
+    "id": "fault-diagnosis-001",
+    "type": "fault_diagnosis",
+    "competencies": ["ppe_respiratory", "ppe_eye"],
+    "dimension": "diagnose",
+    "difficulty": 2,
+    "prompt": "Válaszd ki azokat az okokat, amelyek a helyzetben közvetlenül magyarázzák a panaszt.",
+    "explanation": "A por belégzése és a szembe jutó szemcse külön expozíció. Az egyik védőeszköz nem helyettesíti a másikat.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {"id":"v1","situation":"Száraz keverék adagolása után a dolgozó köhög, és a szeme is irritált.","options":[
+        {"id":"dust","label":"A porképződés ellen nem használt megfelelő védőálarcot."},
+        {"id":"eyes","label":"A szemét nem védte a szálló szemcséktől."},
+        {"id":"boots","label":"A lábbelije nem alkalmas a munkaterületre."},
+        {"id":"measure","label":"A mérőlécet nem a kezdőpontnál illesztette."}
+      ],"correctIds":["dust","eyes"]},
+      {"id":"v2","situation":"Poros anyag kimérésekor a dolgozó köhögni kezd, majd szemfájdalmat jelez.","options":[
+        {"id":"dust","label":"A por ellen nem viselt a feladathoz illő védőálarcot."},
+        {"id":"eyes","label":"Szemvédelem nélkül dolgozott a szálló porban."},
+        {"id":"boots","label":"A munkalábbeli nem zárja ki a por belégzését."},
+        {"id":"angle","label":"A csuklós mérőlécet nem a kezdőpontnál illesztette."}
+      ],"correctIds":["dust","eyes"]},
+      {"id":"v3","situation":"Anyag áttöltése után a munkás köhög és a szemét dörzsöli.","options":[
+        {"id":"dust","label":"A finom por elleni légzésvédelem hiányzott."},
+        {"id":"eyes","label":"A szemét nem óvta védőszemüveg."},
+        {"id":"boots","label":"A lábbelije nem véd az apró szemcséktől."},
+        {"id":"long-tape","label":"A hosszú mérőszalag nem feszült ki."}
+      ],"correctIds":["dust","eyes"]},
+      {"id":"v4","situation":"Keverék előkészítése után a dolgozó légúti és szemirritációt tapasztal.","options":[
+        {"id":"dust","label":"Nem viselt a por mennyiségéhez illő álarcot."},
+        {"id":"eyes","label":"A szem védelme elmaradt a poros munkánál."},
+        {"id":"boots","label":"A munkavédelmi lábbelit megfelelően viselte."},
+        {"id":"caliper","label":"A tolómérőt nem a nullapontnál zárta össze."}
+      ],"correctIds":["dust","eyes"]}
+    ]
+  },
+  {
+    "id": "fault-diagnosis-002",
+    "type": "fault_diagnosis",
+    "competencies": ["len_medium", "len_short"],
+    "dimension": "diagnose",
+    "difficulty": 3,
+    "prompt": "Állapítsd meg, mely mérési hibák okozhatták az eltérést.",
+    "explanation": "A rosszul felvett kezdőpont és a nem egyenes mérőeszköz egyaránt hibás hosszértéket eredményezhet.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {"id":"v1","situation":"A kijelölt méret 4 mm-rel hosszabb lett a tervezettnél.","options":[
+        {"id":"start","label":"A mérőszalag kezdőpontja elcsúszott."},
+        {"id":"tilt","label":"A mérőeszköz nem az éllel párhuzamosan futott."},
+        {"id":"gloves","label":"A dolgozó munkakesztyűt viselt."},
+        {"id":"helmet","label":"A dolgozó védősisakot használt."}
+      ],"correctIds":["start","tilt"]},
+      {"id":"v2","situation":"A kimért léc rövidebb lett a megadott méretnél.","options":[
+        {"id":"start","label":"A mérőléc nullpontját nem az alkatrész széléhez igazította."},
+        {"id":"tilt","label":"A mérést ferdén vezette végig a darabon."},
+        {"id":"mask","label":"A dolgozó védőálarcot használt."},
+        {"id":"square","label":"A derékszöget a rajz ellenőrzésére használta."}
+      ],"correctIds":["start","tilt"]},
+      {"id":"v3","situation":"Két egymást követő mérés ugyanazon a lapon eltérő eredményt ad.","options":[
+        {"id":"start","label":"A mérőszalag kezdőpontját minden mérésnél máshová tette."},
+        {"id":"tilt","label":"A szalagot nem tartotta feszesen és egyenesen."},
+        {"id":"gloves","label":"A kesztyű mérete megfelelő volt."},
+        {"id":"knee","label":"A térdvédőt a feladat után félretette."}
+      ],"correctIds":["start","tilt"]},
+      {"id":"v4","situation":"Az átvitt jelölés a munkadarab végéhez képest 5 mm-rel odébb került.","options":[
+        {"id":"start","label":"A leolvasást nem a mérőeszköz kezdőjelétől végezte."},
+        {"id":"tilt","label":"A mérőszalag a mérési iránytól eltérően futott."},
+        {"id":"eye","label":"A szemüveget a munkavégzés előtt megtisztította."},
+        {"id":"digital","label":"A digitális szögmérő kijelzőjét leolvasta."}
+      ],"correctIds":["start","tilt"]}
+    ]
+  },
+  {
+    "id": "fault-diagnosis-003",
+    "type": "fault_diagnosis",
+    "competencies": ["angle_copy", "angle_check"],
+    "dimension": "diagnose",
+    "difficulty": 3,
+    "prompt": "Jelöld meg, melyik beállítási hiba magyarázza a pontatlan illeszkedést.",
+    "explanation": "Szög átvitelekor a száraknak a szög két oldalára kell illeszkedniük, és a csuklót rögzítés után is ellenőrizni kell.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {"id":"v1","situation":"A másolt szög két oldala nem fekszik fel a munkadarabra.","options":[
+        {"id":"align","label":"A szögmásoló szárai nem követték a mintaszög mindkét oldalát."},
+        {"id":"lock","label":"A csuklót nem rögzítette a szög átvitele előtt."},
+        {"id":"tape","label":"A mérőszalagot kihúzta a tokból."},
+        {"id":"boots","label":"A dolgozó munkalábbelit viselt."}
+      ],"correctIds":["align","lock"]},
+      {"id":"v2","situation":"A falra átvitt ferde jelölés eltér az eredeti mintától.","options":[
+        {"id":"align","label":"Az eszköz szárai nem érintették a szög két oldalát."},
+        {"id":"lock","label":"A beállított csukló elmozdult, mert nem rögzítették."},
+        {"id":"mask","label":"A dolgozó légzésvédőt vett fel."},
+        {"id":"caliper","label":"A tolómérő belső pofáit használta."}
+      ],"correctIds":["align","lock"]},
+      {"id":"v3","situation":"A szögmásolóval átvitt vonalak a találkozásnál szétnyílnak.","options":[
+        {"id":"align","label":"A szárakat nem illesztette a minta két egyeneséhez."},
+        {"id":"lock","label":"A szögmásoló elmozdult a jelölés közben."},
+        {"id":"gloves","label":"A kézre illő kesztyűt használta."},
+        {"id":"long-tape","label":"A csuklós mérőlécet nem a kezdőpontnál illesztette."}
+      ],"correctIds":["align","lock"]},
+      {"id":"v4","situation":"A másolt szög az első ellenőrzéskor jó, rögzítés után viszont eltér.","options":[
+        {"id":"align","label":"A szárakat nem igazította pontosan a mintához."},
+        {"id":"lock","label":"A rögzítőcsavar meghúzásakor elfordult az eszköz."},
+        {"id":"helmet","label":"A munkavédelmi lábbelit viselte."},
+        {"id":"fold","label":"A csuklós mérőlécet összehajtotta."}
+      ],"correctIds":["align","lock"]}
+    ]
+  }
+]

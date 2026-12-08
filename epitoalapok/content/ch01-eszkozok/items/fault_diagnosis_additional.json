@@ -1,0 +1,206 @@
+[
+  {
+    "id": "fault-diagnosis-004",
+    "type": "fault_diagnosis",
+    "competencies": ["ppe_hand"],
+    "dimension": "diagnose",
+    "difficulty": 1,
+    "prompt": "Válaszd ki, melyik hiányosság magyarázza a kézsérülést.",
+    "explanation": "Érdes anyag mozgatásakor a feladathoz megfelelő munkakesztyű csökkentheti a kéz sérülésének kockázatát.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "situation": "Építőelemek mozgatása után horzsolások jelentek meg a dolgozó tenyerén.",
+        "options": [
+          { "id": "gloves", "label": "Anyagmozgatás közben nem viselt megfelelő munkakesztyűt." },
+          { "id": "rubber", "label": "A gumikesztyűt száraz anyagmozgatáshoz választotta." },
+          { "id": "tape", "label": "A mérőszalagot kihúzta a tokból." },
+          { "id": "helmet", "label": "Védősisakot viselt a munkaterületen." }
+        ],
+        "correctIds": ["gloves"]
+      },
+      {
+        "id": "v2",
+        "situation": "Durva felületű anyag kézi rakodása után a dolgozó kezén horzsolások láthatók.",
+        "options": [
+          { "id": "gloves", "label": "A feladathoz illő munkakesztyű használata elmaradt." },
+          { "id": "rubber", "label": "Gumikesztyűt választott anyagmozgatáshoz." },
+          { "id": "tape", "label": "A colstokot összehajtotta." },
+          { "id": "helmet", "label": "A fejét védősisakkal óvta." }
+        ],
+        "correctIds": ["gloves"]
+      }
+    ]
+  },
+  {
+    "id": "fault-diagnosis-005",
+    "type": "fault_diagnosis",
+    "competencies": ["ppe_foot_knee"],
+    "dimension": "diagnose",
+    "difficulty": 2,
+    "prompt": "Jelöld meg a lábsérüléshez kapcsolódó hiányosságot.",
+    "explanation": "A munkaterülethez alkalmas munkavédelmi lábbeli a láb védelmét szolgálja.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "situation": "Egy építőelem a dolgozó lábára esett, miközben vékony utcai cipőben dolgozott.",
+        "options": [
+          { "id": "boots", "label": "Nem viselt a munkaterülethez illő munkavédelmi lábbelit." },
+          { "id": "knee", "label": "Térdeléshez térdvédőt használt." },
+          { "id": "gloves", "label": "A kezére munkakesztyűt vett fel." },
+          { "id": "measure", "label": "A méretet mérőszalaggal ellenőrizte." }
+        ],
+        "correctIds": ["boots"]
+      },
+      {
+        "id": "v2",
+        "situation": "A dolgozó lábát egy leejtett anyagdarab ütötte meg; könnyű utcai cipő volt rajta.",
+        "options": [
+          { "id": "boots", "label": "A munkavédelmi lábbeli viselése elmaradt." },
+          { "id": "knee", "label": "Térdelő munkához térdvédőt használt." },
+          { "id": "gloves", "label": "Az anyag mozgatásakor munkakesztyűt viselt." },
+          { "id": "measure", "label": "A távolságot lézeres mérővel ellenőrizte." }
+        ],
+        "correctIds": ["boots"]
+      }
+    ]
+  },
+  {
+    "id": "fault-diagnosis-006",
+    "type": "fault_diagnosis",
+    "competencies": ["len_short"],
+    "dimension": "diagnose",
+    "difficulty": 2,
+    "prompt": "Válaszd ki, melyik mérési hiba okozhatta a pontatlan eredményt.",
+    "explanation": "A tolómérő mérőfelületeinek a munkadarabhoz kell illeszkedniük. A ferde felfekvés hibás méretet adhat.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {
+        "id": "v1",
+        "situation": "A tolómérővel mért alkatrész külső mérete nagyobb lett a vártnál.",
+        "options": [
+          { "id": "tilt", "label": "A mérőpofák ferdén feküdtek fel az alkatrészre." },
+          { "id": "jaw", "label": "A külső méretet nem a megfelelő mérőfelülettel fogta közre." },
+          { "id": "boots", "label": "A dolgozó munkavédelmi lábbelit viselt." },
+          { "id": "mask", "label": "A munkához védőálarcot használt." }
+        ],
+        "correctIds": ["tilt", "jaw"]
+      },
+      {
+        "id": "v2",
+        "situation": "A tolómérővel végzett ismételt mérések eltérő külső méretet mutatnak.",
+        "options": [
+          { "id": "tilt", "label": "A pofák nem párhuzamosan érintették a munkadarabot." },
+          { "id": "jaw", "label": "Nem a külső méréshez való pofákat alkalmazta." },
+          { "id": "boots", "label": "A lábát munkavédelmi lábbeli védte." },
+          { "id": "mask", "label": "A por miatt védőálarcot viselt." }
+        ],
+        "correctIds": ["tilt", "jaw"]
+      }
+    ]
+  },
+  {
+    "id": "fault-diagnosis-007",
+    "type": "fault_diagnosis",
+    "competencies": ["len_long"],
+    "dimension": "diagnose",
+    "difficulty": 2,
+    "prompt": "Jelöld meg, mely mérési hibák adhatnak pontatlan hosszértéket.",
+    "explanation": "Hosszabb távolság mérésénél a szalagot a mérési irányban, feszesen és a kezdőponttól kell vezetni.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {
+        "id": "v1",
+        "situation": "A hosszú mérőszalaggal felvett távolság rövidebb a ténylegesnél.",
+        "options": [
+          { "id": "slack", "label": "A szalag mérés közben meglazult." },
+          { "id": "direction", "label": "A szalag ferdén futott a két mérési pont között." },
+          { "id": "gloves", "label": "A dolgozó munkakesztyűt viselt." },
+          { "id": "square", "label": "A derékszöget a sarok ellenőrzésére használta." }
+        ],
+        "correctIds": ["slack", "direction"]
+      },
+      {
+        "id": "v2",
+        "situation": "Ugyanazt a hosszú szakaszt kétszer mérve két különböző érték adódik.",
+        "options": [
+          { "id": "slack", "label": "A mérőszalagot nem tartotta feszesen." },
+          { "id": "direction", "label": "A szalag nem a két kijelölt pont egyenesében futott." },
+          { "id": "gloves", "label": "A kézre illő kesztyűt használta." },
+          { "id": "square", "label": "A munkadarab sarkát acél derékszöggel ellenőrizte." }
+        ],
+        "correctIds": ["slack", "direction"]
+      }
+    ]
+  },
+  {
+    "id": "fault-diagnosis-008",
+    "type": "fault_diagnosis",
+    "competencies": ["ppe_respiratory", "ppe_eye"],
+    "dimension": "diagnose",
+    "difficulty": 2,
+    "prompt": "Válaszd ki a légúti és szemirritáció lehetséges okait.",
+    "explanation": "Poros levegőnél a légzés és a szem védelme két külön feladat; az egyik eszköz nem helyettesíti a másikat.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" },
+    "variants": [
+      {
+        "id": "v1",
+        "situation": "Száraz anyag keverése közben a dolgozó köhögni kezd, a szeme pedig irritált.",
+        "options": [
+          { "id": "mask", "label": "A poros munkához nem használt megfelelő védőálarcot." },
+          { "id": "eyes", "label": "A szemét nem védte a portól és szemcséktől." },
+          { "id": "boots", "label": "Munkavédelmi lábbelit viselt." },
+          { "id": "tape", "label": "A távolságot mérőszalaggal ellenőrizte." }
+        ],
+        "correctIds": ["mask", "eyes"]
+      },
+      {
+        "id": "v2",
+        "situation": "Poros anyag áttöltése után a munkás köhög és a szemét dörzsöli.",
+        "options": [
+          { "id": "mask", "label": "A levegőben lévő por ellen nem viselt megfelelő álarcot." },
+          { "id": "eyes", "label": "Védőszemüveg nélkül dolgozott a porban." },
+          { "id": "boots", "label": "A lábát munkavédelmi cipő védte." },
+          { "id": "tape", "label": "A mérést colstokkal végezte." }
+        ],
+        "correctIds": ["mask", "eyes"]
+      }
+    ]
+  },
+  {
+    "id": "fault-diagnosis-009",
+    "type": "fault_diagnosis",
+    "competencies": ["len_medium"],
+    "dimension": "diagnose",
+    "difficulty": 2,
+    "prompt": "Állapítsd meg, melyik mérési hiba okozhatta az eltérést.",
+    "explanation": "A mérőszalag kezdőpontját pontosan illeszd a mérendő élhez, és a szalagot egyenesen vezesd.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {
+        "id": "v1",
+        "situation": "Az ajtónyílás mért szélessége nem egyezik az ismételt méréssel.",
+        "options": [
+          { "id": "start", "label": "A szalag kezdőpontja nem az ajtónyílás szélénél volt." },
+          { "id": "straight", "label": "A mérőszalag ferdén futott a két oldal között." },
+          { "id": "gloves", "label": "A dolgozó kesztyűt viselt." },
+          { "id": "helmet", "label": "A dolgozó védősisakot használt." }
+        ],
+        "correctIds": ["start", "straight"]
+      },
+      {
+        "id": "v2",
+        "situation": "A munkapad szélességét feljegyezték, de a későbbi ellenőrzés eltérő értéket ad.",
+        "options": [
+          { "id": "start", "label": "A mérőszalag nullpontját nem illesztették a munkapad széléhez." },
+          { "id": "straight", "label": "A szalag a mérési élhez képest ferdén állt." },
+          { "id": "gloves", "label": "A munkás megfelelő méretű kesztyűt viselt." },
+          { "id": "helmet", "label": "A munkaterületen védősisakot viselt." }
+        ],
+        "correctIds": ["start", "straight"]
+      }
+    ]
+  }
+]

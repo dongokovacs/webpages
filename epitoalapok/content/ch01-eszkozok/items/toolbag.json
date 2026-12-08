@@ -1,0 +1,162 @@
+[
+  {
+    "id": "toolbag-001",
+    "type": "toolbag",
+    "competencies": ["len_short", "len_medium", "angle_check"],
+    "dimension": "select",
+    "difficulty": 2,
+    "prompt": "Készíts össze egy eszközkészletet úgy, hogy mindhárom munkához legyen megfelelő eszköz, felesleges darab nélkül.",
+    "explanation": "A rövid méretet csuklós mérőléccel, a közepes távolságot mérőszalaggal, a derékszöget pedig rögzített 90 fokos szerszámmal ellenőrizd.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {"id":"v1","capacity":4,"jobs":[
+        {"id":"short","label":"Rövid él felmérése","requiredTools":["folding-rule"]},
+        {"id":"medium","label":"Falnyílás szélességének mérése","requiredTools":["tape"]},
+        {"id":"right","label":"Derékszög ellenőrzése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"tape","label":"Mérőszalag"},{"id":"square","label":"Acél derékszög"},{"id":"caliper","label":"Tolómérő"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]},
+      {"id":"v2","capacity":4,"jobs":[
+        {"id":"short","label":"A lap vastagságának ellenőrzése","requiredTools":["caliper"]},
+        {"id":"medium","label":"Ajtónyílás mérése","requiredTools":["tape"]},
+        {"id":"right","label":"90 fokos sarok ellenőrzése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"tape","label":"Mérőszalag"},{"id":"square","label":"Acél derékszög"},{"id":"caliper","label":"Tolómérő"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]},
+      {"id":"v3","capacity":4,"jobs":[
+        {"id":"short","label":"Kis alkatrész külső méretének leolvasása","requiredTools":["caliper"]},
+        {"id":"medium","label":"Munkapad hosszának felmérése","requiredTools":["tape"]},
+        {"id":"right","label":"Merőleges vonal kijelölése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"tape","label":"Mérőszalag"},{"id":"square","label":"Acél derékszög"},{"id":"caliper","label":"Tolómérő"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]},
+      {"id":"v4","capacity":4,"jobs":[
+        {"id":"short","label":"Furat átmérőjének ellenőrzése","requiredTools":["caliper"]},
+        {"id":"medium","label":"Közepes hosszúságú elem mérése","requiredTools":["tape"]},
+        {"id":"right","label":"Lécvég merőlegességének vizsgálata","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"tape","label":"Mérőszalag"},{"id":"square","label":"Acél derékszög"},{"id":"caliper","label":"Tolómérő"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]}
+    ]
+  },
+  {
+    "id": "toolbag-002",
+    "type": "toolbag",
+    "competencies": ["len_long", "len_medium"],
+    "dimension": "select",
+    "difficulty": 2,
+    "prompt": "Válaszd ki a három munkához szükséges mérőeszközöket a megadott férőhelyen belül.",
+    "explanation": "A nagyobb távolságokhoz hosszú mérőszalag vagy lézeres távolságmérő való. A közepes hosszhoz a kézi mérőszalag elegendő.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {"id":"v1","capacity":4,"jobs":[
+        {"id":"yard","label":"Udvar két pontja közti távolság","requiredTools":["long-tape"]},
+        {"id":"room","label":"Helyiség szélessége","requiredTools":["laser"]},
+        {"id":"frame","label":"Ablakkeret mérete","requiredTools":["tape"]}
+      ],"tools":[
+        {"id":"long-tape","label":"Kétoldali hosszú mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"square","label":"Acél derékszög"}
+      ]},
+      {"id":"v2","capacity":4,"jobs":[
+        {"id":"yard","label":"Épület két távoli sarka közti távolság","requiredTools":["laser"]},
+        {"id":"room","label":"Folyosó hosszának mérése","requiredTools":["long-tape"]},
+        {"id":"frame","label":"Szekrény szélessége","requiredTools":["tape"]}
+      ],"tools":[
+        {"id":"long-tape","label":"Kétoldali hosszú mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"square","label":"Acél derékszög"}
+      ]},
+      {"id":"v3","capacity":4,"jobs":[
+        {"id":"yard","label":"Telek két kijelölt pontjának távolsága","requiredTools":["long-tape"]},
+        {"id":"room","label":"Nagyobb csarnok belső mérete","requiredTools":["laser"]},
+        {"id":"frame","label":"Munkapad szélessége","requiredTools":["tape"]}
+      ],"tools":[
+        {"id":"long-tape","label":"Kétoldali hosszú mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"square","label":"Acél derékszög"}
+      ]},
+      {"id":"v4","capacity":4,"jobs":[
+        {"id":"yard","label":"Hosszú kerítésvonal kimérése","requiredTools":["long-tape"]},
+        {"id":"room","label":"Távoli falak közti méret ellenőrzése","requiredTools":["laser"]},
+        {"id":"frame","label":"Ajtó tokjának szélessége","requiredTools":["tape"]}
+      ],"tools":[
+        {"id":"long-tape","label":"Kétoldali hosszú mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"folding-rule","label":"Csuklós mérőléc"},{"id":"square","label":"Acél derékszög"}
+      ]}
+    ]
+  },
+  {
+    "id": "toolbag-003",
+    "type": "toolbag",
+    "competencies": ["len_short", "angle_copy", "angle_digital"],
+    "dimension": "select",
+    "difficulty": 3,
+    "prompt": "Állítsd össze a szükséges szerszámkészletet a három ellenőrzési feladathoz.",
+    "explanation": "A kis alkatrész mérete tolómérővel mérhető, a szög átvitelére szögmásoló, a pontos kijelzésű mérésre digitális szögmérő használható.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {"id":"v1","capacity":4,"jobs":[
+        {"id":"diameter","label":"Furat átmérőjének mérése","requiredTools":["caliper"]},
+        {"id":"copy","label":"Ferde él szögének átvitele","requiredTools":["angle-copy"]},
+        {"id":"read","label":"Szögérték digitális ellenőrzése","requiredTools":["digital-angle"]}
+      ],"tools":[
+        {"id":"caliper","label":"Tolómérő"},{"id":"angle-copy","label":"Szögmásoló"},{"id":"digital-angle","label":"Digitális szögmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]},
+      {"id":"v2","capacity":4,"jobs":[
+        {"id":"diameter","label":"Kis tengely külső méretének mérése","requiredTools":["caliper"]},
+        {"id":"copy","label":"Meglévő ferde illesztés átvitele","requiredTools":["angle-copy"]},
+        {"id":"read","label":"Beépített elem szögének leolvasása","requiredTools":["digital-angle"]}
+      ],"tools":[
+        {"id":"caliper","label":"Tolómérő"},{"id":"angle-copy","label":"Szögmásoló"},{"id":"digital-angle","label":"Digitális szögmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]},
+      {"id":"v3","capacity":4,"jobs":[
+        {"id":"diameter","label":"Csap vastagságának ellenőrzése","requiredTools":["caliper"]},
+        {"id":"copy","label":"Egyedi szög felvétele mintáról","requiredTools":["angle-copy"]},
+        {"id":"read","label":"Pontosan beépített szög ellenőrzése","requiredTools":["digital-angle"]}
+      ],"tools":[
+        {"id":"caliper","label":"Tolómérő"},{"id":"angle-copy","label":"Szögmásoló"},{"id":"digital-angle","label":"Digitális szögmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]},
+      {"id":"v4","capacity":4,"jobs":[
+        {"id":"diameter","label":"Fém alkatrész kis méretének leolvasása","requiredTools":["caliper"]},
+        {"id":"copy","label":"Aszimmetrikus sarok szögének átvitele","requiredTools":["angle-copy"]},
+        {"id":"read","label":"Szögérték kijelzőn történő ellenőrzése","requiredTools":["digital-angle"]}
+      ],"tools":[
+        {"id":"caliper","label":"Tolómérő"},{"id":"angle-copy","label":"Szögmásoló"},{"id":"digital-angle","label":"Digitális szögmérő"},{"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"}
+      ]}
+    ]
+  },
+  {
+    "id": "toolbag-004",
+    "type": "toolbag",
+    "competencies": ["len_medium", "len_long", "angle_check"],
+    "dimension": "select",
+    "difficulty": 1,
+    "prompt": "Készíts eszközkészletet úgy, hogy mindegyik munkához legyen megfelelő eszköz, és ne lépd túl a férőhelyet.",
+    "explanation": "Rövid, közepes és nagyobb távolságnál más-más mérőeszköz lehet célszerű. A derékszög ellenőrzéséhez válassz erre alkalmas szerszámot.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" },
+    "variants": [
+      {"id":"v1","capacity":4,"jobs":[
+        {"id":"medium","label":"Ablaknyílás felmérése","requiredTools":["tape"]},
+        {"id":"long","label":"Két épületrész közti távolság","requiredTools":["laser"]},
+        {"id":"angle","label":"Merőleges sarok ellenőrzése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"square","label":"Acél derékszög"},{"id":"long-tape","label":"Kétoldali mérőszalag"},{"id":"caliper","label":"Tolómérő"}
+      ]},
+      {"id":"v2","capacity":4,"jobs":[
+        {"id":"medium","label":"Ajtó szélességének mérése","requiredTools":["tape"]},
+        {"id":"long","label":"Külső falszakasz felmérése","requiredTools":["long-tape"]},
+        {"id":"angle","label":"Léc derékszögűségének ellenőrzése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"square","label":"Acél derékszög"},{"id":"long-tape","label":"Kétoldali mérőszalag"},{"id":"caliper","label":"Tolómérő"}
+      ]},
+      {"id":"v3","capacity":4,"jobs":[
+        {"id":"medium","label":"Helyiség egyik oldalának felmérése","requiredTools":["tape"]},
+        {"id":"long","label":"Hosszú telekhatár távolságának mérése","requiredTools":["long-tape"]},
+        {"id":"angle","label":"Derékszög kialakításának ellenőrzése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"square","label":"Acél derékszög"},{"id":"long-tape","label":"Kétoldali mérőszalag"},{"id":"caliper","label":"Tolómérő"}
+      ]},
+      {"id":"v4","capacity":4,"jobs":[
+        {"id":"medium","label":"Munkapad közepes méretének mérése","requiredTools":["tape"]},
+        {"id":"long","label":"Távoli kitűzési pontok távolsága","requiredTools":["laser"]},
+        {"id":"angle","label":"Két fal találkozásának ellenőrzése","requiredTools":["square"]}
+      ],"tools":[
+        {"id":"tape","label":"Mérőszalag"},{"id":"laser","label":"Lézeres távolságmérő"},{"id":"square","label":"Acél derékszög"},{"id":"long-tape","label":"Kétoldali mérőszalag"},{"id":"caliper","label":"Tolómérő"}
+      ]}
+    ]
+  }
+]

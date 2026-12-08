@@ -1,0 +1,34 @@
+name: Építőalapok CI
+
+on:
+  pull_request:
+    paths: ["epitoalapok/**", ".github/workflows/epitoalapok.yml"]
+  push:
+    branches: [main]
+    paths: ["epitoalapok/**", ".github/workflows/epitoalapok.yml"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: epitoalapok
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: epitoalapok/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run content:validate
+      - run: npm run test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build
+        env:
+          GITHUB_PAGES: 'true'

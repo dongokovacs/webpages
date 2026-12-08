@@ -52,5 +52,11 @@
     "description": "Fodrászat Maglódon – szolgáltatások, árak, galéria és online időpontkérés.",
     "image": "beauty/assets/logo.png",
     "link": "beauty/"
+  },
+  {
+    "title": "Építőalapok | Szakmai gyakorlás",
+    "description": "Építőipari eszközök gyakorlása, ismétlése és vizsgaszimuláció.",
+    "image": "epitoalapok/pwa-icon.svg",
+    "link": "https://dongokovacs.github.io/webpages/epitoalapok/"
   }
 ]

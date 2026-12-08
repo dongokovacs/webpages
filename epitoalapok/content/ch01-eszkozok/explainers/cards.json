@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ppe-basics",
+    "title": "Védőfelszerelés a munkafolyamathoz",
+    "competencies": ["ppe_head", "ppe_respiratory", "ppe_eye", "ppe_hand", "ppe_foot_knee"],
+    "whatFor": "A védősisak, védőálarc, védőszemüveg, munkakesztyű, gumikesztyű, munkavédelmi lábbeli és térdvédő az adott kockázatnak kitett testrészt óvja.",
+    "whenToUse": "Poros munkánál a megfelelő védőálarc és védőszemüveg, anyagmozgatásnál a munkakesztyű és a munkavédelmi lábbeli lehet indokolt. A gumikesztyűt, térdvédőt és védősisakot a feladat és a helyszín kockázatai szerint válaszd ki.",
+    "misuseCase": "Ha poros munkánál csak kesztyűt viselsz, a légutak és a szem továbbra is ki vannak téve a pornak. A különböző védőeszközök egymást nem helyettesítik.",
+    "question": "Melyik két testrészt kell külön védeni, ha por kerülhet a levegőbe?",
+    "answer": "A légutakat megfelelő védőálarccal, a szemet pedig védőszemüveggel.",
+    "sourceRef": { "chapter": "ch01", "section": "1.1" }
+  },
+  {
+    "id": "length-tools",
+    "title": "Hosszmérő eszközök",
+    "competencies": ["len_short", "len_medium", "len_long"],
+    "whatFor": "A colstok (csuklós mérőléc), mérőszalag, kétoldali mérőszalag, tolómérő és lézeres távolságmérő különböző méretű távolságok mérésére való.",
+    "whenToUse": "Rövid mérethez colstok vagy tolómérő, közepes hosszhoz mérőszalag, nagyobb távolsághoz kétoldali mérőszalag vagy lézeres távolságmérő lehet alkalmas.",
+    "misuseCase": "Ha a mérőszalag nem a kezdőpontnál indul vagy ferdén fut, a leolvasás eltérhet a tényleges mérettől. Két leolvasás előtt ellenőrizd az illesztést.",
+    "question": "Melyik eszközzel mérhető meg egy furat belső átmérője és mélysége?",
+    "answer": "A tolómérő megfelelő mérőfelületeivel.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  },
+  {
+    "id": "angle-tools",
+    "title": "Szög ellenőrzése és átvitele",
+    "competencies": ["angle_check", "angle_digital", "angle_copy"],
+    "whatFor": "A szögmérő eszköz segít egy szöget ellenőrizni, leolvasni vagy másik felületre átvinni.",
+    "whenToUse": "Az acél derékszög rögzített 90 fok ellenőrzésére való. A szögmérővel szög állítható be vagy olvasható le, a digitális szögmérő kijelzi az értéket, a szögmásolóval pedig egy meglévő szög vihető át.",
+    "misuseCase": "Ha a szögmásoló csak az egyik oldalhoz illeszkedik, a beállítás nem követi a teljes mintaszöget. Mindkét szárat igazítsd, majd rögzítsd a csuklót.",
+    "question": "Mit kell tenni, mielőtt a szögmásolóval átviszed a beállított szöget?",
+    "answer": "A szárakat a minta két oldalához kell igazítani, majd a csuklót rögzíteni.",
+    "sourceRef": { "chapter": "ch01", "section": "1.2" }
+  }
+]
