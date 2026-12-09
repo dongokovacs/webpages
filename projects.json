@@ -58,5 +58,11 @@
     "description": "Építőipari eszközök gyakorlása, ismétlése és vizsgaszimuláció.",
     "image": "epitoalapok/pwa-icon.svg",
     "link": "https://dongokovacs.github.io/webpages/epitoalapok/"
+  },
+  {
+    "title": "Ádám Kerékpárműhely",
+    "description": "Kerékpárszerviz Maglódon – szakszerű javítás, tájékoztató árak és görgetéshez kötött műhelyanimáció.",
+    "image": "kerekparmuhely/logo.png",
+    "link": "kerekparmuhely/"
   }
 ]
