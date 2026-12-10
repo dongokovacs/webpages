@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 kiemelt designminta</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0b0c;--line:#26262a;--muted:#92929a}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f2;font-family:Arial,Helvetica,sans-serif}
+    header{display:flex;align-items:end;justify-content:space-between;padding:48px 5.5% 32px;border-bottom:1px solid var(--line)}
+    h1{margin:0;font-size:clamp(44px,8vw,96px);letter-spacing:-.07em;line-height:.86}header p{max-width:360px;margin:0;color:var(--muted);line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:24px 5.5% 64px}
+    .card{aspect-ratio:4/3;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:#fff;background:#17171a}
+    .card:hover .number{transform:translateY(-4px)}.preview{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;font-weight:900;letter-spacing:-.06em}
+    .preview:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.18)}
+    .number{position:absolute;left:14px;bottom:12px;font-size:12px;transition:.25s}.name{position:absolute;right:14px;bottom:12px;font-size:11px;opacity:.72;text-transform:uppercase;letter-spacing:.12em}
+    .c1{background:#e8e5dc;color:#111}.c2{background:#20201e}.c3{background:#f4efdf;color:#111}.c4{background:#dfe8f2;color:#111}.c5{background:#ffef63;color:#111}.c6{background:#090909}.c7{background:#dce7f2;color:#102}.c8{background:#b9a7df;color:#3e3758}.c9{background:#dde3e8;color:#333}.c10{background:linear-gradient(135deg,#f472b6,#4fd1c5)}.c11{background:#080808}.c12{background:#111;color:#fff}.c13{background:#151515}.c14{background:#1c1a17}.c15{background:#090a10}.c16{background:#dfe9ea;color:#26313a}.c17{background:#b8a98d;color:#342c20}.c18{background:#eef6ff;color:#16324f}.c19{background:#f7f5ef;color:#1e1e22}.c20{background:#202229;color:#fff}
+    @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}header{align-items:start;flex-direction:column;gap:20px}}
+    @media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}header{padding:38px 18px 24px}.grid{padding:18px}}
+  </style>
+</head>
+<body>
+  <header><h1>20 témaminta</h1><p>Mindegyik saját színvilágot, tipográfiát és kompozíciót kapott. Mobilon és asztali nézetben is kipróbálható.</p></header>
+  <main class="grid">
+    <a class="card" href="01-asymmetric.html"><div class="preview c1">A</div><span class="number">01</span><span class="name">Aszimmetrikus</span></a>
+    <a class="card" href="02-editorial.html"><div class="preview c2">E</div><span class="number">02</span><span class="name">Editorial</span></a>
+    <a class="card" href="03-kinetic.html"><div class="preview c3">K</div><span class="number">03</span><span class="name">Kinetikus</span></a>
+    <a class="card" href="04-bento.html"><div class="preview c4">B</div><span class="number">04</span><span class="name">Bento</span></a>
+    <a class="card" href="05-brutalist.html"><div class="preview c5">BRUT</div><span class="number">05</span><span class="name">Brutalista</span></a>
+    <a class="card" href="06-minimal.html"><div class="preview c6">M</div><span class="number">06</span><span class="name">Minimal</span></a>
+    <a class="card" href="07-glass.html"><div class="preview c7">G</div><span class="number">07</span><span class="name">Glass</span></a>
+    <a class="card" href="08-clay.html"><div class="preview c8">C</div><span class="number">08</span><span class="name">Clay</span></a>
+    <a class="card" href="09-neumorphic.html"><div class="preview c9">N</div><span class="number">09</span><span class="name">Neumorphic</span></a>
+    <a class="card" href="10-aurora.html"><div class="preview c10">A</div><span class="number">10</span><span class="name">Aurora</span></a>
+    <a class="card" href="11-cinematic.html"><div class="preview c11">C</div><span class="number">11</span><span class="name">Cinematic</span></a>
+    <a class="card" href="12-accordion.html"><div class="preview c12">4</div><span class="number">12</span><span class="name">Accordion</span></a>
+    <a class="card" href="13-marquee.html"><div class="preview c13">MOVE</div><span class="number">13</span><span class="name">Marquee</span></a>
+    <a class="card" href="14-luxury.html"><div class="preview c14">LUX</div><span class="number">14</span><span class="name">Luxury</span></a>
+    <a class="card" href="15-ethereal.html"><div class="preview c15">E</div><span class="number">15</span><span class="name">Ethereal</span></a>
+    <a class="card" href="16-soft.html"><div class="preview c16">S</div><span class="number">16</span><span class="name">Soft Structure</span></a>
+    <a class="card" href="17-skeuomorphic.html"><div class="preview c17">SK</div><span class="number">17</span><span class="name">Skeuomorphic</span></a>
+    <a class="card" href="18-flat.html"><div class="preview c18">F</div><span class="number">18</span><span class="name">Flat</span></a>
+    <a class="card" href="19-split-color.html"><div class="preview c19">SC</div><span class="number">19</span><span class="name">Színes split</span></a>
+    <a class="card" href="20-manifesto.html"><div class="preview c20">M</div><span class="number">20</span><span class="name">Manifesto</span></a>
+  </main>
+</body>
+</html>
