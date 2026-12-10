@@ -163,6 +163,7 @@ jobs:
           cp -r beauty _site/beauty
           cp -r kerekparmuhely/. _site/kerekparmuhely/
           cp -r villanyszerelomaglod/. _site/villanyszerelomaglod/
+          cp -r dugulasmester/. _site/dugulasmester/
           cp vakolatbolt/index.html _site/vakolatbolt/
           cp burkolo/*.html _site/burkolo/
           mkdir -p _site/burkolo/forras/vizsga

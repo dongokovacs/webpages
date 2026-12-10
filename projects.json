@@ -70,5 +70,11 @@
     "description": "Villanyszerelés Maglódon és környékén – javítás, hálózatkorszerűsítés, mobilbarát telefonos kapcsolat és animált munkafolyamat.",
     "image": "villanyszerelomaglod/assets/villanyszerelo-munkakozben.png",
     "link": "villanyszerelomaglod/"
+  },
+  {
+    "title": "Dugulásmester24 — Kövér István",
+    "description": "0–24 duguláselhárítás Nagykáta és környékén. Kamerás vizsgálat, magasnyomású csatornatisztítás és animált munkafolyamat.",
+    "image": "dugulasmester/assets/munka-kozben.png",
+    "link": "dugulasmester/"
   }
 ]
