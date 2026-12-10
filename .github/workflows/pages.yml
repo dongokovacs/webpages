@@ -149,7 +149,7 @@ jobs:
       # ---------- összerakás ----------
       - name: Assemble site
         run: |
-          mkdir -p _site/bube-viragbolt _site/v0-ai-chat _site/steeldecor-story _site/sophiegarden _site/epitoalapok _site/nanogas-allure-report _site/aquatech _site/vakolatbolt _site/burkolo _site/burkolobiztonsag _site/kerekparmuhely
+          mkdir -p _site/bube-viragbolt _site/v0-ai-chat _site/steeldecor-story _site/sophiegarden _site/epitoalapok _site/nanogas-allure-report _site/aquatech _site/vakolatbolt _site/burkolo _site/burkolobiztonsag _site/kerekparmuhely _site/villanyszerelomaglod
           cp index.html projects.json robots.txt sitemap.xml _site/
           cp aquatech/*.html aquatech/favicon.svg _site/aquatech/
           cp -r aquatech/css aquatech/images aquatech/js _site/aquatech/
@@ -162,6 +162,7 @@ jobs:
           cp -r nanogas/tests-py/allure-report/. _site/nanogas-allure-report/ || true
           cp -r beauty _site/beauty
           cp -r kerekparmuhely/. _site/kerekparmuhely/
+          cp -r villanyszerelomaglod/. _site/villanyszerelomaglod/
           cp vakolatbolt/index.html _site/vakolatbolt/
           cp burkolo/*.html _site/burkolo/
           mkdir -p _site/burkolo/forras/vizsga
