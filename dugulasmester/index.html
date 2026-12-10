@@ -94,19 +94,15 @@
         <div class="wrap process-wrap">
           <div class="process-intro"><p class="eyebrow eyebrow-light">Célzott segítség <span class="section-number">02 / 04</span></p><h2 id="process-title">Előbb feltárjuk.<br /><em>Aztán megoldjuk.</em></h2><p>Nem találgatunk: a megfelelő eszközzel megkeressük a hiba helyét, elhárítjuk a dugulást, majd ellenőrizzük a munkát.</p></div>
           <div class="pipe-story" data-pipe-story>
-            <svg class="pipe-illustration" viewBox="0 0 900 340" role="img" aria-labelledby="pipe-title pipe-desc">
-              <title id="pipe-title">A duguláselhárítás folyamata</title>
-              <desc id="pipe-desc">A kamerás hibafeltárást célzott csatornatisztítás és ellenőrzés követi.</desc>
-              <defs><pattern id="pipe-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#233442" stroke-width="1"/></pattern></defs>
-              <rect width="900" height="340" fill="url(#pipe-grid)" opacity=".55"/>
-              <path class="pipe-rail" d="M88 156H285c51 0 40 77 94 77h139c52 0 42-77 95-77h199"/>
-              <path class="pipe-glow" d="M88 156H285c51 0 40 77 94 77h139c52 0 42-77 95-77h199"/>
-              <g class="pipe-node node-clog" transform="translate(90 156)"><circle class="node-ring" r="51"/><circle class="node-core" r="36"/><path d="M-15-9h30M-10 0h20M-6 9h12"/></g>
-              <g class="pipe-node node-camera" transform="translate(450 233)"><circle class="node-ring" r="51"/><circle class="node-core" r="36"/><rect x="-19" y="-14" width="38" height="28" rx="4"/><circle cx="0" cy="0" r="7"/><path d="m-11-14 5-7h12l5 7"/></g>
-              <g class="pipe-node node-clear" transform="translate(812 156)"><circle class="node-ring" r="51"/><circle class="node-core" r="36"/><path d="m-18 1 12 12 24-27"/></g>
-              <circle class="water-pulse" r="8"><animateMotion id="pipe-travel" begin="indefinite" dur="3.8s" repeatCount="indefinite" path="M88 156H285c51 0 40 77 94 77h139c52 0 42-77 95-77h199"/></circle>
-              <circle class="ambient-bubble bubble-one" cx="402" cy="80" r="4"/><circle class="ambient-bubble bubble-two" cx="490" cy="67" r="3"/>
-            </svg>
+            <div class="process-visual" role="img" aria-label="A folyamat három lépése: dugulásdiagnózis, célzott csatornatisztítás, kamerás ellenőrzés.">
+              <img class="process-image" src="assets/diagnosis-process.png" alt="Szemléltető ábra: a kamera feltárja a dugulást, a tisztítás átjárhatóvá teszi a csövet, majd ellenőrizzük az eredményt." width="2172" height="724" loading="lazy" />
+              <svg class="process-animation" viewBox="0 0 2172 724" aria-hidden="true" focusable="false">
+                <defs><filter id="water-glow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <circle class="camera-scan" cx="1065" cy="515" r="176" />
+                <circle class="water-pulse" r="13"><animateMotion id="pipe-travel" begin="indefinite" dur="4.2s" repeatCount="indefinite" path="M650 562H1515" /></circle>
+              </svg>
+              <span class="visual-caption">Feltárás <i></i> Tisztítás <i></i> Ellenőrzés</span>
+            </div>
             <div class="process-steps">
               <article><span>01</span><h3>Feltárás</h3><p>Kiderítjük, hol és mi okozza a dugulást.</p></article>
               <article><span>02</span><h3>Célzott tisztítás</h3><p>A megfelelő eszközzel elhárítjuk a problémát.</p></article>
