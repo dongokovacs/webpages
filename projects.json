@@ -64,5 +64,11 @@
     "description": "Kerékpárszerviz Maglódon – szakszerű javítás, tájékoztató árak és görgetéshez kötött műhelyanimáció.",
     "image": "kerekparmuhely/logo.png",
     "link": "kerekparmuhely/"
+  },
+  {
+    "title": "Tóth Péter villanyszerelő",
+    "description": "Villanyszerelés Maglódon és környékén – javítás, hálózatkorszerűsítés, mobilbarát telefonos kapcsolat és animált munkafolyamat.",
+    "image": "villanyszerelomaglod/assets/villanyszerelo-munkakozben.png",
+    "link": "villanyszerelomaglod/"
   }
 ]
