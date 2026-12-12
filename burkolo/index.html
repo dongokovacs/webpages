@@ -117,9 +117,9 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .agazati-solution__steps li::before{content:counter(solution-step,decimal-leading-zero);position:absolute;left:10px;top:11px;color:#b42318;font:850 .76rem/1 var(--display)}
 .agazati-solution__steps span{display:block;margin-bottom:3px;color:var(--ink-soft);font-size:.82rem}
 .agazati-solution__steps strong{display:block;font:750 .93rem/1.35 var(--display);font-variant-numeric:tabular-nums}
-.agazati-solution__result{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 0;padding:10px 13px;background:#16232b;color:#fff;border-radius:7px}
+.agazati-solution__result{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 10px;margin:9px 0 0;padding:10px 13px;background:#16232b;color:#fff;border-radius:7px}
 .agazati-solution__result span{font-size:.86rem;line-height:1.35}
-.agazati-solution__result strong{flex:none;color:#f2c200;font:900 1.45rem/1 var(--display);font-variant-numeric:tabular-nums}
+.agazati-solution__result strong{min-width:0;color:#f2c200;font:900 clamp(1.05rem,3vw,1.45rem)/1.12 var(--display);font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
 .calculation-progress{position:relative;height:48px;margin-top:12px;overflow:hidden;background:#edf1f0;border-radius:8px}
 .calculation-progress__rail{position:absolute;left:18px;right:18px;top:17px;height:2px;background:#c4ced0}
 .calculation-progress__steps{position:absolute;inset:5px 12px auto;display:flex;flex-direction:row-reverse;justify-content:space-between;margin:0;padding:0;list-style:none}
@@ -1599,7 +1599,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>Nettó padlófelület</span><strong>A<sub>padl&oacute;</sub> = A<sub>befoglal&oacute;</sub> &minus; A<sub>kiv&aacute;g&aacute;s</sub> = 17,85 &minus; 4,40 = 13,45 m&sup2;</strong></li>
                     <li><span>4% veszteséggel</span><strong>A<sub>padl&oacute;, brutt&oacute;</sub> = A<sub>padl&oacute;</sub> &times; 1,04 = 13,45 &times; 1,04 = 13,988 m&sup2;</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Megrendeléshez, felfelé kerekítve</span><strong>A<sub>padl&oacute;, rend.</sub> = 14 m&sup2;</strong></p>
+                  <p class="agazati-solution__result"><span>Megrendeléshez, felfelé kerekítve</span><strong>A = 14 m&sup2;</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura a számítás lépésein halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li></ol>
@@ -1630,7 +1630,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>4% veszteséggel</span><strong>A<sub>padl&oacute;, brutt&oacute;</sub> = 13,45 &times; 1,04 = 13,988 m&sup2;</strong></li>
                     <li><span>Szükséges lapok</span><strong>N<sub>padl&oacute;</sub> = A<sub>padl&oacute;, brutt&oacute;</sub> &divide; A<sub>lap</sub> = 13,988 &divide; 0,04 = 349,7 &rarr; 350 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>N<sub>padl&oacute;</sub> = 350 db</strong></p>
+                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>N = 350 db</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura a három számítási lépésen halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
@@ -1662,7 +1662,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>Nettó felület · 20 cm magas lábazat</span><strong>A<sub>l&aacute;bazat, nett&oacute;</sub> = L<sub>l&aacute;bazat, nett&oacute;</sub> &times; h = 6,95 &times; 0,20 = 1,39 m&sup2;</strong></li>
                     <li><span>Bruttó felület</span><strong>A<sub>l&aacute;bazat, brutt&oacute;</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &times; h = 7,228 &times; 0,20 = 1,4456 &asymp; 1,45 m&sup2;</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Fal menti lábazat · ráhagyással</span><strong>L<sub>l&aacute;bazat, brutt&oacute;</sub> = 7,228 &asymp; 7,23 fm</strong></p>
+                  <p class="agazati-solution__result"><span>Fal menti lábazat · ráhagyással</span><strong>L = 7,23 fm</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura a fal menti számítás öt lépésén halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li><li><span>05</span></li></ol>
@@ -1704,7 +1704,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>Lábazathossz 4% veszteséggel</span><strong>L<sub>l&aacute;bazat, brutt&oacute;</sub> = 6,95 &times; 1,04 = 7,228 fm</strong></li>
                     <li><span>Szükséges lapok száma</span><strong>N<sub>l&aacute;bazat</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &divide; L<sub>lap</sub> = 7,228 &divide; 0,20 = 36,14 db &rarr; 37 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>N<sub>l&aacute;bazat</sub> = 37 db</strong></p>
+                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>N = 37 db</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura három lépésen halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
@@ -1743,7 +1743,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>Padlólapok mennyisége</span><strong>N<sub>padl&oacute;</sub> = A<sub>padl&oacute;, brutt&oacute;</sub> &divide; A<sub>lap</sub> = 13,988 &divide; 0,04 = 349,7 &rarr; 350 db</strong></li>
                     <li><span>Lábazati lapok mennyisége</span><strong>N<sub>l&aacute;bazat</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &divide; L<sub>lap</sub> = 7,228 &divide; 0,20 = 36,14 &rarr; 37 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Külön felfelé kerekített tételek összege<br>350 + 37 db</span><strong>N<sub>&ouml;sszes</sub> = 350 + 37 = 387 db</strong></p>
+                  <p class="agazati-solution__result"><span>Külön felfelé kerekített tételek összege<br>350 + 37 db</span><strong>N = 387 db</strong></p>
                   <aside class="calculation-worker">
                     <svg viewBox="0 0 72 72" role="img" aria-label="Sárga védősisakos burkolómunkás">
                       <path d="M8 68Q11 54 25 51h22q14 3 17 17H8Z" fill="#005eb8"/>
@@ -1774,7 +1774,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>Teljes festendő felület két réteghez</span><strong>A<sub>&ouml;sszes</sub> = A<sub>fal</sub> &times; n = 12,15 &times; 2 = 24,30 m&sup2;</strong></li>
                     <li><span>Festékmennyiség 8 m&sup2;/liter kiadóssággal</span><strong>V<sub>fest&eacute;k</sub> = A<sub>&ouml;sszes</sub> &divide; q = 24,30 m&sup2; &divide; 8 m&sup2;/l = 3,0375 l &asymp; 3,04 l</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>A számítás szerinti szükséglet</span><strong>V<sub>fest&eacute;k</sub> = 3,04 l</strong></p>
+                  <p class="agazati-solution__result"><span>A számítás szerinti szükséglet</span><strong>V = 3,04 l</strong></p>
                   <figure class="paint-room-figure" role="img" aria-label="Folyamatosan forgó, háromdimenziós szobamodell">
                     <div class="paint-room-stage" aria-hidden="true">
                       <div class="paint-room">
@@ -1825,7 +1825,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <li><span>Szükséges táblák száma</span><strong>N<sub>t&aacute;bla</sub> = A<sub>fal</sub> &divide; A<sub>t&aacute;bla</sub> = 12,15 &divide; 2,40 = 5,0625 db</strong></li>
                     <li><span>Egész táblára felfelé kerekítve</span><strong>N<sub>t&aacute;bla</sub> = 5,0625 db &rarr; felfel&eacute; kerek&iacute;tve 6 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>A fal teljes lefedéséhez</span><strong>N<sub>t&aacute;bla</sub> = 6 db</strong></p>
+                  <p class="agazati-solution__result"><span>A fal teljes lefedéséhez</span><strong>N = 6 db</strong></p>
                   <figure class="drywall-figure" role="img" aria-label="Védősisakos munkás gipszkartontáblát illeszt a falra, majd csavarozóval rögzíti">
                     <svg viewBox="0 0 640 242" aria-hidden="true">
                       <rect x="28" y="17" width="584" height="194" rx="4" fill="#f7f3eb" stroke="#d5d9d4" stroke-width="2"/>
