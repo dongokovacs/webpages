@@ -129,6 +129,18 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .calculation-walker__leg{transform-box:fill-box;transform-origin:top center;animation:walker-step .34s ease-in-out infinite alternate}
 .calculation-walker__leg--rear{animation-delay:.17s}
 .calculation-caption{margin:5px 0 0;color:var(--ink-soft);font-size:.78rem;text-align:right}
+.drywall-figure{margin:12px 0 0;padding:10px 12px 7px;background:#f3f6f5;border:1px solid #e1e7e5;border-radius:10px;text-align:center;overflow:hidden}
+.drywall-figure svg{display:block;width:100%;height:auto;max-height:230px}
+.drywall-figure figcaption{color:var(--ink-soft);font-size:.78rem}
+.drywall-board{transform-box:fill-box;transform-origin:left center;animation:drywall-seat 4.8s cubic-bezier(.2,0,0,1) infinite}
+.drywall-worker-arm{transform-box:fill-box;transform-origin:10% 12%;animation:drywall-arm 4.8s ease-in-out infinite}
+.drywall-drill{transform-box:fill-box;transform-origin:left center;animation:drywall-screw 4.8s ease-in-out infinite}
+.drywall-screw-flash{animation:screw-flash 4.8s linear infinite}
+@keyframes drywall-seat{0%,12%{transform:translate(12px,2px) rotate(2deg)}32%,76%{transform:translate(0,0) rotate(0)}92%,100%{transform:translate(12px,2px) rotate(2deg)}}
+@keyframes drywall-arm{0%,30%,76%,100%{transform:rotate(0)}42%,64%{transform:rotate(-2deg)}}
+@keyframes drywall-screw{0%,35%,76%,100%{transform:translateX(0) rotate(0)}43%,63%{transform:translateX(5px) rotate(-2deg)}}
+@keyframes screw-flash{0%,36%,72%,100%{opacity:.25}45%,62%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.drywall-board,.drywall-worker-arm,.drywall-drill,.drywall-screw-flash{animation:none}.drywall-board{transform:none}}
 .paint-room-figure{margin:12px 0 0;padding:10px 12px 7px;background:#f3f6f5;border:1px solid #e1e7e5;border-radius:10px;text-align:center}
 .paint-room-stage{position:relative;height:184px;overflow:hidden;perspective:760px;perspective-origin:50% 46%;background:radial-gradient(ellipse at 50% 76%,#dce4e1 0,transparent 58%)}
 .paint-room{position:absolute;left:50%;top:50%;width:210px;height:130px;transform-style:preserve-3d;animation:paint-room-turn 13s linear infinite}
@@ -1803,7 +1815,55 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
             <ol class="agazati-question-list">
               <li data-question="3.">
                 <p>Hány tábla gipszkarton szükséges a fal elkészítéséhez? Az eredményt kerekítse egész táblára!</p>
-                <div class="agazati-answer-space large" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="drywall-board-solution">
+                  <h5 id="drywall-board-solution">Megoldás · gipszkartontáblák száma</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>A fal felülete</span><strong>2,70 × 4,50 = 12,15 m&sup2;</strong></li>
+                    <li><span>Egy gipszkartontábla felülete</span><strong>1,2 × 2,0 = 2,4 m&sup2;</strong></li>
+                    <li><span>Szükséges táblák száma</span><strong>12,15 ÷ 2,4 = 5,0625 db</strong></li>
+                    <li><span>Egész táblára felfelé kerekítve</span><strong>6 db</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>A fal teljes lefedéséhez</span><strong>6 tábla</strong></p>
+                  <figure class="drywall-figure" role="img" aria-label="Védősisakos munkás gipszkartontáblát illeszt a falra, majd csavarozóval rögzíti">
+                    <svg viewBox="0 0 640 242" aria-hidden="true">
+                      <rect x="28" y="17" width="584" height="194" rx="4" fill="#f7f3eb" stroke="#d5d9d4" stroke-width="2"/>
+                      <path d="M28 211h584v17H28z" fill="#c9d2ce"/><path d="M28 211h584" stroke="#76847e" stroke-width="3"/>
+                      <g class="drywall-board">
+                        <rect x="260" y="31" width="196" height="176" rx="3" fill="#dce4e1" stroke="#87958f" stroke-width="3"/>
+                        <path d="M272 42h172M272 197h172" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>
+                        <circle cx="264" cy="64" r="3.5" fill="#62736d"/><circle cx="280" cy="113" r="3.5" fill="#62736d"/><circle cx="264" cy="162" r="3.5" fill="#62736d"/>
+                        <circle cx="452" cy="64" r="3.5" fill="#62736d"/><circle cx="452" cy="113" r="3.5" fill="#62736d"/><circle cx="452" cy="162" r="3.5" fill="#62736d"/>
+                        <circle class="drywall-screw-flash" cx="280" cy="113" r="8" fill="#f2c200" opacity=".25"/>
+                      </g>
+                      <g class="drywall-worker">
+                        <path d="M103 211 116 166l20 2-2 43M143 211l6-43 20-2 6 45" fill="#253740" stroke="#16232b" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M100 212h28M151 212h27" stroke="#16232b" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M116 101q24-13 47 0l11 67h-65z" fill="#f2c200" stroke="#16232b" stroke-width="2"/>
+                        <path d="m121 108 19 10 18-10" fill="none" stroke="#fff" stroke-width="5"/>
+                        <path d="M130 87h18v19h-18z" fill="#d9a07e"/>
+                        <ellipse cx="139" cy="72" rx="20" ry="22" fill="#efbd98"/>
+                        <path d="M118 66q1-23 21-23 20 0 21 23h-42z" fill="#f2c200" stroke="#16232b" stroke-width="2"/>
+                        <path d="M114 66h50" stroke="#16232b" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="132" cy="73" r="1.7" fill="#16232b"/><circle cx="146" cy="73" r="1.7" fill="#16232b"/>
+                        <path d="M165 119q24 16 54 41" fill="none" stroke="#005eb8" stroke-width="13" stroke-linecap="round"/>
+                        <path d="M211 158q7 1 11 7" fill="none" stroke="#efbd98" stroke-width="8" stroke-linecap="round"/>
+                        <g class="drywall-worker-arm">
+                          <path d="M163 111q28-12 57-1" fill="none" stroke="#005eb8" stroke-width="15" stroke-linecap="round"/>
+                          <path d="M217 110h17" stroke="#efbd98" stroke-width="9" stroke-linecap="round"/>
+                          <g class="drywall-drill">
+                            <path d="M225 96h30q7 0 7 7v14h-37z" fill="#005eb8" stroke="#16232b" stroke-width="2"/>
+                            <path d="M235 116h15l-2 18h-10z" fill="#f2c200" stroke="#16232b" stroke-width="2"/>
+                            <path d="M262 105h18v5h-18z" fill="#52636b" stroke="#16232b" stroke-width="1.5"/>
+                            <path d="M280 107.5h8" stroke="#16232b" stroke-width="2"/>
+                            <path d="M229 99h10" stroke="#9fd1ee" stroke-width="3" stroke-linecap="round"/>
+                          </g>
+                        </g>
+                      </g>
+                      <path d="M207 53h29" stroke="#b42318" stroke-width="2" stroke-linecap="round"/><path d="m232 48 6 5-6 5" fill="none" stroke="#b42318" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <figcaption>A munkás a táblát a falhoz illeszti, majd csavarozóval rögzíti. Az animáció folyamatos, nem görgetésre indul.</figcaption>
+                  </figure>
+                </section>
               </li>
             </ol>
           </section>
