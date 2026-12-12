@@ -1435,7 +1435,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       </div>
     </details>
 
-    <details class="exam-topic">
+    <details class="exam-topic" id="vizsga1">
       <summary>
         <span class="topic-number" aria-hidden="true">A1</span>
         <span class="topic-title"><strong>Ágazati alapvizsga 1</strong><small>5 témakör · kérdések és kidolgozásra hagyott hely</small></span>
@@ -1953,6 +1953,14 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       });
     });
   });
+
+  const openLinkedExam = () => {
+    if (window.location.hash !== "#vizsga1") return;
+    const linkedTopic = document.getElementById("vizsga1");
+    if (linkedTopic && !linkedTopic.open) linkedTopic.open = true;
+  };
+  window.addEventListener("hashchange", openLinkedExam);
+  openLinkedExam();
 
   document.querySelectorAll(".calculation-calculator").forEach((calculator) => {
     const expression = calculator.querySelector("[data-calc-expression]");
