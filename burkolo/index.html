@@ -101,6 +101,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .sample-questions{margin:0;padding:0;list-style:none;counter-reset:question;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .sample-questions li{position:relative;min-height:74px;padding:14px 14px 14px 52px;background:#fff}
 .sample-questions li::before{counter-increment:question;content:counter(question,decimal-leading-zero);position:absolute;left:14px;top:15px;color:#b42318;font:900 .95rem/1 var(--display);font-variant-numeric:tabular-nums}
+.agazati-notation{margin:-14px 0 22px;padding:8px 11px;background:#f1f6f7;border:1px solid #d5e0e3;border-radius:7px;color:var(--ink-soft);font-size:.8rem;line-height:1.45}
 .agazati-intro{position:relative;margin:0 0 24px;padding:14px 16px 14px 19px;background:linear-gradient(100deg,#fff7ed,#fff 68%);border-left:4px solid #b42318;color:var(--ink-soft)}
 .agazati-intro::after{content:"";position:absolute;left:-4px;top:0;width:4px;height:100%;background:#c2410c;transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.2,0,0,1)}
 .exam-topic[open] .agazati-intro::after{transform:scaleY(1)}
@@ -1481,6 +1482,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
       <div class="exam-content">
         <article class="infographic" aria-labelledby="agazati-alapvizsga-title">
           <p class="agazati-intro" id="agazati-alapvizsga-title">Az első 8 kérdés megoldásai be vannak jelölve: a piros kör a helyes választ mutatja, a 8. feladatban pedig minden állítás mellett ott az IGAZ vagy HAMIS válasz.</p>
+          <p class="agazati-notation"><strong>Jel&ouml;l&eacute;sek:</strong> A = felület (m&sup2;) &middot; V = térfogat / festékmennyiség (l) &middot; L = hossz (fm) &middot; K = kerület (m) &middot; N = darabszám &middot; h = magasság &middot; q = kiadósság (m&sup2;/l/réteg) &middot; n = rétegszám.</p>
 
           <section class="agazati-section" aria-labelledby="agazati-topic-1">
             <h4 id="agazati-topic-1">Munkavédelem, tűzvédelem, környezetvédelem</h4>
@@ -1592,12 +1594,12 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="terrace-floor-solution">
                   <h5 id="terrace-floor-solution">Megoldás lépésről lépésre</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>Befoglaló téglalap</span><strong>5,95 × 3,00 = 17,85 m²</strong></li>
-                    <li><span>Hiányzó sarokrész</span><strong>2,20 × 2,00 = 4,40 m²</strong></li>
-                    <li><span>Nettó padlófelület</span><strong>17,85 − 4,40 = 13,45 m²</strong></li>
-                    <li><span>4% veszteséggel</span><strong>13,45 × 1,04 = 13,988 m²</strong></li>
+                    <li><span>Befoglaló téglalap</span><strong>A<sub>befoglal&oacute;</sub> = 5,95 &times; 3,00 = 17,85 m&sup2;</strong></li>
+                    <li><span>Hiányzó sarokrész</span><strong>A<sub>kiv&aacute;g&aacute;s</sub> = 2,20 &times; 2,00 = 4,40 m&sup2;</strong></li>
+                    <li><span>Nettó padlófelület</span><strong>A<sub>padl&oacute;</sub> = A<sub>befoglal&oacute;</sub> &minus; A<sub>kiv&aacute;g&aacute;s</sub> = 17,85 &minus; 4,40 = 13,45 m&sup2;</strong></li>
+                    <li><span>4% veszteséggel</span><strong>A<sub>padl&oacute;, brutt&oacute;</sub> = A<sub>padl&oacute;</sub> &times; 1,04 = 13,45 &times; 1,04 = 13,988 m&sup2;</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Megrendeléshez, felfelé kerekítve</span><strong>14 m²</strong></p>
+                  <p class="agazati-solution__result"><span>Megrendeléshez, felfelé kerekítve</span><strong>A<sub>padl&oacute;, rend.</sub> = 14 m&sup2;</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura a számítás lépésein halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li></ol>
@@ -1624,11 +1626,11 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="terrace-tiles-solution">
                   <h5 id="terrace-tiles-solution">Megoldás lépésről lépésre</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>Egy lap felülete</span><strong>0,20 × 0,20 = 0,04 m²</strong></li>
-                    <li><span>4% veszteséggel</span><strong>13,45 × 1,04 = 13,988 → 14 m²</strong></li>
-                    <li><span>Szükséges lapok</span><strong>14 ÷ 0,04 = 350 db</strong></li>
+                    <li><span>Egy lap felülete</span><strong>A<sub>lap</sub> = 0,20 &times; 0,20 = 0,04 m&sup2;</strong></li>
+                    <li><span>4% veszteséggel</span><strong>A<sub>padl&oacute;, brutt&oacute;</sub> = 13,45 &times; 1,04 = 13,988 m&sup2;</strong></li>
+                    <li><span>Szükséges lapok</span><strong>N<sub>padl&oacute;</sub> = A<sub>padl&oacute;, brutt&oacute;</sub> &divide; A<sub>lap</sub> = 13,988 &divide; 0,04 = 349,7 &rarr; 350 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>350 db</strong></p>
+                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>N<sub>padl&oacute;</sub> = 350 db</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura a három számítási lépésen halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
@@ -1655,12 +1657,12 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="terrace-baseboard-solution">
                   <h5 id="terrace-baseboard-solution">Megoldás · a rajzon jelölt épületfalak mentén</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>Nettó lábazathossz</span><strong>2,20 + 2,00 + (3,75 − 1,00) = 6,95 fm</strong></li>
-                    <li><span>4% vágási veszteséggel</span><strong>6,95 × 1,04 = 7,228 ≈ 7,23 fm</strong></li>
-                    <li><span>Nettó felület · 20 cm magas lábazat</span><strong>6,95 × 0,20 = 1,39 m²</strong></li>
-                    <li><span>Bruttó felület</span><strong>7,228 × 0,20 = 1,4456 ≈ 1,45 m²</strong></li>
+                    <li><span>Nettó lábazathossz</span><strong>L<sub>l&aacute;bazat, nett&oacute;</sub> = 2,20 + 2,00 + (3,75 &minus; 1,00) = 6,95 fm</strong></li>
+                    <li><span>4% vágási veszteséggel</span><strong>L<sub>l&aacute;bazat, brutt&oacute;</sub> = 6,95 &times; 1,04 = 7,228 &asymp; 7,23 fm</strong></li>
+                    <li><span>Nettó felület · 20 cm magas lábazat</span><strong>A<sub>l&aacute;bazat, nett&oacute;</sub> = L<sub>l&aacute;bazat, nett&oacute;</sub> &times; h = 6,95 &times; 0,20 = 1,39 m&sup2;</strong></li>
+                    <li><span>Bruttó felület</span><strong>A<sub>l&aacute;bazat, brutt&oacute;</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &times; h = 7,228 &times; 0,20 = 1,4456 &asymp; 1,45 m&sup2;</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Fal menti lábazat · ráhagyással</span><strong>7,23 fm</strong></p>
+                  <p class="agazati-solution__result"><span>Fal menti lábazat · ráhagyással</span><strong>L<sub>l&aacute;bazat, brutt&oacute;</sub> = 7,228 &asymp; 7,23 fm</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura a fal menti számítás öt lépésén halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li><li><span>05</span></li></ol>
@@ -1683,11 +1685,11 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                     <div class="agazati-alt-calculation__content">
                       <p>Ez akkor érvényes, ha minden oldalon van mellvéd, lábazati felület vagy perem; ekkor csak az 1,00 m-es teraszajtó nyílását vonjuk le.</p>
                       <ol class="agazati-solution__steps">
-                        <li><span>Teljes kerület</span><strong>5,95 + 3,00 + 3,75 + 2,00 + 2,20 + 1,00 = 17,90 m</strong></li>
-                        <li><span>Nettó hossz az ajtó levonásával</span><strong>17,90 − 1,00 = 16,90 fm</strong></li>
-                        <li><span>4% veszteséggel</span><strong>16,90 × 1,04 = 17,576 ≈ 17,58 fm</strong></li>
-                        <li><span>20 × 20 cm-es lapokból</span><strong>17,576 ÷ 0,20 = 87,88 → 88 db</strong></li>
-                        <li><span>Burkolt felület</span><strong>17,576 × 0,20 = 3,5152 ≈ 3,52 m²</strong></li>
+                        <li><span>Teljes kerület</span><strong>K = 5,95 + 3,00 + 3,75 + 2,00 + 2,20 + 1,00 = 17,90 m</strong></li>
+                        <li><span>Nettó hossz az ajtó levonásával</span><strong>L<sub>nett&oacute;</sub> = K &minus; 1,00 = 16,90 fm</strong></li>
+                        <li><span>4% veszteséggel</span><strong>L<sub>brutt&oacute;</sub> = 16,90 &times; 1,04 = 17,576 &asymp; 17,58 fm</strong></li>
+                        <li><span>20 × 20 cm-es lapokból</span><strong>N<sub>lap</sub> = L<sub>brutt&oacute;</sub> &divide; 0,20 = 87,88 &rarr; 88 db</strong></li>
+                        <li><span>Burkolt felület</span><strong>A<sub>l&aacute;bazat</sub> = L<sub>brutt&oacute;</sub> &times; h = 17,576 &times; 0,20 = 3,5152 &asymp; 3,52 m&sup2;</strong></li>
                       </ol>
                     </div>
                   </details>
@@ -1698,11 +1700,11 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="terrace-baseboard-tiles-solution">
                   <h5 id="terrace-baseboard-tiles-solution">Megoldás · darabszám kiszámítása</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>Egy 20 × 20 cm-es lap 20 cm magas lábazatként</span><strong>0,20 fm-t fed le</strong></li>
-                    <li><span>Lábazathossz 4% veszteséggel</span><strong>6,95 × 1,04 = 7,228 fm</strong></li>
-                    <li><span>Szükséges lapok száma</span><strong>7,228 ÷ 0,20 = 36,14 db → felfelé kerekítve 37 db</strong></li>
+                    <li><span>Egy 20 × 20 cm-es lap 20 cm magas lábazatként</span><strong>L<sub>lap</sub> = 0,20 m = 0,20 fm</strong></li>
+                    <li><span>Lábazathossz 4% veszteséggel</span><strong>L<sub>l&aacute;bazat, brutt&oacute;</sub> = 6,95 &times; 1,04 = 7,228 fm</strong></li>
+                    <li><span>Szükséges lapok száma</span><strong>N<sub>l&aacute;bazat</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &divide; L<sub>lap</sub> = 7,228 &divide; 0,20 = 36,14 db &rarr; 37 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>37 db</strong></p>
+                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>N<sub>l&aacute;bazat</sub> = 37 db</strong></p>
                   <div class="calculation-progress" role="img" aria-label="A burkolófigura három lépésen halad végig jobbról balra.">
                     <div class="calculation-progress__rail" aria-hidden="true"></div>
                     <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
@@ -1735,13 +1737,13 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="terrace-floor-skirting-solution">
                   <h5 id="terrace-floor-skirting-solution">Megoldás · padló és lábazat együtt</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>Padlóburkolat 4% veszteséggel</span><strong>13,45 × 1,04 = 13,988 m²</strong></li>
-                    <li><span>Lábazatburkolat 4% veszteséggel</span><strong>6,95 × 0,20 × 1,04 = 1,4456 m²</strong></li>
-                    <li><span>Összes burkolandó felület</span><strong>13,988 + 1,4456 = 15,4336 ≈ 15,44 m²</strong></li>
-                    <li><span>Padlólapok mennyisége</span><strong>13,988 ÷ 0,04 = 349,7 → 350 db</strong></li>
-                    <li><span>Lábazati lapok mennyisége</span><strong>7,228 ÷ 0,20 = 36,14 → 37 db</strong></li>
+                    <li><span>Padlóburkolat 4% veszteséggel</span><strong>A<sub>padl&oacute;, brutt&oacute;</sub> = 13,45 &times; 1,04 = 13,988 m&sup2;</strong></li>
+                    <li><span>Lábazatburkolat 4% veszteséggel</span><strong>A<sub>l&aacute;bazat, brutt&oacute;</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &times; h = 7,228 &times; 0,20 = 1,4456 m&sup2;</strong></li>
+                    <li><span>Összes burkolandó felület</span><strong>A<sub>&ouml;sszes</sub> = A<sub>padl&oacute;, brutt&oacute;</sub> + A<sub>l&aacute;bazat, brutt&oacute;</sub> = 13,988 + 1,4456 = 15,4336 &asymp; 15,44 m&sup2;</strong></li>
+                    <li><span>Padlólapok mennyisége</span><strong>N<sub>padl&oacute;</sub> = A<sub>padl&oacute;, brutt&oacute;</sub> &divide; A<sub>lap</sub> = 13,988 &divide; 0,04 = 349,7 &rarr; 350 db</strong></li>
+                    <li><span>Lábazati lapok mennyisége</span><strong>N<sub>l&aacute;bazat</sub> = L<sub>l&aacute;bazat, brutt&oacute;</sub> &divide; L<sub>lap</sub> = 7,228 &divide; 0,20 = 36,14 &rarr; 37 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>Külön felfelé kerekített tételek összege<br>350 + 37 db</span><strong>387 db</strong></p>
+                  <p class="agazati-solution__result"><span>Külön felfelé kerekített tételek összege<br>350 + 37 db</span><strong>N<sub>&ouml;sszes</sub> = 350 + 37 = 387 db</strong></p>
                   <aside class="calculation-worker">
                     <svg viewBox="0 0 72 72" role="img" aria-label="Sárga védősisakos burkolómunkás">
                       <path d="M8 68Q11 54 25 51h22q14 3 17 17H8Z" fill="#005eb8"/>
@@ -1768,11 +1770,11 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="painting-quantity-solution">
                   <h5 id="painting-quantity-solution">Megoldás · a festékmennyiség kiszámítása</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>A fal felülete egy rétegben</span><strong>2,7 × 4,5 = 12,15 m&sup2;</strong></li>
-                    <li><span>Teljes festendő felület két réteghez</span><strong>12,15 × 2 = 24,30 m&sup2;</strong></li>
-                    <li><span>Festékmennyiség 8 m&sup2;/liter kiadóssággal</span><strong>24,30 ÷ 8 = 3,0375 liter ≈ 3,04 liter</strong></li>
+                    <li><span>A fal felülete egy rétegben</span><strong>A<sub>fal</sub> = 2,70 &times; 4,50 = 12,15 m&sup2;</strong></li>
+                    <li><span>Teljes festendő felület két réteghez</span><strong>A<sub>&ouml;sszes</sub> = A<sub>fal</sub> &times; n = 12,15 &times; 2 = 24,30 m&sup2;</strong></li>
+                    <li><span>Festékmennyiség 8 m&sup2;/liter kiadóssággal</span><strong>V<sub>fest&eacute;k</sub> = A<sub>&ouml;sszes</sub> &divide; q = 24,30 m&sup2; &divide; 8 m&sup2;/l = 3,0375 l &asymp; 3,04 l</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>A számítás szerinti szükséglet</span><strong>3,04 liter</strong></p>
+                  <p class="agazati-solution__result"><span>A számítás szerinti szükséglet</span><strong>V<sub>fest&eacute;k</sub> = 3,04 l</strong></p>
                   <figure class="paint-room-figure" role="img" aria-label="Folyamatosan forgó, háromdimenziós szobamodell">
                     <div class="paint-room-stage" aria-hidden="true">
                       <div class="paint-room">
@@ -1791,8 +1793,8 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="painting-package-solution">
                   <h5 id="painting-package-solution">Megoldás · kiszerelés kiválasztása</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>Számítás szerinti igény</span><strong>3,04 liter</strong></li>
-                    <li><span>A megfelelő, rendelkezésre álló kiszerelés</span><strong>1 db 4 literes vödör</strong></li>
+                    <li><span>Számítás szerinti igény</span><strong>V<sub>sz&uuml;ks&eacute;ges</sub> = 3,0375 l &asymp; 3,04 l</strong></li>
+                    <li><span>A megfelelő, rendelkezésre álló kiszerelés</span><strong>V<sub>kiszerel&eacute;s</sub> = 4 l &ge; V<sub>sz&uuml;ks&eacute;ges</sub> &rarr; 1 db 4 literes v&ouml;d&ouml;r</strong></li>
                   </ol>
                   <details class="paint-tip-details">
                     <summary><span class="paint-tip-icon" aria-hidden="true">&#x1F4A1;</span> Tippek festéshez</summary>
@@ -1818,12 +1820,12 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <section class="agazati-solution" aria-labelledby="drywall-board-solution">
                   <h5 id="drywall-board-solution">Megoldás · gipszkartontáblák száma</h5>
                   <ol class="agazati-solution__steps">
-                    <li><span>A fal felülete</span><strong>2,70 × 4,50 = 12,15 m&sup2;</strong></li>
-                    <li><span>Egy gipszkartontábla felülete</span><strong>1,2 × 2,0 = 2,4 m&sup2;</strong></li>
-                    <li><span>Szükséges táblák száma</span><strong>12,15 ÷ 2,4 = 5,0625 db</strong></li>
-                    <li><span>Egész táblára felfelé kerekítve</span><strong>6 db</strong></li>
+                    <li><span>A fal felülete</span><strong>A<sub>fal</sub> = 2,70 &times; 4,50 = 12,15 m&sup2;</strong></li>
+                    <li><span>Egy gipszkartontábla felülete</span><strong>A<sub>t&aacute;bla</sub> = 1,20 &times; 2,00 = 2,40 m&sup2;</strong></li>
+                    <li><span>Szükséges táblák száma</span><strong>N<sub>t&aacute;bla</sub> = A<sub>fal</sub> &divide; A<sub>t&aacute;bla</sub> = 12,15 &divide; 2,40 = 5,0625 db</strong></li>
+                    <li><span>Egész táblára felfelé kerekítve</span><strong>N<sub>t&aacute;bla</sub> = 5,0625 db &rarr; felfel&eacute; kerek&iacute;tve 6 db</strong></li>
                   </ol>
-                  <p class="agazati-solution__result"><span>A fal teljes lefedéséhez</span><strong>6 tábla</strong></p>
+                  <p class="agazati-solution__result"><span>A fal teljes lefedéséhez</span><strong>N<sub>t&aacute;bla</sub> = 6 db</strong></p>
                   <figure class="drywall-figure" role="img" aria-label="Védősisakos munkás gipszkartontáblát illeszt a falra, majd csavarozóval rögzíti">
                     <svg viewBox="0 0 640 242" aria-hidden="true">
                       <rect x="28" y="17" width="584" height="194" rx="4" fill="#f7f3eb" stroke="#d5d9d4" stroke-width="2"/>
