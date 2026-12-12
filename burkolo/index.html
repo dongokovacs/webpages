@@ -129,6 +129,30 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .calculation-walker__leg{transform-box:fill-box;transform-origin:top center;animation:walker-step .34s ease-in-out infinite alternate}
 .calculation-walker__leg--rear{animation-delay:.17s}
 .calculation-caption{margin:5px 0 0;color:var(--ink-soft);font-size:.78rem;text-align:right}
+.paint-room-figure{margin:12px 0 0;padding:10px 12px 7px;background:#f3f6f5;border:1px solid #e1e7e5;border-radius:10px;text-align:center}
+.paint-room-stage{position:relative;height:184px;overflow:hidden;perspective:760px;perspective-origin:50% 46%;background:radial-gradient(ellipse at 50% 76%,#dce4e1 0,transparent 58%)}
+.paint-room{position:absolute;left:50%;top:50%;width:210px;height:130px;transform-style:preserve-3d;animation:paint-room-turn 13s linear infinite}
+.paint-room__wall{position:absolute;box-sizing:border-box;border:2px solid #fff;backface-visibility:hidden}
+.paint-room__back{inset:0;background:linear-gradient(180deg,#f8f2e9 0 82%,#c9d2ce 82% 86%,#e7e5df 86%)}
+.paint-room__side{top:0;left:35px;width:140px;height:130px;background:linear-gradient(180deg,#d9e8e4 0 82%,#aebfba 82% 86%,#d4d8d1 86%);}
+.paint-room__side--left{transform:rotateY(-90deg) translateZ(105px)}
+.paint-room__side--right{transform:rotateY(90deg) translateZ(105px);background:linear-gradient(180deg,#e9e1d4 0 82%,#bdb3a3 82% 86%,#d8d1c5 86%)}
+.paint-room__back{transform:translateZ(-70px)}
+.paint-room__floor{position:absolute;left:0;top:-5px;width:210px;height:140px;box-sizing:border-box;border:2px solid #fff;transform:rotateX(90deg) translateZ(65px);background-color:#d6d1c8;background-image:linear-gradient(90deg,transparent 49%,rgba(95,105,101,.18) 50%,transparent 51%),linear-gradient(transparent 49%,rgba(95,105,101,.18) 50%,transparent 51%);background-size:42px 32px}
+.paint-room__window{position:absolute;left:50%;top:20px;width:64px;height:48px;transform:translateX(-50%);border:4px solid #fff;background:linear-gradient(135deg,#d9f0f3,#a9d8e2);box-shadow:0 0 0 1px #98aaa7}
+.paint-room__window::before,.paint-room__window::after{position:absolute;content:"";background:#fff}
+.paint-room__window::before{left:50%;top:0;width:3px;height:100%;transform:translateX(-50%)}
+.paint-room__window::after{left:0;top:50%;width:100%;height:3px;transform:translateY(-50%)}
+.paint-room-figure figcaption{color:var(--ink-soft);font-size:.78rem}
+@keyframes paint-room-turn{0%{transform:translate(-50%,-50%) rotateX(-12deg) rotateY(0)}100%{transform:translate(-50%,-50%) rotateX(-12deg) rotateY(360deg)}}
+.paint-tip-details{margin-top:10px;border:1px solid #d5e0e3;border-radius:9px;background:#fff}
+.paint-tip-details summary{display:flex;align-items:center;gap:9px;padding:10px 12px;cursor:pointer;color:var(--ink);font-weight:800;list-style:none}
+.paint-tip-details summary::-webkit-details-marker{display:none}
+.paint-tip-icon{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:50%;background:#fff0c2;color:#8a4b08;font-size:1rem}
+.paint-tip-details__content{padding:0 14px 12px;color:var(--ink-soft);font-size:.86rem;line-height:1.5}
+.paint-tip-details__content ol{margin:0;padding-left:22px}
+.paint-tip-details__content li+li{margin-top:7px}
+@media(prefers-reduced-motion:reduce){.paint-room{animation:none;transform:translate(-50%,-50%) rotateX(-12deg) rotateY(-26deg)}}
 .calculation-worker{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:12px;margin:12px 0;padding:10px 13px;background:#edf5f5;border:1px solid #d5e0e3;border-radius:9px}
 .calculation-worker svg{display:block;width:58px;height:58px}
 .calculation-worker p{margin:0;color:var(--ink-soft);font-size:.88rem;line-height:1.45}
@@ -1729,11 +1753,47 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
             <ol class="agazati-question-list">
               <li data-question="2/a)">
                 <p>Hány liter festék szükséges a fal két rétegben történő lefestéséhez?</p>
-                <div class="agazati-answer-space large" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="painting-quantity-solution">
+                  <h5 id="painting-quantity-solution">Megoldás · a festékmennyiség kiszámítása</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>A fal felülete egy rétegben</span><strong>2,7 × 4,5 = 12,15 m&sup2;</strong></li>
+                    <li><span>Teljes festendő felület két réteghez</span><strong>12,15 × 2 = 24,30 m&sup2;</strong></li>
+                    <li><span>Festékmennyiség 8 m&sup2;/liter kiadóssággal</span><strong>24,30 ÷ 8 = 3,0375 liter ≈ 3,04 liter</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>A számítás szerinti szükséglet</span><strong>3,04 liter</strong></p>
+                  <figure class="paint-room-figure" role="img" aria-label="Folyamatosan forgó, háromdimenziós szobamodell">
+                    <div class="paint-room-stage" aria-hidden="true">
+                      <div class="paint-room">
+                        <div class="paint-room__wall paint-room__back"><span class="paint-room__window"></span></div>
+                        <div class="paint-room__wall paint-room__side paint-room__side--left"></div>
+                        <div class="paint-room__wall paint-room__side paint-room__side--right"></div>
+                        <div class="paint-room__floor"></div>
+                      </div>
+                    </div>
+                    <figcaption>A szoba folyamatosan, görgetés nélkül forog.</figcaption>
+                  </figure>
+                </section>
               </li>
               <li data-question="2/b)">
                 <p>Milyen kiszerelési egységekre van szükség?</p>
-                <div class="agazati-answer-space" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="painting-package-solution">
+                  <h5 id="painting-package-solution">Megoldás · kiszerelés kiválasztása</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>Számítás szerinti igény</span><strong>3,04 liter</strong></li>
+                    <li><span>A megfelelő, rendelkezésre álló kiszerelés</span><strong>1 db 4 literes vödör</strong></li>
+                  </ol>
+                  <details class="paint-tip-details">
+                    <summary><span class="paint-tip-icon" aria-hidden="true">&#x1F4A1;</span> Tippek festéshez</summary>
+                    <div class="paint-tip-details__content">
+                      <ol>
+                        <li>Festés előtt tisztítsd meg a falat, javítsd ki a repedéseket, és hagyd megszáradni. A poros vagy nedves fal ronthatja a fedést.</li>
+                        <li>Takarófóliával védd a padlót, maszkolószalaggal pedig a szegélyeket és a kapcsolókat.</li>
+                        <li>Mélyalapozót az aljzat állapotának megfelelően használj, különösen friss glettelésnél vagy erősen nedvszívó falon. A festéket csak a gyártó utasítása szerint hígítsd.</li>
+                        <li>A rétegek között tartsd be a termék száradási idejét. Először ecseteld ki a sarkokat és szegélyeket, majd amíg nedvesek, hengereld át a nagyobb falfelületet, hogy kevésbé látszódjanak az átfedések.</li>
+                      </ol>
+                    </div>
+                  </details>
+                </section>
               </li>
             </ol>
 
