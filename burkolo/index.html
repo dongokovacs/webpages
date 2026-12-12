@@ -101,12 +101,62 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .sample-questions{margin:0;padding:0;list-style:none;counter-reset:question;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .sample-questions li{position:relative;min-height:74px;padding:14px 14px 14px 52px;background:#fff}
 .sample-questions li::before{counter-increment:question;content:counter(question,decimal-leading-zero);position:absolute;left:14px;top:15px;color:#b42318;font:900 .95rem/1 var(--display);font-variant-numeric:tabular-nums}
-.agazati-intro{margin:0 0 24px;color:var(--ink-soft)}
+.agazati-intro{position:relative;margin:0 0 24px;padding:14px 16px 14px 19px;background:linear-gradient(100deg,#fff7ed,#fff 68%);border-left:4px solid #b42318;color:var(--ink-soft)}
+.agazati-intro::after{content:"";position:absolute;left:-4px;top:0;width:4px;height:100%;background:#c2410c;transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.2,0,0,1)}
+.exam-topic[open] .agazati-intro::after{transform:scaleY(1)}
 .agazati-section{margin-top:32px}
 .agazati-section>h4{margin:0 0 12px;font:850 1.35rem/1.2 var(--display)}
 .agazati-brief{margin:0 0 14px;padding:14px 16px;background:#fff0d6;border-left:5px solid var(--orange)}
 .agazati-brief p{margin:0}
 .agazati-brief p+p{margin-top:6px}
+.agazati-solution{margin-top:13px;padding:14px;background:#fffaf2;border:1px solid #e8dfd1;border-radius:10px}
+.agazati-solution h5{margin:0 0 10px;font:850 1rem/1.2 var(--display)}
+.agazati-solution__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;list-style:none;counter-reset:solution-step}
+.agazati-solution__steps li{position:relative;min-width:0;padding:10px 11px 10px 37px;background:#fff;border:1px solid #e8e5df;border-radius:7px;counter-increment:solution-step}
+.agazati-solution__steps li::before{content:counter(solution-step,decimal-leading-zero);position:absolute;left:10px;top:11px;color:#b42318;font:850 .76rem/1 var(--display)}
+.agazati-solution__steps span{display:block;margin-bottom:3px;color:var(--ink-soft);font-size:.82rem}
+.agazati-solution__steps strong{display:block;font:750 .93rem/1.35 var(--display);font-variant-numeric:tabular-nums}
+.agazati-solution__result{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 0;padding:10px 13px;background:#16232b;color:#fff;border-radius:7px}
+.agazati-solution__result span{font-size:.86rem;line-height:1.35}
+.agazati-solution__result strong{flex:none;color:#f2c200;font:900 1.45rem/1 var(--display);font-variant-numeric:tabular-nums}
+.calculation-progress{position:relative;height:48px;margin-top:12px;overflow:hidden;background:#edf1f0;border-radius:8px}
+.calculation-progress__rail{position:absolute;left:18px;right:18px;top:17px;height:2px;background:#c4ced0}
+.calculation-progress__steps{position:absolute;inset:5px 12px auto;display:flex;flex-direction:row-reverse;justify-content:space-between;margin:0;padding:0;list-style:none}
+.calculation-progress__steps li{display:grid;place-items:center;width:28px;height:28px}
+.calculation-progress__steps span{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid #9aa8ad;border-radius:50%;background:#fff;color:#52616a;font:800 .7rem/1 var(--display);animation:calculation-step 7s ease-in-out infinite}
+.calculation-progress__steps li:nth-child(2) span{animation-delay:1.5s}.calculation-progress__steps li:nth-child(3) span{animation-delay:3s}.calculation-progress__steps li:nth-child(4) span{animation-delay:4.5s}.calculation-progress__steps li:nth-child(5) span{animation-delay:5.7s}
+.calculation-walker{position:absolute;z-index:2;top:0;left:calc(100% - 42px);width:38px;height:43px;animation:calculation-walk 7s linear infinite}
+.calculation-walker__leg{transform-box:fill-box;transform-origin:top center;animation:walker-step .34s ease-in-out infinite alternate}
+.calculation-walker__leg--rear{animation-delay:.17s}
+.calculation-caption{margin:5px 0 0;color:var(--ink-soft);font-size:.78rem;text-align:right}
+.calculation-worker{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:12px;margin:12px 0;padding:10px 13px;background:#edf5f5;border:1px solid #d5e0e3;border-radius:9px}
+.calculation-worker svg{display:block;width:58px;height:58px}
+.calculation-worker p{margin:0;color:var(--ink-soft);font-size:.88rem;line-height:1.45}
+.calculation-worker strong{color:var(--ink)}
+.calculation-worker__mouth{transform-box:fill-box;transform-origin:center;animation:worker-talk 1.15s ease-in-out infinite}
+@keyframes worker-talk{0%,12%,74%,100%{transform:scaleY(.18)}24%,38%,58%{transform:scaleY(1)}31%,48%,66%{transform:scaleY(.48)}}
+.calculation-calculator{display:flex;justify-content:center;margin:10px auto 13px}
+.calculation-calculator__body{width:142px;padding:8px;background:#24353d;border:1px solid #14242b;border-radius:9px;box-shadow:0 3px 8px rgba(22,35,43,.16)}
+.calculation-calculator__display{display:grid;gap:2px;min-height:43px;margin-bottom:6px;padding:5px 7px;background:#dfead7;border:1px solid #aebda4;border-radius:4px;color:#21352b;text-align:right;font-variant-numeric:tabular-nums}
+.calculation-calculator__display small{font-size:.61rem;line-height:1.1}
+.calculation-calculator__display strong{font:800 .9rem/1.1 var(--display)}
+.calculation-calculator__keys{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.calculation-calculator__keys button{display:grid;place-items:center;min-width:0;min-height:19px;padding:2px;border:0;border-radius:3px;background:#41545d;color:#fff;font:700 .65rem/1 var(--display);cursor:pointer;transition:transform .12s ease,filter .12s ease}
+.calculation-calculator__keys button:hover{filter:brightness(1.18)}
+.calculation-calculator__keys button:active,.calculation-calculator__keys button.is-pressed{transform:scale(.9);background:#f2c200;color:#16232b;box-shadow:0 0 0 1px rgba(22,35,43,.18)}
+.calculation-calculator__keys button[data-calc-key="/"],.calculation-calculator__keys button[data-calc-key="*"],.calculation-calculator__keys button[data-calc-key="-"],.calculation-calculator__keys button[data-calc-key="+"]{background:#b42318}
+.calculation-calculator__keys button:last-child{grid-column:1/-1;background:#c2410c}
+.agazati-info-note{display:grid;grid-template-columns:25px minmax(0,1fr);gap:9px;align-items:start;margin:12px 0 0;padding:11px 12px;background:#f1f6f7;border:1px solid #d5e0e3;border-radius:8px;color:var(--ink-soft)}
+.agazati-info-icon{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#005eb8;color:#fff;font:800 .85rem/1 var(--display)}
+.agazati-info-note p{margin:0;font-size:.86rem;line-height:1.45}
+.agazati-alt-calculation{margin-top:8px;border:1px solid #e8dfd1;border-radius:7px;background:#fff}
+.agazati-alt-calculation summary{padding:10px 12px;cursor:pointer;color:var(--ink);font-weight:750;font-size:.88rem}
+.agazati-alt-calculation__content{padding:0 12px 12px;color:var(--ink-soft);font-size:.86rem}
+.agazati-alt-calculation__content p{margin:0 0 7px}
+.agazati-alt-calculation__content .agazati-solution__steps{grid-template-columns:1fr}
+@keyframes calculation-walk{0%,6%{left:calc(100% - 42px);opacity:0}11%{opacity:1}78%{left:5px;opacity:1}90%,100%{left:5px;opacity:0}}
+@keyframes calculation-step{0%,9%,100%{transform:scale(1);border-color:#9aa8ad;background:#fff;color:#52616a}4%,7%{transform:scale(1.12);border-color:#b42318;background:#fff2e9;color:#9b1c16}}
+@keyframes walker-step{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 .agazati-question-image{display:grid;place-items:center;width:min(100%,220px);min-height:132px;margin:12px auto;padding:10px;background:#fff;border:1px solid var(--grout)}
 .agazati-question-image img{display:block;max-width:100%;max-height:160px;width:auto;height:auto}
 .agazati-project-plan{width:100%;max-width:860px;margin:18px auto 0;padding:10px;background:#fff;border:1px solid var(--grout)}
@@ -115,12 +165,24 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .agazati-project-plan img{display:block;width:100%;height:auto}
 .agazati-project-plan figcaption{padding:9px 4px 2px;color:var(--ink-soft);font-size:.9rem}
 .agazati-question-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.agazati-question-list>li{min-width:0;padding:16px;background:#fff;border-top:4px solid var(--grout-dark);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.agazati-question-list>li{--question-delay:0ms;min-width:0;padding:17px;background:#fff;border:1px solid #e3e7e8;border-top:3px solid var(--grout-dark);border-radius:8px;box-shadow:0 2px 8px rgba(22,35,43,.035);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.agazati-question-list>li:nth-child(2){--question-delay:35ms}.agazati-question-list>li:nth-child(3){--question-delay:70ms}.agazati-question-list>li:nth-child(4){--question-delay:105ms}.agazati-question-list>li:nth-child(5){--question-delay:140ms}.agazati-question-list>li:nth-child(6){--question-delay:175ms}.agazati-question-list>li:nth-child(7){--question-delay:210ms}.agazati-question-list>li:nth-child(8){--question-delay:245ms}
+.exam-topic[open] .agazati-question-list>li{animation:exam-question-enter .38s cubic-bezier(.2,0,0,1) both;animation-delay:var(--question-delay)}
 .agazati-question-list>li:hover,.agazati-question-list>li:focus-within{transform:translateY(-2px);border-color:#b42318;box-shadow:0 8px 18px rgba(22,35,43,.12)}
 .agazati-question-list>li::before{content:attr(data-question);display:block;margin-bottom:8px;color:#b42318;font:900 .9rem/1 var(--display);font-variant-numeric:tabular-nums}
 .agazati-question-list p{margin:0}
-.agazati-options,.agazati-statements{margin:10px 0 0;padding-left:1.35em;color:var(--ink-soft);font-size:.94rem}
-.agazati-options li+li,.agazati-statements li+li{margin-top:5px}
+.agazati-options,.agazati-statements{counter-reset:exam-option;margin:10px 0 0;padding:0 0 0 1.8rem;list-style:none;color:var(--ink-soft);font-size:.94rem}
+.agazati-options>li,.agazati-statements>li{position:relative;counter-increment:exam-option}
+.agazati-options>li::before,.agazati-statements>li::before{content:counter(exam-option,lower-alpha) ".";position:absolute;left:-1.65rem;top:.12em;display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 .12rem;color:#59666e;font-weight:700;line-height:1}
+.agazati-statements{counter-reset:exam-statement}
+.agazati-statements>li{counter-increment:exam-statement}
+.agazati-statements>li::before{content:counter(exam-statement) "."}
+.agazati-options>li+li,.agazati-statements>li+li{margin-top:6px}
+.agazati-options.marked-answers>li.is-correct{color:var(--ink);font-weight:650}
+.agazati-options.marked-answers>li.is-correct::before{border:1.5px solid #b42318;border-radius:50%;color:#9b1c16;animation:answer-ring-in .36s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--question-delay) + 110ms)}
+.truth-answer{display:inline-flex;align-items:center;margin-left:8px;padding:2px 8px;border:1px solid #b42318;border-radius:999px;background:#fff7f5;color:#9b1c16;font-size:.73rem;font-weight:800;letter-spacing:.04em;vertical-align:middle;animation:answer-ring-in .36s cubic-bezier(.2,0,0,1) both;animation-delay:calc(var(--question-delay) + 110ms)}
+@keyframes exam-question-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes answer-ring-in{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
 .agazati-answer-space{min-height:88px;margin-top:14px;border-top:1px dashed var(--grout-dark)}
 .agazati-answer-space.large{min-height:140px}
 .agazati-answer-space.extra-large{min-height:190px}
@@ -150,8 +212,10 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
   .aid-list dt{padding-bottom:2px;border-bottom:0;font-size:.94rem}
   .aid-list dd{padding-top:2px}
 }
+@media(max-width:600px){.agazati-solution{padding:11px}.agazati-solution__steps{grid-template-columns:1fr}.calculation-progress{height:44px}.calculation-walker{height:40px}}
+@media(prefers-reduced-motion:reduce){.calculation-worker__mouth{animation:none}.calculation-walker,.calculation-progress__steps span{animation-duration:14s}.calculation-walker__leg{animation:none}}
 @media(prefers-reduced-motion:reduce){.topic-toggle{transition:none}}
-@media(prefers-reduced-motion:reduce){.agazati-question-list>li{transition:none}.agazati-question-list>li:hover,.agazati-question-list>li:focus-within{transform:none}}
+@media(prefers-reduced-motion:reduce){.agazati-intro::after,.exam-topic[open] .agazati-question-list>li,.agazati-options.marked-answers>li.is-correct::before,.truth-answer{animation:none;transition:none}.agazati-question-list>li{transition:none}.agazati-question-list>li:hover,.agazati-question-list>li:focus-within{transform:none}}
 .roof-source-figures{display:grid;gap:10px}
 .roof-source-figure{margin:0;padding:8px;background:#fff}
 .roof-source-figure img{display:block;width:100%;height:auto}
@@ -1380,24 +1444,24 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 
       <div class="exam-content">
         <article class="infographic" aria-labelledby="agazati-alapvizsga-title">
-          <p class="agazati-intro" id="agazati-alapvizsga-title">A kérdések az alapvizsga feladatsora alapján készültek. A válaszok kidolgozásához minden kérdés alatt üres helyet hagytam.</p>
+          <p class="agazati-intro" id="agazati-alapvizsga-title">Az első 8 kérdés megoldásai be vannak jelölve: a piros kör a helyes választ mutatja, a 8. feladatban pedig minden állítás mellett ott az IGAZ vagy HAMIS válasz.</p>
 
           <section class="agazati-section" aria-labelledby="agazati-topic-1">
             <h4 id="agazati-topic-1">Munkavédelem, tűzvédelem, környezetvédelem</h4>
             <ol class="agazati-question-list">
               <li data-question="1.">
                 <p>A munkavédelmi törvény hatálya kire terjed ki?</p>
-                <ol class="agazati-options" type="a">
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
                   <li>Minden szervezett munkavégzésben résztvevőre.</li>
                   <li>Minden munkavállalóra.</li>
-                  <li>Minden szervezett munkavégzésben résztvevőre, valamint a meghatározott rendelkezéseket tekintve a munkavégzés hatókörében tartózkodókra.</li>
+                  <li class="is-correct">Minden szervezett munkavégzésben résztvevőre, valamint a meghatározott rendelkezéseket tekintve a munkavégzés hatókörében tartózkodókra.</li>
                 </ol>
                 <div class="agazati-answer-space" aria-hidden="true"></div>
               </li>
               <li data-question="2.">
                 <p>Mit nevezünk munkabalesetnek?</p>
-                <ol class="agazati-options" type="a">
-                  <li>A szervezett munkavégzés során vagy azzal összefüggésben, a helytől, időponttól és a sérült közrehatásának mértékétől függetlenül bekövetkező balesetet.</li>
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
+                  <li class="is-correct">A szervezett munkavégzés során vagy azzal összefüggésben, a helytől, időponttól és a sérült közrehatásának mértékétől függetlenül bekövetkező balesetet.</li>
                   <li>A munkába menet vagy onnan hazafelé történt balesetet.</li>
                   <li>A vállalati üdülőben, nyaralás közben történt balesetet.</li>
                 </ol>
@@ -1408,22 +1472,22 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <figure class="agazati-question-image">
                   <img src="forras/vizsga/tilos-dohanyzas-nyilt-lang.png" width="235" height="212" alt="Áthúzott láng és gyufa. Dohányozni és nyílt lángot használni tilos.">
                 </figure>
-                <ol class="agazati-options" type="a">
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
                   <li>Tüzet rakni tilos.</li>
-                  <li>Dohányzás és nyílt láng használata tilos.</li>
+                  <li class="is-correct">Dohányzás és nyílt láng használata tilos.</li>
                   <li>Gyufát eldobni tilos.</li>
                   <li>Fokozottan tűzveszélyes.</li>
-                  <li>Dohányzás és nyílt láng használata tilos.</li>
+                  <li class="is-correct">Dohányzás és nyílt láng használata tilos.</li>
                   <li>Könnyen meggyulladó anyagok.</li>
                 </ol>
                 <div class="agazati-answer-space" aria-hidden="true"></div>
               </li>
               <li data-question="4.">
                 <p>Ki végezhet elsősegélynyújtást?</p>
-                <ol class="agazati-options" type="a">
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
                   <li>Csak orvos.</li>
                   <li>Csak egészségügyi alkalmazott.</li>
-                  <li>Bárki, aki rendelkezik az elsősegélynyújtáshoz szükséges ismeretekkel és képes rá.</li>
+                  <li class="is-correct">Bárki, aki rendelkezik az elsősegélynyújtáshoz szükséges ismeretekkel és képes rá.</li>
                 </ol>
                 <div class="agazati-answer-space" aria-hidden="true"></div>
               </li>
@@ -1432,8 +1496,8 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
                 <figure class="agazati-question-image">
                   <img src="forras/vizsga/legzesvedo-maszk-kotelezo.png" width="198" height="142" alt="Kötelező légzésvédő maszkot viselő személyt ábrázoló piktogram.">
                 </figure>
-                <ol class="agazati-options" type="a">
-                  <li>Porvédő maszk használata kötelező.</li>
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
+                  <li class="is-correct">Porvédő maszk használata kötelező.</li>
                   <li>Arcvédő használata kötelező.</li>
                   <li>Fegyveres őrrel védett terület.</li>
                 </ol>
@@ -1441,8 +1505,8 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
               </li>
               <li data-question="6.">
                 <p>Hány ezrelékes véralkoholszinttel engedélyezett a munkavégzés?</p>
-                <ol class="agazati-options" type="a">
-                  <li>0 ezrelékes véralkoholszint.</li>
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
+                  <li class="is-correct">0 ezrelékes véralkoholszint.</li>
                   <li>1,5 ezrelékes véralkoholszint.</li>
                   <li>2,6 ezrelékes véralkoholszint.</li>
                   <li>0,5 ezrelékes véralkoholszint.</li>
@@ -1451,24 +1515,23 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
               </li>
               <li data-question="7.">
                 <p>Milyen anyag számít tűzveszélyes anyagnak?</p>
-                <ol class="agazati-options" type="a">
+                <ol class="agazati-options marked-answers" type="a" aria-label="Helyes válaszok bekarikázva">
                   <li>Az az anyag, amely nehezen ég.</li>
                   <li>Az az anyag, amely porral oltható.</li>
-                  <li>Az az anyag, amely öngyulladásra képes.</li>
+                  <li class="is-correct">Az az anyag, amely öngyulladásra képes.</li>
                 </ol>
                 <div class="agazati-answer-space" aria-hidden="true"></div>
               </li>
               <li data-question="8.">
                 <p>Írja az állítások mögé, hogy igazak vagy hamisak!</p>
-                <ol class="agazati-options agazati-statements">
-                  <li>Az építési területen a tűzvédelmi szabályok betartása kizárólag a munkáltató felelőssége.</li>
-                  <li>Tűz esetén az első teendő a tűz jelzése és a személyek biztonságba helyezése.</li>
-                  <li>Éghető anyagokat szabad hőforrás közelében tárolni, ha kevés a hely.</li>
-                  <li>Az építési területen a védősisak viselése csak magasban végzett munka esetén kötelező.</li>
-                  <li>Az állványokat használatba vétel előtt és rendszeresen ellenőrizni kell.</li>
-                  <li>A munkavállaló köteles jelezni, ha munkavégzés közben balesetveszélyes helyzetet észlel.</li>
+                <ol class="agazati-options agazati-statements" aria-label="Igaz vagy hamis megoldások">
+                  <li>Az építési területen a tűzvédelmi szabályok betartása kizárólag a munkáltató felelőssége. <span class="truth-answer">HAMIS</span></li>
+                  <li>Tűz esetén az első teendő a tűz jelzése és a személyek biztonságba helyezése. <span class="truth-answer">IGAZ</span></li>
+                  <li>Éghető anyagokat szabad hőforrás közelében tárolni, ha kevés a hely. <span class="truth-answer">HAMIS</span></li>
+                  <li>Az építési területen a védősisak viselése csak magasban végzett munka esetén kötelező. <span class="truth-answer">HAMIS</span></li>
+                  <li>Az állványokat használatba vétel előtt és rendszeresen ellenőrizni kell. <span class="truth-answer">IGAZ</span></li>
+                  <li>A munkavállaló köteles jelezni, ha munkavégzés közben balesetveszélyes helyzetet észlel. <span class="truth-answer">IGAZ</span></li>
                 </ol>
-                <div class="agazati-answer-space large" aria-hidden="true"></div>
               </li>
             </ol>
           </section>
@@ -1490,23 +1553,173 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
             <ol class="agazati-question-list">
               <li data-question="1/a)">
                 <p>Határozza meg a terasz padlófelületének mennyiségét!</p>
-                <div class="agazati-answer-space" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="terrace-floor-solution">
+                  <h5 id="terrace-floor-solution">Megoldás lépésről lépésre</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>Befoglaló téglalap</span><strong>5,95 × 3,00 = 17,85 m²</strong></li>
+                    <li><span>Hiányzó sarokrész</span><strong>2,20 × 2,00 = 4,40 m²</strong></li>
+                    <li><span>Nettó padlófelület</span><strong>17,85 − 4,40 = 13,45 m²</strong></li>
+                    <li><span>4% veszteséggel</span><strong>13,45 × 1,04 = 13,988 m²</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>Megrendeléshez, felfelé kerekítve</span><strong>14 m²</strong></p>
+                  <div class="calculation-progress" role="img" aria-label="A burkolófigura a számítás lépésein halad végig jobbról balra.">
+                    <div class="calculation-progress__rail" aria-hidden="true"></div>
+                    <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li></ol>
+                    <svg class="calculation-walker" viewBox="0 0 42 46" aria-hidden="true">
+                      <g class="calculation-walker__leg calculation-walker__leg--rear" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M25 27 30 34 36 37 34 40 27 39 21 32"/>
+                      </g>
+                      <g class="calculation-walker__leg calculation-walker__leg--front" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 27 15 34 9 37 10 40 18 39 23 32"/>
+                      </g>
+                      <path d="M17 15Q22 12 28 16L30 28H16L15 20Z" fill="#005eb8" stroke="#16232b" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="m18 18-6 5-4-1" fill="none" stroke="#005eb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="m9 22-4 1" fill="none" stroke="#e8b795" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="23" cy="9" r="5.5" fill="#e8b795"/>
+                      <path d="M16.5 8.5Q17 2.5 23 2.5T29.5 8.5Z" fill="#f2c200" stroke="#16232b" stroke-width="1.5"/>
+                      <path d="M16 8.5h14" stroke="#16232b" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="calculation-caption">A figura automatikusan, görgetés nélkül halad végig a lépéseken.</p>
+                </section>
               </li>
               <li data-question="1/b)">
                 <p>Határozza meg a terasz padlóburkoló lapjainak mennyiségét!</p>
-                <div class="agazati-answer-space" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="terrace-tiles-solution">
+                  <h5 id="terrace-tiles-solution">Megoldás lépésről lépésre</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>Egy lap felülete</span><strong>0,20 × 0,20 = 0,04 m²</strong></li>
+                    <li><span>4% veszteséggel</span><strong>13,45 × 1,04 = 13,988 → 14 m²</strong></li>
+                    <li><span>Szükséges lapok</span><strong>14 ÷ 0,04 = 350 db</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>350 db</strong></p>
+                  <div class="calculation-progress" role="img" aria-label="A burkolófigura a három számítási lépésen halad végig jobbról balra.">
+                    <div class="calculation-progress__rail" aria-hidden="true"></div>
+                    <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
+                    <svg class="calculation-walker" viewBox="0 0 42 46" aria-hidden="true">
+                      <g class="calculation-walker__leg calculation-walker__leg--rear" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M25 27 30 34 36 37 34 40 27 39 21 32"/>
+                      </g>
+                      <g class="calculation-walker__leg calculation-walker__leg--front" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 27 15 34 9 37 10 40 18 39 23 32"/>
+                      </g>
+                      <path d="M17 15Q22 12 28 16L30 28H16L15 20Z" fill="#005eb8" stroke="#16232b" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="m18 18-6 5-4-1" fill="none" stroke="#005eb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="m9 22-4 1" fill="none" stroke="#e8b795" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="23" cy="9" r="5.5" fill="#e8b795"/>
+                      <path d="M16.5 8.5Q17 2.5 23 2.5T29.5 8.5Z" fill="#f2c200" stroke="#16232b" stroke-width="1.5"/>
+                      <path d="M16 8.5h14" stroke="#16232b" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="calculation-caption">A figura automatikusan, görgetés nélkül halad végig a lépéseken.</p>
+                </section>
               </li>
               <li data-question="1/c)">
                 <p>Határozza meg a terasz lábazatának mennyiségét!</p>
-                <div class="agazati-answer-space" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="terrace-baseboard-solution">
+                  <h5 id="terrace-baseboard-solution">Megoldás · a rajzon jelölt épületfalak mentén</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>Nettó lábazathossz</span><strong>2,20 + 2,00 + (3,75 − 1,00) = 6,95 fm</strong></li>
+                    <li><span>4% vágási veszteséggel</span><strong>6,95 × 1,04 = 7,228 ≈ 7,23 fm</strong></li>
+                    <li><span>Nettó felület · 20 cm magas lábazat</span><strong>6,95 × 0,20 = 1,39 m²</strong></li>
+                    <li><span>Bruttó felület</span><strong>7,228 × 0,20 = 1,4456 ≈ 1,45 m²</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>Fal menti lábazat · ráhagyással</span><strong>7,23 fm</strong></p>
+                  <div class="calculation-progress" role="img" aria-label="A burkolófigura a fal menti számítás öt lépésén halad végig jobbról balra.">
+                    <div class="calculation-progress__rail" aria-hidden="true"></div>
+                    <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li><li><span>04</span></li><li><span>05</span></li></ol>
+                    <svg class="calculation-walker" viewBox="0 0 42 46" aria-hidden="true">
+                      <g class="calculation-walker__leg calculation-walker__leg--rear" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 27 30 34 36 37 34 40 27 39 21 32"/></g>
+                      <g class="calculation-walker__leg calculation-walker__leg--front" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 27 15 34 9 37 10 40 18 39 23 32"/></g>
+                      <path d="M17 15Q22 12 28 16L30 28H16L15 20Z" fill="#005eb8" stroke="#16232b" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="m18 18-6 5-4-1" fill="none" stroke="#005eb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="m9 22-4 1" fill="none" stroke="#e8b795" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="23" cy="9" r="5.5" fill="#e8b795"/><path d="M16.5 8.5Q17 2.5 23 2.5T29.5 8.5Z" fill="#f2c200" stroke="#16232b" stroke-width="1.5"/><path d="M16 8.5h14" stroke="#16232b" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="calculation-caption">A figura automatikusan, görgetés nélkül halad végig a lépéseken.</p>
+                                    <aside class="agazati-info-note" role="note">
+                    <span class="agazati-info-icon" aria-hidden="true">i</span>
+                    <p><strong>Feltételezés:</strong> ez a számítás kizárólag a vastag fekete vonallal jelölt épületfalak menti lábazattal számol. A terasz többi szélét nyitott kert vagy szegélykő felőli élnek tekinti, ahol nincs függőleges fal a lábazathoz. A teljes kerületet csak akkor kell számolni, ha feltételezzük, hogy minden oldalon van mellvéd vagy más függőleges perem.</p>
+                  </aside>
+                  <details class="agazati-alt-calculation">
+                    <summary>Másik értelmezés: lábazat a teljes kerületen</summary>
+                    <div class="agazati-alt-calculation__content">
+                      <p>Ez akkor érvényes, ha minden oldalon van mellvéd, lábazati felület vagy perem; ekkor csak az 1,00 m-es teraszajtó nyílását vonjuk le.</p>
+                      <ol class="agazati-solution__steps">
+                        <li><span>Teljes kerület</span><strong>5,95 + 3,00 + 3,75 + 2,00 + 2,20 + 1,00 = 17,90 m</strong></li>
+                        <li><span>Nettó hossz az ajtó levonásával</span><strong>17,90 − 1,00 = 16,90 fm</strong></li>
+                        <li><span>4% veszteséggel</span><strong>16,90 × 1,04 = 17,576 ≈ 17,58 fm</strong></li>
+                        <li><span>20 × 20 cm-es lapokból</span><strong>17,576 ÷ 0,20 = 87,88 → 88 db</strong></li>
+                        <li><span>Burkolt felület</span><strong>17,576 × 0,20 = 3,5152 ≈ 3,52 m²</strong></li>
+                      </ol>
+                    </div>
+                  </details>
+                </section>
               </li>
               <li data-question="1/d)">
                 <p>Határozza meg a terasz lábazati lapburkolatának mennyiségét!</p>
-                <div class="agazati-answer-space" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="terrace-baseboard-tiles-solution">
+                  <h5 id="terrace-baseboard-tiles-solution">Megoldás · darabszám kiszámítása</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>Egy 20 × 20 cm-es lap 20 cm magas lábazatként</span><strong>0,20 fm-t fed le</strong></li>
+                    <li><span>Lábazathossz 4% veszteséggel</span><strong>6,95 × 1,04 = 7,228 fm</strong></li>
+                    <li><span>Szükséges lapok száma</span><strong>7,228 ÷ 0,20 = 36,14 db → felfelé kerekítve 37 db</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>Megrendeléshez szükséges</span><strong>37 db</strong></p>
+                  <div class="calculation-progress" role="img" aria-label="A burkolófigura három lépésen halad végig jobbról balra.">
+                    <div class="calculation-progress__rail" aria-hidden="true"></div>
+                    <ol class="calculation-progress__steps" aria-hidden="true"><li><span>01</span></li><li><span>02</span></li><li><span>03</span></li></ol>
+                    <svg class="calculation-walker" viewBox="0 0 42 46" aria-hidden="true">
+                      <g class="calculation-walker__leg calculation-walker__leg--rear" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M25 27 30 34 36 37 34 40 27 39 21 32"/></g>
+                      <g class="calculation-walker__leg calculation-walker__leg--front" fill="none" stroke="#16232b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 27 15 34 9 37 10 40 18 39 23 32"/></g>
+                      <path d="M17 15Q22 12 28 16L30 28H16L15 20Z" fill="#005eb8" stroke="#16232b" stroke-width="1.5" stroke-linejoin="round"/>
+                      <path d="m18 18-6 5-4-1" fill="none" stroke="#005eb8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="m9 22-4 1" fill="none" stroke="#e8b795" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="23" cy="9" r="5.5" fill="#e8b795"/><path d="M16.5 8.5Q17 2.5 23 2.5T29.5 8.5Z" fill="#f2c200" stroke="#16232b" stroke-width="1.5"/><path d="M16 8.5h14" stroke="#16232b" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <p class="calculation-caption">A figura automatikusan, görgetés nélkül halad végig a számításon.</p>
+                  <div class="calculation-calculator" role="group" aria-label="Működő számológép" data-calc-initial="36.14" data-calc-expression="7,228 ÷ 0,20 =" data-calc-unit="db" data-demo-keys="clear,7,.,2,2,8,/,0,.,2,0,=">
+                    <div class="calculation-calculator__body">
+                      <div class="calculation-calculator__display"><small data-calc-expression aria-live="polite">7,228 ÷ 0,20 =</small><strong data-calc-display aria-live="polite">36,14 db</strong></div>
+                      <div class="calculation-calculator__keys">
+                        <button type="button" data-calc-key="7">7</button><button type="button" data-calc-key="8">8</button><button type="button" data-calc-key="9">9</button><button type="button" data-calc-key="/" aria-label="Osztás">÷</button>
+                        <button type="button" data-calc-key="4">4</button><button type="button" data-calc-key="5">5</button><button type="button" data-calc-key="6">6</button><button type="button" data-calc-key="*" aria-label="Szorzás">×</button>
+                        <button type="button" data-calc-key="1">1</button><button type="button" data-calc-key="2">2</button><button type="button" data-calc-key="3">3</button><button type="button" data-calc-key="-" aria-label="Kivonás">−</button>
+                        <button type="button" data-calc-key="0">0</button><button type="button" data-calc-key="." aria-label="Tizedesvessző">,</button><button type="button" data-calc-key="clear" aria-label="Törlés">C</button><button type="button" data-calc-key="+" aria-label="Összeadás">+</button>
+                        <button type="button" data-calc-key="=" aria-label="Eredmény">=</button>
+                      </div>
+                    </div>
+                  </div>
+                </section>
               </li>
               <li data-question="1/e)">
                 <p>Határozza meg a terasz padló-lábazati lapburkolatának mennyiségét a veszteséggel együtt!</p>
-                <div class="agazati-answer-space large" aria-hidden="true"></div>
+                <section class="agazati-solution" aria-labelledby="terrace-floor-skirting-solution">
+                  <h5 id="terrace-floor-skirting-solution">Megoldás · padló és lábazat együtt</h5>
+                  <ol class="agazati-solution__steps">
+                    <li><span>Padlóburkolat 4% veszteséggel</span><strong>13,45 × 1,04 = 13,988 m²</strong></li>
+                    <li><span>Lábazatburkolat 4% veszteséggel</span><strong>6,95 × 0,20 × 1,04 = 1,4456 m²</strong></li>
+                    <li><span>Összes burkolandó felület</span><strong>13,988 + 1,4456 = 15,4336 ≈ 15,44 m²</strong></li>
+                    <li><span>Padlólapok mennyisége</span><strong>13,988 ÷ 0,04 = 349,7 → 350 db</strong></li>
+                    <li><span>Lábazati lapok mennyisége</span><strong>7,228 ÷ 0,20 = 36,14 → 37 db</strong></li>
+                  </ol>
+                  <p class="agazati-solution__result"><span>Külön felfelé kerekített tételek összege<br>350 + 37 db</span><strong>387 db</strong></p>
+                  <aside class="calculation-worker">
+                    <svg viewBox="0 0 72 72" role="img" aria-label="Sárga védősisakos burkolómunkás">
+                      <path d="M8 68Q11 54 25 51h22q14 3 17 17H8Z" fill="#005eb8"/>
+                      <path d="m21 53 15 9 15-9 5 15H16Z" fill="#f2c200"/>
+                      <path d="M30 45h12v10H30z" fill="#d9a07e"/>
+                      <ellipse cx="36" cy="34" rx="18" ry="21" fill="#efbd98"/>
+                      <path d="M17 29Q17 8 36 8t19 21H17Z" fill="#f2c200" stroke="#16232b" stroke-width="2"/>
+                      <path d="M14 29h44" fill="none" stroke="#16232b" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="29" cy="35" r="1.7" fill="#16232b"/><circle cx="43" cy="35" r="1.7" fill="#16232b"/>
+                      <ellipse class="calculation-worker__mouth" cx="36" cy="44" rx="4" ry="3.5" fill="#7f1d1d"/>
+                    </svg>
+                    <p><strong>A burkoló magyaráz:</strong> a padló és a 20 cm magas lábazat lapigényét külön számoljuk, majd a felfelé kerekített mennyiségeket összeadjuk.</p>
+                  </aside>
+                </section>
               </li>
             </ol>
 
@@ -1737,6 +1950,200 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
           block: "center",
           inline: "nearest"
         });
+      });
+    });
+  });
+
+  document.querySelectorAll(".calculation-calculator").forEach((calculator) => {
+    const expression = calculator.querySelector("[data-calc-expression]");
+    const display = calculator.querySelector("[data-calc-display]");
+    const buttons = calculator.querySelectorAll("[data-calc-key]");
+    const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+    let current = "7.228";
+    let stored = null;
+    let pending = null;
+    let waitingForInput = true;
+    let showUnit = true;
+    let currentExpression = "6,95 × 1,04 =";
+
+    const format = (value) => Number.isFinite(value)
+      ? String(Number(value.toFixed(8))).replace(".", ",")
+      : "Hiba";
+    const render = () => {
+      expression.textContent = currentExpression;
+      display.textContent = `${format(Number(current))}${showUnit ? " fm" : ""}`;
+    };
+    const calculate = (left, right, operator) => {
+      if (operator === "+") return left + right;
+      if (operator === "-") return left - right;
+      if (operator === "*") return left * right;
+      if (operator === "/") return right === 0 ? NaN : left / right;
+      return right;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.calcKey;
+        showUnit = false;
+        if (/^\d$/.test(key) || key === ".") {
+          if (waitingForInput) {
+            current = key === "." ? "0." : key;
+            waitingForInput = false;
+            currentExpression = pending ? `${format(stored)} ${symbols[pending]}` : "";
+          } else if (key !== "." || !current.includes(".")) {
+            current = current === "0" && key !== "." ? key : current + key;
+          }
+        } else if (key === "clear") {
+          current = "0";
+          stored = null;
+          pending = null;
+          waitingForInput = true;
+          currentExpression = "";
+        } else if (symbols[key]) {
+          if (pending && !waitingForInput) current = String(calculate(stored, Number(current), pending));
+          stored = Number(current);
+          pending = key;
+          waitingForInput = true;
+          currentExpression = `${format(stored)} ${symbols[key]}`;
+        } else if (key === "=" && pending) {
+          const right = Number(current);
+          const answer = calculate(stored, right, pending);
+          currentExpression = `${format(stored)} ${symbols[pending]} ${format(right)} =`;
+          current = String(answer);
+          stored = null;
+          pending = null;
+          waitingForInput = true;
+        }
+        render();
+      });
+    });
+  });
+</script>
+
+<script>
+  const calculatorPlayback = new WeakMap();
+  document.querySelectorAll(".calculation-calculator").forEach((calculator) => {
+    const expression = calculator.querySelector("[data-calc-expression]");
+    const display = calculator.querySelector("[data-calc-display]");
+    const buttons = [...calculator.querySelectorAll("[data-calc-key]")];
+    const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+    const unit = calculator.dataset.calcUnit || "";
+    let current = calculator.dataset.calcInitial || "0";
+    let stored = null;
+    let pending = null;
+    let waitingForInput = true;
+    let showUnit = true;
+    let currentExpression = calculator.dataset.calcExpression || "";
+    let userUsed = false;
+    let started = false;
+    let delayTimer = null;
+    let timers = [];
+
+    const format = (value) => Number.isFinite(value)
+      ? String(Number(value.toFixed(8))).replace(".", ",")
+      : "Hiba";
+    const render = () => {
+      expression.textContent = currentExpression;
+      display.textContent = `${format(Number(current))}${showUnit && unit ? ` ${unit}` : ""}`;
+    };
+    const calculate = (left, right, operator) => {
+      if (operator === "+") return left + right;
+      if (operator === "-") return left - right;
+      if (operator === "*") return left * right;
+      if (operator === "/") return right === 0 ? NaN : left / right;
+      return right;
+    };
+    const stopDemo = () => {
+      if (delayTimer) clearTimeout(delayTimer);
+      timers.forEach(clearTimeout);
+      delayTimer = null;
+      timers = [];
+      started = false;
+      calculator.querySelectorAll(".is-pressed").forEach((key) => key.classList.remove("is-pressed"));
+    };
+    const runDemo = (wait = 0) => {
+      if (userUsed || started) return;
+      const topic = calculator.closest(".exam-topic");
+      const demoKeys = (calculator.dataset.demoKeys || "").split(",").filter(Boolean);
+      if (!topic || !demoKeys.length) return;
+      started = true;
+      const cycle = () => {
+        if (userUsed || !topic.open) { stopDemo(); return; }
+        const pace = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 290 : 155;
+        const cycleTimers = [];
+        demoKeys.forEach((key, index) => {
+          cycleTimers.push(setTimeout(() => {
+            if (userUsed || !topic.open) return;
+            const button = buttons.find((item) => item.dataset.calcKey === key);
+            if (!button) return;
+            button.dataset.demoClick = "true";
+            button.classList.add("is-pressed");
+            button.click();
+            delete button.dataset.demoClick;
+            cycleTimers.push(setTimeout(() => button.classList.remove("is-pressed"), 120));
+          }, index * pace));
+        });
+        cycleTimers.push(setTimeout(() => {
+          timers = [];
+          cycle();
+        }, demoKeys.length * pace + 3000));
+        timers = cycleTimers;
+      };
+      delayTimer = setTimeout(cycle, wait);
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const demoClick = button.dataset.demoClick === "true";
+        if (!demoClick) {
+          userUsed = true;
+          stopDemo();
+        }
+        const key = button.dataset.calcKey;
+        showUnit = false;
+        if (/^\d$/.test(key) || key === ".") {
+          if (waitingForInput) {
+            current = key === "." ? "0." : key;
+            waitingForInput = false;
+            currentExpression = pending ? `${format(stored)} ${symbols[pending]}` : "";
+          } else if (key !== "." || !current.includes(".")) {
+            current = current === "0" && key !== "." ? key : current + key;
+          }
+        } else if (key === "clear") {
+          current = "0";
+          stored = null;
+          pending = null;
+          waitingForInput = true;
+          currentExpression = "";
+        } else if (symbols[key]) {
+          if (pending && !waitingForInput) current = String(calculate(stored, Number(current), pending));
+          stored = Number(current);
+          pending = key;
+          waitingForInput = true;
+          currentExpression = `${format(stored)} ${symbols[key]}`;
+        } else if (key === "=" && pending) {
+          const right = Number(current);
+          const answer = calculate(stored, right, pending);
+          currentExpression = `${format(stored)} ${symbols[pending]} ${format(right)} =`;
+          current = String(answer);
+          stored = null;
+          pending = null;
+          waitingForInput = true;
+          showUnit = demoClick && Number.isFinite(answer);
+        }
+        render();
+      });
+    });
+    calculatorPlayback.set(calculator, { start: runDemo, stop: stopDemo });
+  });
+
+  document.querySelectorAll(".exam-topic").forEach((topic) => {
+    topic.addEventListener("toggle", () => {
+      topic.querySelectorAll(".calculation-calculator").forEach((calculator, index) => {
+        const playback = calculatorPlayback.get(calculator);
+        if (!playback) return;
+        if (topic.open) playback.start(index * 2500);
+        else playback.stop();
       });
     });
   });
