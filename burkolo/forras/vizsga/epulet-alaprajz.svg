@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 880" role="img" aria-labelledby="plan-title plan-description">
+  <title id="plan-title">Méretezett földszinti alaprajz</title>
+  <desc id="plan-description">A terven a kamra, a konyha, a fürdő, az előtér és a nappali elrendezése, a nyílászárók és nyitásirányuk, valamint a külső és belső méretek láthatók.</desc>
+  <defs>
+    <marker id="plan-dimension-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#005eb8"/>
+    </marker>
+    <style>
+      .outer-wall{fill:#16232b}
+      .room{stroke:#16232b;stroke-width:2}
+      .room-pantry,.room-bath,.room-entry{fill:#f7f7f4}
+      .room-kitchen{fill:#fff0d6}
+      .room-living{fill:#eaf1f4}
+      .partition{fill:none;stroke:#16232b;stroke-width:7}
+      .room-name{fill:#16232b;font:800 19px/1 Arial,sans-serif}
+      .room-detail{fill:#4a5862;font:600 13px/1 Arial,sans-serif}
+      .dimension,.extension{fill:none;stroke:#005eb8;stroke-width:2}
+      .extension{stroke:#8daac0;stroke-width:1.5}
+      .measure{fill:#005eb8;font:700 19px/1 Arial,sans-serif}
+      .window-cut{fill:#fff}
+      .window-line{fill:none;stroke:#005eb8;stroke-width:4}
+      .door-leaf,.door-swing{fill:none;stroke:#4a5862;stroke-width:2.5}
+      .door-hinge{fill:#4a5862}
+      .legend{fill:#f7f7f4;stroke:#c3c9cc;stroke-width:1.5}
+      .legend-title{fill:#16232b;font:800 14px/1 Arial,sans-serif;letter-spacing:.5px}
+      .legend-text{fill:#4a5862;font:600 13px/1.3 Arial,sans-serif}
+    </style>
+  </defs>
+
+  <path class="outer-wall" fill-rule="evenodd" d="M260 235H929.5V657.5H260Z M279.5 254.5H910V638H279.5Z"/>
+
+  <rect class="room room-pantry" x="279.5" y="254.5" width="123.5" height="117"/>
+  <path class="room room-kitchen" d="M409.5 254.5H598V475.5H279.5V371.5H403V254.5Z"/>
+  <rect class="room room-bath" x="279.5" y="482" width="188.5" height="156"/>
+  <rect class="room room-entry" x="474.5" y="482" width="123.5" height="156"/>
+  <rect class="room room-living" x="604.5" y="254.5" width="305.5" height="383.5"/>
+
+  <text class="room-name" x="341" y="307" text-anchor="middle">KAMRA</text>
+  <text class="room-detail" x="341" y="326" text-anchor="middle">máz. kerámia</text>
+  <text class="room-detail" x="341" y="347" text-anchor="middle">1 900 × 1 800 mm</text>
+
+  <text class="room-name" x="505" y="350" text-anchor="middle">KONYHA</text>
+  <text class="room-detail" x="505" y="370" text-anchor="middle">máz. kerámia</text>
+  <text class="room-detail" x="505" y="393" text-anchor="middle">2 900 × 3 400 mm</text>
+
+  <text class="room-name" x="374" y="543" text-anchor="middle">FÜRDŐ</text>
+  <text class="room-detail" x="374" y="563" text-anchor="middle">máz. kerámia</text>
+  <text class="room-detail" x="374" y="586" text-anchor="middle">2 900 × 2 400 mm</text>
+
+  <text class="room-name" x="536" y="543" text-anchor="middle">ELŐTÉR</text>
+  <text class="room-detail" x="536" y="563" text-anchor="middle">máz. kerámia</text>
+  <text class="room-detail" x="536" y="586" text-anchor="middle">1 900 × 2 400 mm</text>
+
+  <text class="room-name" x="758" y="423" text-anchor="middle">NAPPALI</text>
+  <text class="room-detail" x="758" y="445" text-anchor="middle">lam. parketta</text>
+  <text class="room-detail" x="758" y="471" text-anchor="middle">4 700 × 5 900 mm</text>
+
+  <path class="partition" d="M403 254.5V292M403 355V371.5"/>
+  <path class="partition" d="M598 254.5V520M598 583V638"/>
+  <path class="partition" d="M279.5 475.5H480M543 475.5H598"/>
+  <path class="partition" d="M468 482V528M468 591V638"/>
+  <path class="partition" d="M598 482V528M598 591V638"/>
+
+  <path class="door-leaf" d="M403 355H340"/>
+  <path class="door-swing" d="M340 355A63 63 0 0 1 403 292"/>
+  <circle class="door-hinge" cx="403" cy="355" r="3.5"/>
+
+  <path class="door-leaf" d="M480 475.5V412.5"/>
+  <path class="door-swing" d="M480 412.5A63 63 0 0 1 543 475.5"/>
+  <circle class="door-hinge" cx="480" cy="475.5" r="3.5"/>
+
+  <path class="door-leaf" d="M468 591H405"/>
+  <path class="door-swing" d="M405 591A63 63 0 0 1 468 528"/>
+  <circle class="door-hinge" cx="468" cy="591" r="3.5"/>
+
+  <path class="door-leaf" d="M598 591H661"/>
+  <path class="door-swing" d="M661 591A63 63 0 0 0 598 528"/>
+  <circle class="door-hinge" cx="598" cy="591" r="3.5"/>
+
+  <path class="window-cut" d="M260 283H279.5V322H260Z M260 530H279.5V569H260Z"/>
+  <path class="window-line" d="M264 286H276M264 319H276M267 286V319M273 286V319"/>
+  <path class="window-line" d="M264 533H276M264 566H276M267 533V566M273 533V566"/>
+
+  <path class="window-cut" d="M442 235H539V254.5H442Z M690 235H787V254.5H690Z"/>
+  <path class="window-line" d="M445 239H536M445 251H536M448 239V251M533 239V251"/>
+  <path class="window-line" d="M693 239H784M693 251H784M696 239V251M781 239V251"/>
+
+  <path class="window-cut" d="M910 370H929.5V467H910Z"/>
+  <path class="window-line" d="M914 373V464M926 373V464M914 376H926M914 461H926"/>
+
+  <path class="window-cut" d="M500 638H570V657.5H500Z"/>
+  <path class="door-leaf" d="M570 657.5V587.5"/>
+  <path class="door-swing" d="M500 657.5A70 70 0 0 1 570 587.5"/>
+  <circle class="door-hinge" cx="570" cy="657.5" r="3.5"/>
+
+  <path class="extension" d="M260 230V135M929.5 230V135M279.5 250V185M910 250V185"/>
+  <path class="dimension" d="M260 150H929.5" marker-start="url(#plan-dimension-arrow)" marker-end="url(#plan-dimension-arrow)"/>
+  <path class="dimension" d="M279.5 200H910" marker-start="url(#plan-dimension-arrow)" marker-end="url(#plan-dimension-arrow)"/>
+  <text class="measure" x="594.75" y="139" text-anchor="middle">10 300 mm</text>
+  <text class="measure" x="594.75" y="190" text-anchor="middle">9 700 mm</text>
+
+  <path class="extension" d="M255 235H104M255 657.5H104M275 254.5H165M275 638H165"/>
+  <path class="dimension" d="M130 235V657.5" marker-start="url(#plan-dimension-arrow)" marker-end="url(#plan-dimension-arrow)"/>
+  <path class="dimension" d="M185 254.5V638" marker-start="url(#plan-dimension-arrow)" marker-end="url(#plan-dimension-arrow)"/>
+  <text class="measure" x="108" y="446" text-anchor="middle" transform="rotate(-90 108 446)">6 500 mm</text>
+  <text class="measure" x="163" y="446" text-anchor="middle" transform="rotate(-90 163 446)">5 900 mm</text>
+
+  <path class="extension" d="M934 235H1030M934 657.5H1030"/>
+  <path class="dimension" d="M1010 235V657.5" marker-start="url(#plan-dimension-arrow)" marker-end="url(#plan-dimension-arrow)"/>
+  <text class="measure" x="1038" y="446" text-anchor="middle" transform="rotate(-90 1038 446)">6 500 mm</text>
+
+  <rect class="legend" x="260" y="720" width="670" height="112" rx="3"/>
+  <text class="legend-title" x="280" y="747">FALVASTAGSÁG</text>
+  <text class="legend-text" x="280" y="771">Külső fal: 300 mm</text>
+  <text class="legend-text" x="280" y="793">Belső válaszfal: 100 mm</text>
+  <text class="legend-title" x="480" y="747">AJTÓK</text>
+  <text class="legend-text" x="480" y="771">Beltéri: 900 × 2 100 mm</text>
+  <text class="legend-text" x="480" y="793">Bejárat: 1 000 × 2 100 mm</text>
+  <text class="legend-title" x="720" y="747">ABLAKOK</text>
+  <text class="legend-text" x="720" y="771">Kamra: pm 1 800 mm</text>
+  <text class="legend-text" x="720" y="793">Konyha: 1 500 mm magas</text>
+  <text class="legend-text" x="720" y="815">pm = parapetmagasság</text>
+</svg>

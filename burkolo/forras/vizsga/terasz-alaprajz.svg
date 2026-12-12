@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" role="img" aria-labelledby="terrace-plan-title terrace-plan-description">
+  <title id="terrace-plan-title">A terasz méretezett alaprajza</title>
+  <desc id="terrace-plan-description">L alakú, 5 950 milliméter teljes szélességű és 3 000 milliméter teljes mélységű terasz. A bal oldali szakasz 2 200 milliméter széles és 1 000 milliméter mély, a belső lépcső 2 000 milliméter magas, a jobb oldali szakasz 3 750 milliméter széles. A felső falon 1 000 milliméter széles teraszajtó nyílik.</desc>
+  <defs>
+    <marker id="terrace-dimension-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#005eb8"/>
+    </marker>
+    <style>
+      .surface{fill:#eaf1f4}
+      .boundary{fill:none;stroke:#71818a;stroke-width:3}
+      .wall{fill:none;stroke:#16232b;stroke-width:16;stroke-linecap:square;stroke-linejoin:miter}
+      .dimension,.extension{fill:none;stroke:#005eb8;stroke-width:2}
+      .extension{stroke:#8daac0;stroke-width:1.5}
+      .measure{fill:#005eb8;font:700 22px/1 Arial,sans-serif}
+      .room{fill:#16232b;font:800 30px/1 Arial,sans-serif;letter-spacing:1px}
+      .door-label{fill:#005eb8;font:700 17px/1 Arial,sans-serif}
+    </style>
+  </defs>
+
+  <path class="surface" d="M170 510H765V210H390V410H170Z"/>
+  <path class="boundary" d="M170 510H765V210H390V410H170Z"/>
+  <path class="wall" d="M170 410H390V210H550M650 210H765"/>
+
+  <path d="M650 110A100 100 0 0 0 550 210" fill="none" stroke="#16232b" stroke-width="3"/>
+  <path d="M650 210V110" fill="none" stroke="#16232b" stroke-width="4"/>
+  <circle cx="650" cy="210" r="4" fill="#16232b"/>
+
+  <text class="room" x="575" y="365" text-anchor="middle">TERASZ</text>
+  <text class="door-label" x="600" y="250" text-anchor="middle">TERASZAJTÓ 1 000 mm</text>
+
+  <path class="extension" d="M170 514V600M390 414V600M765 214V600"/>
+  <path class="dimension" d="M170 580H390" marker-start="url(#terrace-dimension-arrow)" marker-end="url(#terrace-dimension-arrow)"/>
+  <path class="dimension" d="M390 580H765" marker-start="url(#terrace-dimension-arrow)" marker-end="url(#terrace-dimension-arrow)"/>
+  <text class="measure" x="280" y="566" text-anchor="middle">2 200 mm</text>
+  <text class="measure" x="577.5" y="566" text-anchor="middle">3 750 mm</text>
+
+  <path class="extension" d="M160 210H75M160 410H75M160 510H75"/>
+  <path class="dimension" d="M105 210V410" marker-start="url(#terrace-dimension-arrow)" marker-end="url(#terrace-dimension-arrow)"/>
+  <path class="dimension" d="M105 410V510" marker-start="url(#terrace-dimension-arrow)" marker-end="url(#terrace-dimension-arrow)"/>
+  <text class="measure" x="72" y="310" text-anchor="middle" transform="rotate(-90 72 310)">2 000 mm</text>
+  <text class="measure" x="72" y="460" text-anchor="middle" transform="rotate(-90 72 460)">1 000 mm</text>
+
+  <path class="extension" d="M770 210H875M770 510H875"/>
+  <path class="dimension" d="M845 210V510" marker-start="url(#terrace-dimension-arrow)" marker-end="url(#terrace-dimension-arrow)"/>
+  <text class="measure" x="882" y="360" text-anchor="middle" transform="rotate(-90 882 360)">3 000 mm</text>
+</svg>

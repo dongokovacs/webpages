@@ -101,6 +101,31 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
 .sample-questions{margin:0;padding:0;list-style:none;counter-reset:question;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .sample-questions li{position:relative;min-height:74px;padding:14px 14px 14px 52px;background:#fff}
 .sample-questions li::before{counter-increment:question;content:counter(question,decimal-leading-zero);position:absolute;left:14px;top:15px;color:#b42318;font:900 .95rem/1 var(--display);font-variant-numeric:tabular-nums}
+.agazati-intro{margin:0 0 24px;color:var(--ink-soft)}
+.agazati-section{margin-top:32px}
+.agazati-section>h4{margin:0 0 12px;font:850 1.35rem/1.2 var(--display)}
+.agazati-brief{margin:0 0 14px;padding:14px 16px;background:#fff0d6;border-left:5px solid var(--orange)}
+.agazati-brief p{margin:0}
+.agazati-brief p+p{margin-top:6px}
+.agazati-question-image{display:grid;place-items:center;width:min(100%,220px);min-height:132px;margin:12px auto;padding:10px;background:#fff;border:1px solid var(--grout)}
+.agazati-question-image img{display:block;max-width:100%;max-height:160px;width:auto;height:auto}
+.agazati-project-plan{width:100%;max-width:860px;margin:18px auto 0;padding:10px;background:#fff;border:1px solid var(--grout)}
+.agazati-plan-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.agazati-project-plan a{display:block}
+.agazati-project-plan img{display:block;width:100%;height:auto}
+.agazati-project-plan figcaption{padding:9px 4px 2px;color:var(--ink-soft);font-size:.9rem}
+.agazati-question-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.agazati-question-list>li{min-width:0;padding:16px;background:#fff;border-top:4px solid var(--grout-dark);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.agazati-question-list>li:hover,.agazati-question-list>li:focus-within{transform:translateY(-2px);border-color:#b42318;box-shadow:0 8px 18px rgba(22,35,43,.12)}
+.agazati-question-list>li::before{content:attr(data-question);display:block;margin-bottom:8px;color:#b42318;font:900 .9rem/1 var(--display);font-variant-numeric:tabular-nums}
+.agazati-question-list p{margin:0}
+.agazati-options,.agazati-statements{margin:10px 0 0;padding-left:1.35em;color:var(--ink-soft);font-size:.94rem}
+.agazati-options li+li,.agazati-statements li+li{margin-top:5px}
+.agazati-answer-space{min-height:88px;margin-top:14px;border-top:1px dashed var(--grout-dark)}
+.agazati-answer-space.large{min-height:140px}
+.agazati-answer-space.extra-large{min-height:190px}
+.agazati-source{justify-content:flex-start}
+.agazati-source span{color:var(--ink-soft)}
 .source-links{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--grout-dark);font-size:.94rem}
 .source-links a{font-weight:700;color:var(--blue)}
 .source-links p{margin:0;color:var(--ink-soft)}
@@ -111,6 +136,9 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
   .definition-flow,.response-steps{grid-template-columns:1fr 1fr}
   .definition-step{min-height:0}
   .risk-list,.roles,.sample-questions{grid-template-columns:1fr}
+  .agazati-question-list{grid-template-columns:1fr}
+  .agazati-plan-scroll a{min-width:660px}
+  .agazati-floorplan .agazati-plan-scroll a{min-width:880px}
   .moisture-compare{grid-template-columns:1fr}
 }
 @media(max-width:440px){
@@ -123,6 +151,7 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
   .aid-list dd{padding-top:2px}
 }
 @media(prefers-reduced-motion:reduce){.topic-toggle{transition:none}}
+@media(prefers-reduced-motion:reduce){.agazati-question-list>li{transition:none}.agazati-question-list>li:hover,.agazati-question-list>li:focus-within{transform:none}}
 .roof-source-figures{display:grid;gap:10px}
 .roof-source-figure{margin:0;padding:8px;background:#fff}
 .roof-source-figure img{display:block;width:100%;height:auto}
@@ -1338,6 +1367,355 @@ h1{font-family:var(--display);font-stretch:80%;font-weight:900;font-size:clamp(2
               </div>
             </section>
           </section>
+        </article>
+      </div>
+    </details>
+
+    <details class="exam-topic">
+      <summary>
+        <span class="topic-number" aria-hidden="true">A1</span>
+        <span class="topic-title"><strong>Ágazati alapvizsga 1</strong><small>5 témakör · kérdések és kidolgozásra hagyott hely</small></span>
+        <span class="topic-toggle" aria-hidden="true">+</span>
+      </summary>
+
+      <div class="exam-content">
+        <article class="infographic" aria-labelledby="agazati-alapvizsga-title">
+          <p class="agazati-intro" id="agazati-alapvizsga-title">A kérdések az alapvizsga feladatsora alapján készültek. A válaszok kidolgozásához minden kérdés alatt üres helyet hagytam.</p>
+
+          <section class="agazati-section" aria-labelledby="agazati-topic-1">
+            <h4 id="agazati-topic-1">Munkavédelem, tűzvédelem, környezetvédelem</h4>
+            <ol class="agazati-question-list">
+              <li data-question="1.">
+                <p>A munkavédelmi törvény hatálya kire terjed ki?</p>
+                <ol class="agazati-options" type="a">
+                  <li>Minden szervezett munkavégzésben résztvevőre.</li>
+                  <li>Minden munkavállalóra.</li>
+                  <li>Minden szervezett munkavégzésben résztvevőre, valamint a meghatározott rendelkezéseket tekintve a munkavégzés hatókörében tartózkodókra.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2.">
+                <p>Mit nevezünk munkabalesetnek?</p>
+                <ol class="agazati-options" type="a">
+                  <li>A szervezett munkavégzés során vagy azzal összefüggésben, a helytől, időponttól és a sérült közrehatásának mértékétől függetlenül bekövetkező balesetet.</li>
+                  <li>A munkába menet vagy onnan hazafelé történt balesetet.</li>
+                  <li>A vállalati üdülőben, nyaralás közben történt balesetet.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="3.">
+                <p>Mit jelent a következő piktogram? <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=1" target="_blank" rel="noopener">Megnyitás az eredeti feladatlapon</a>.</p>
+                <figure class="agazati-question-image">
+                  <img src="forras/vizsga/tilos-dohanyzas-nyilt-lang.png" width="235" height="212" alt="Áthúzott láng és gyufa. Dohányozni és nyílt lángot használni tilos.">
+                </figure>
+                <ol class="agazati-options" type="a">
+                  <li>Tüzet rakni tilos.</li>
+                  <li>Dohányzás és nyílt láng használata tilos.</li>
+                  <li>Gyufát eldobni tilos.</li>
+                  <li>Fokozottan tűzveszélyes.</li>
+                  <li>Dohányzás és nyílt láng használata tilos.</li>
+                  <li>Könnyen meggyulladó anyagok.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="4.">
+                <p>Ki végezhet elsősegélynyújtást?</p>
+                <ol class="agazati-options" type="a">
+                  <li>Csak orvos.</li>
+                  <li>Csak egészségügyi alkalmazott.</li>
+                  <li>Bárki, aki rendelkezik az elsősegélynyújtáshoz szükséges ismeretekkel és képes rá.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="5.">
+                <p>Mire figyelmeztet a következő piktogram? <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=2" target="_blank" rel="noopener">Megnyitás az eredeti feladatlapon</a>.</p>
+                <figure class="agazati-question-image">
+                  <img src="forras/vizsga/legzesvedo-maszk-kotelezo.png" width="198" height="142" alt="Kötelező légzésvédő maszkot viselő személyt ábrázoló piktogram.">
+                </figure>
+                <ol class="agazati-options" type="a">
+                  <li>Porvédő maszk használata kötelező.</li>
+                  <li>Arcvédő használata kötelező.</li>
+                  <li>Fegyveres őrrel védett terület.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="6.">
+                <p>Hány ezrelékes véralkoholszinttel engedélyezett a munkavégzés?</p>
+                <ol class="agazati-options" type="a">
+                  <li>0 ezrelékes véralkoholszint.</li>
+                  <li>1,5 ezrelékes véralkoholszint.</li>
+                  <li>2,6 ezrelékes véralkoholszint.</li>
+                  <li>0,5 ezrelékes véralkoholszint.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="7.">
+                <p>Milyen anyag számít tűzveszélyes anyagnak?</p>
+                <ol class="agazati-options" type="a">
+                  <li>Az az anyag, amely nehezen ég.</li>
+                  <li>Az az anyag, amely porral oltható.</li>
+                  <li>Az az anyag, amely öngyulladásra képes.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="8.">
+                <p>Írja az állítások mögé, hogy igazak vagy hamisak!</p>
+                <ol class="agazati-options agazati-statements">
+                  <li>Az építési területen a tűzvédelmi szabályok betartása kizárólag a munkáltató felelőssége.</li>
+                  <li>Tűz esetén az első teendő a tűz jelzése és a személyek biztonságba helyezése.</li>
+                  <li>Éghető anyagokat szabad hőforrás közelében tárolni, ha kevés a hely.</li>
+                  <li>Az építési területen a védősisak viselése csak magasban végzett munka esetén kötelező.</li>
+                  <li>Az állványokat használatba vétel előtt és rendszeresen ellenőrizni kell.</li>
+                  <li>A munkavállaló köteles jelezni, ha munkavégzés közben balesetveszélyes helyzetet észlel.</li>
+                </ol>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="agazati-section" aria-labelledby="agazati-topic-2">
+            <h4 id="agazati-topic-2">Rajzértelmezés, szakmai számítás</h4>
+            <div class="agazati-brief">
+              <p><strong>1. Terasz hidegburkolása.</strong> A <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=4" target="_blank" rel="noopener">4. oldali rajz</a> alapján határozza meg a megrendeléshez szükséges anyagmennyiségeket.</p>
+              <p>A lábazat magassága 20 cm, a teraszajtó szélessége 1 m, a járólap mérete 20 × 20 cm. A padlóburkolatnál és a lábazatnál 4% veszteséggel számoljon.</p>
+              <figure class="agazati-project-plan">
+                <div class="agazati-plan-scroll">
+                  <a href="forras/vizsga/terasz-alaprajz.svg" target="_blank" rel="noopener">
+                    <img src="forras/vizsga/terasz-alaprajz.svg" width="960" height="650" alt="Méretezett L alakú terasz alaprajza: 2 200 és 3 750 milliméteres vízszintes szakaszok, 1 000 és 2 000 milliméteres bal oldali szakaszok, 3 000 milliméteres teljes mélység és 1 000 milliméteres teraszajtó.">
+                  </a>
+                </div>
+                <figcaption>Mobilon húzza oldalra az alaprajzot. Kattintson az ábrára a nagyobb megjelenítéshez.</figcaption>
+              </figure>
+            </div>
+            <ol class="agazati-question-list">
+              <li data-question="1/a)">
+                <p>Határozza meg a terasz padlófelületének mennyiségét!</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/b)">
+                <p>Határozza meg a terasz padlóburkoló lapjainak mennyiségét!</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/c)">
+                <p>Határozza meg a terasz lábazatának mennyiségét!</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/d)">
+                <p>Határozza meg a terasz lábazati lapburkolatának mennyiségét!</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/e)">
+                <p>Határozza meg a terasz padló-lábazati lapburkolatának mennyiségét a veszteséggel együtt!</p>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+            </ol>
+
+            <div class="agazati-brief" style="margin-top:24px">
+              <p><strong>2. Festés.</strong> Egy 2,7 m magas és 4,5 m széles falszakaszt két rétegben diszperziós festékkel festünk. A festék kiadóssága 8 m²/liter/réteg. A választható kiszerelések: 2 l, 4 l, 8 l és 15 l.</p>
+            </div>
+            <ol class="agazati-question-list">
+              <li data-question="2/a)">
+                <p>Hány liter festék szükséges a fal két rétegben történő lefestéséhez?</p>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/b)">
+                <p>Milyen kiszerelési egységekre van szükség?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+            </ol>
+
+            <div class="agazati-brief" style="margin-top:24px">
+              <p><strong>3. Gipszkartonozás.</strong> Egy 2,70 m magas és 4,50 m széles falat 1,2 × 2 m-es gipszkartontáblákkal fedünk.</p>
+            </div>
+            <ol class="agazati-question-list">
+              <li data-question="3.">
+                <p>Hány tábla gipszkarton szükséges a fal elkészítéséhez? Az eredményt kerekítse egész táblára!</p>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="agazati-section" aria-labelledby="agazati-topic-3">
+            <h4 id="agazati-topic-3">Tervrajzi jelek felismerése</h4>
+            <div class="agazati-brief">
+              <p>Az 1. feladat kérdései a <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=6" target="_blank" rel="noopener">6. oldali alaprajzhoz</a> kapcsolódnak.</p>
+              <figure class="agazati-project-plan agazati-floorplan">
+                <div class="agazati-plan-scroll">
+                  <a href="forras/vizsga/epulet-alaprajz.svg" target="_blank" rel="noopener">
+                    <img src="forras/vizsga/epulet-alaprajz.svg" width="1240" height="880" alt="Méretezett földszinti alaprajz kamrával, L alakú konyhával, fürdővel, előtérrel és nappalival; az ajtók nyitásiránya, az ablakok és az épület külső, belső méretei is jelölve vannak.">
+                  </a>
+                </div>
+                <figcaption>A rajz az ajtók nyitásirányát, a falvastagságokat és a helyiségek méreteit is jelöli. Mobilon húzza oldalra; kattintson a nagyításhoz.</figcaption>
+              </figure>
+            </div>
+            <ol class="agazati-question-list">
+              <li data-question="1/a)">
+                <p>Hány darab 90 cm széles ajtó található az épületben?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/b)">
+                <p>Hány darab jobbos nyitási irányú ajtó található az épületben?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/c)">
+                <p>Hány négyzetméter alapterületű a nappali?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/d)">
+                <p>Hány négyzetméter alapterületű a konyha?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/e)">
+                <p>Mekkora a kamra ablakának parapetmagassága?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/f)">
+                <p>Milyen magas a konyhaablak?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/g)">
+                <p>Hány négyzetméter alapterületű a teljes épület a főfalakkal együtt?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/h)">
+                <p>Milyen magas a bejárati ajtó?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/i)">
+                <p>Milyen széles a válaszfal?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="1/j)">
+                <p>Milyen széles a főfal?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2.">
+                <p>Mit lát a <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=7" target="_blank" rel="noopener">7. oldali képen</a>?</p>
+                <ol class="agazati-options" type="a">
+                  <li>Hegyesszögű falsarok.</li>
+                  <li>Tompaszögű falkereszteződés.</li>
+                  <li>Budapesti házakra jellemző falazat.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="3.">
+                <p>Mit lát a <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=8" target="_blank" rel="noopener">8. oldali képen</a>?</p>
+                <ol class="agazati-options" type="a">
+                  <li>Templomokra jellemző kereszt alakú falazat.</li>
+                  <li>Derékszögű falcsatlakozás.</li>
+                  <li>Iker elrendezésű lakások modern falazata, a lakások leválasztására használják.</li>
+                </ol>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="4.">
+                <p>Rajzoljon három lehetséges burkolatkiosztást négyzet és téglalap alakú lapokkal! Készítsen szabadkézi rajzokat, és nevezze meg a rakási módot: hálós, átlós, illetve kötésben, negyedes vagy feles eltolással.</p>
+                <div class="agazati-answer-space extra-large" aria-hidden="true"></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="agazati-section" aria-labelledby="agazati-topic-4">
+            <h4 id="agazati-topic-4">Építőipari jelölések, rajzolvasás</h4>
+            <ol class="agazati-question-list">
+              <li data-question="1.">
+                <p>Írja a <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=9" target="_blank" rel="noopener">9. oldali ábrán</a> látható számok mellé az adott épületszerkezet nevét!</p>
+                <ol class="agazati-options">
+                  <li>1. épületszerkezet neve</li>
+                  <li>2. épületszerkezet neve</li>
+                  <li>3. épületszerkezet neve</li>
+                  <li>4. épületszerkezet neve</li>
+                  <li>5. épületszerkezet neve</li>
+                  <li>6. épületszerkezet neve</li>
+                  <li>7. épületszerkezet neve</li>
+                  <li>8. épületszerkezet neve</li>
+                </ol>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+              <li data-question="2.">
+                <p>Ismerje fel a <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=10" target="_blank" rel="noopener">10. oldalon látható építési szerkezeti rendszereket</a>!</p>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+              <li data-question="3.">
+                <p>A falidomkötések közé mely kialakítások tartoznak?</p>
+                <ul class="agazati-options">
+                  <li>Falszakaszkötés</li>
+                  <li>Pillérkötés</li>
+                  <li>Falsarokkötés</li>
+                  <li>Falcsatlakozáskötés</li>
+                  <li>Pincefalazatkötés</li>
+                  <li>Falkereszteződéskötés</li>
+                </ul>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="agazati-section" aria-labelledby="agazati-topic-5">
+            <h4 id="agazati-topic-5">Eszközök, gépek és szakmák felismerése</h4>
+            <ol class="agazati-question-list">
+              <li data-question="1.">
+                <p>Írja a <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf#page=11" target="_blank" rel="noopener">11. oldalon látható képek</a> alá vagy mellé, mit ábrázolnak!</p>
+                <ol class="agazati-options">
+                  <li>1. eszköz vagy gép neve</li>
+                  <li>2. eszköz vagy gép neve</li>
+                  <li>3. eszköz vagy gép neve</li>
+                  <li>4. eszköz vagy gép neve</li>
+                  <li>5. eszköz vagy gép neve</li>
+                  <li>6. eszköz vagy gép neve</li>
+                  <li>7. eszköz vagy gép neve</li>
+                  <li>8. eszköz vagy gép neve</li>
+                  <li>9. eszköz vagy gép neve</li>
+                  <li>10. eszköz vagy gép neve</li>
+                </ol>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/1.">
+                <p>Melyik szakma készít hidegburkolatot, helyezi el a csempe- és padlóburkoló lapokat, és rögzíti azokat habarccsal vagy speciális ragasztóval?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/2.">
+                <p>Melyik szakma helyezi a héjazatot a kész ácsszerkezetre, hogy megvédje az épületet a csapadéktól?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/3.">
+                <p>Melyik szakma végez falazási és betonozási munkákat, vakolja a falakat és járdát épít?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/4.">
+                <p>Melyik szakma festi és mázolja a külső és belső falakat, valamint a nyílászárókat, és tapétázást is végez?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/5.">
+                <p>Melyik szakma készít gipszből szobrászmunkákat, gyakran felújítási vagy műemléki épületeken?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/6.">
+                <p>Melyik szakma készíti el a faanyagú tetőszerkezeteket és zsaluzatokat, valamint épít állványokat?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/7.">
+                <p>Melyik szakma készít fémlemezekből szerkezeteket és csatornaszegélyeket?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/8.">
+                <p>Melyik szakma készít kőanyagú építő- és díszítőelemeket?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/9.">
+                <p>Melyik szakma készít válaszfalakat és falburkolatokat, amelyek a gépészeti és elektromos vezetékeket is takarhatják?</p>
+                <div class="agazati-answer-space" aria-hidden="true"></div>
+              </li>
+              <li data-question="2/10.">
+                <p>Melyik szakma lát el építmények építésével, felújításával, átalakításával, karbantartásával és javításával kapcsolatos műszaki feladatokat, és hangolja össze a munkafolyamatokat?</p>
+                <div class="agazati-answer-space large" aria-hidden="true"></div>
+              </li>
+            </ol>
+          </section>
+
+          <div class="source-links agazati-source">
+            <span>Forrás:</span>
+            <a href="forras/vizsga/Epitoipari_alapvizsga_ujraszerkesztett.pdf" target="_blank" rel="noopener">Építőipari alapvizsga feladatsor megnyitása</a>
+          </div>
         </article>
       </div>
     </details>
